@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Leo Factory upload workflow</title>
+<style>
+  body { margin:0; background:#ffffff; color:#1f2430; font-family:"Segoe UI",system-ui,sans-serif; }
+  main { width:1180px; margin:0 auto; padding:40px 50px; }
+  h1 { margin:0 0 4px; font-size:30px; } .sub { color:#5b6170; margin:0 0 28px; }
+  .flow { display:flex; gap:12px; align-items:stretch; margin-bottom:28px; }
+  .step { flex:1; border:2px solid #d8dbe3; border-radius:12px; padding:14px; font-size:14px; line-height:1.45; }
+  .step b { display:block; font-size:15px; margin-bottom:6px; }
+  .step.api { border-color:#d9620b; background:#fff4ea; }
+  .step.human { border-color:#2f7d4f; background:#eef8f1; }
+  .arrow { align-self:center; font-size:22px; color:#8a90a0; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .card { border:1px solid #d8dbe3; border-radius:12px; padding:16px 18px; }
+  .card h2 { margin:0 0 10px; font-size:17px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  td { border-top:1px solid #eceef3; padding:6px 4px; vertical-align:top; } td:first-child { color:#5b6170; width:42%; }
+  pre { background:#1f2430; color:#e8e8ee; border-radius:10px; padding:14px; font-size:12.5px; line-height:1.5; overflow:hidden; margin:0; }
+  .k { color:#ff9a45; } .s { color:#9fe0a8; } .c { color:#8a90a0; }
+</style></head>
+<body><main>
+  <h1>Leo Factory: how videos reach YouTube</h1>
+  <p class="sub">Internal publishing tool of the Scarf and Bolts channel (youtube.com/@ScarfandBolts). Single user: the channel owner. No end-user interface.</p>
+
+  <div class="flow">
+    <div class="step"><b>1. Produce</b>The tool creates an original animated Short for the channel (script, images, voice, edit).</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>2. Review folder</b>The finished video is placed in the owner's private Google Drive folder <i>1_review</i>.</div>
+    <div class="arrow">→</div>
+    <div class="step human"><b>3. Human approval</b>The channel owner watches it and moves the folder to <i>2_approved</i> (or rejects it). Nothing uploads without this.</div>
+    <div class="arrow">→</div>
+    <div class="step api"><b>4. Upload (YouTube API)</b><code>videos.insert</code> uploads the approved video to the owner's own channel, labelled as synthetic media.</div>
+    <div class="arrow">→</div>
+    <div class="step"><b>5. Archive</b>Folder moves to <i>4_published</i>; only the returned video ID is stored to prevent duplicates.</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>YouTube API usage</h2>
+      <table>
+        <tr><td>Endpoints</td><td><code>videos.insert</code> (upload), <code>channels.list</code> (once, at sign-in, to confirm the channel)</td></tr>
+        <tr><td>OAuth scopes</td><td>youtube.upload, youtube.readonly</td></tr>
+        <tr><td>Accounts</td><td>Only the owner's own channel (Scarf and Bolts)</td></tr>
+        <tr><td>Volume</td><td>1–2 uploads per day (≈ 3,200 units), within the default 10,000 quota</td></tr>
+        <tr><td>Upload settings</td><td>containsSyntheticMedia = true · selfDeclaredMadeForKids set by owner · category Film &amp; Animation</td></tr>
+        <tr><td>Data stored</td><td>OAuth refresh token (encrypted GitHub secret) and uploaded video IDs only</td></tr>
+        <tr><td>Data about viewers</td><td>None accessed or stored</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Upload code (factory/youtube.py, excerpt)</h2>
+<pre><span class="k">status</span> = {<span class="s">"privacyStatus"</span>: privacy,
+          <span class="s">"selfDeclaredMadeForKids"</span>: made_for_kids,
+          <span class="s">"containsSyntheticMedia"</span>: <span class="k">True</span>}
+body = {<span class="s">"snippet"</span>: {<span class="s">"title"</span>: meta[<span class="s">"title"</span>],
+                    <span class="s">"description"</span>: meta[<span class="s">"description"</span>],
+                    <span class="s">"tags"</span>: meta[<span class="s">"tags"</span>],
+                    <span class="s">"categoryId"</span>: <span class="s">"1"</span>},
+        <span class="s">"status"</span>: status}
+<span class="c"># resumable upload to the owner's channel</span>
+init = requests.post(
+  <span class="s">"https://www.googleapis.com/upload/youtube/v3/videos"</span>
+  <span class="s">"?uploadType=resumable&amp;part=snippet,status"</span>,
+  data=json.dumps(body), headers={...})
+requests.put(init.headers[<span class="s">"Location"</span>], data=video_file)</pre>
+    </div>
+  </div>
+</main></body></html>
