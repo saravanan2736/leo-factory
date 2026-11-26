@@ -16,7 +16,7 @@ production:
 # ---- Script writer: free LLM APIs, tried in order ----
 llm:
   providers: [gemini, groq]
-  gemini_model: gemini-2.5-flash
+  gemini_model: auto        # auto = newest stable Gemini Flash your key can use
   groq_model: llama-3.3-70b-versatile
   temperature: 0.9
   retries: 2

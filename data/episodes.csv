@@ -1,5 +1,5 @@
 id,season,title,logline,status,notes,gpu_ref,started,youtube_id,instagram_id,updated
-1,1,Leo Wakes Up,"Leo powers on for the first time in Mr. Rao's dusty junk shop and mistakes everything, including a lamp, for his mother.",error,start: All script writers failed: gemini try 1: 404 Client Error: Not Found for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent | gemini try 2: 404 Client Error: Not Found for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generat,,,,,2026-11-26T07:04:31Z
+1,1,Leo Wakes Up,"Leo powers on for the first time in Mr. Rao's dusty junk shop and mistakes everything, including a lamp, for his mother.",todo,,,,,,2026-11-26T07:05:28Z
 2,1,First Rain,Leo sees rain for the first time and tries to catch every drop in a teacup.,todo,,,,,,
 3,1,Leo vs. the Automatic Door,Leo is convinced the supermarket's automatic door is a shy creature that keeps running away from him.,todo,,,,,,
 4,1,Learning to Say Hello,"Mia teaches Leo to wave hello, and he waves at everything: birds, trees, a confused postman.",todo,,,,,,

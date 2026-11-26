@@ -55,16 +55,54 @@ def _parse_json(text: str) -> dict:
     return json.loads(text[start:end + 1])
 
 
+GEMINI_API = "https://generativelanguage.googleapis.com/v1beta"
+_gemini_model = None
+
+
+def _version_key(name: str):
+    nums = re.findall(r"\d+(?:\.\d+)?", name)
+    return float(nums[0]) if nums else 0.0
+
+
+def _pick_gemini_model(cfg: dict) -> str:
+    """Use the configured model, or ask Google for the newest stable text 'flash' model."""
+    global _gemini_model
+    if _gemini_model:
+        return _gemini_model
+    wanted = cfg["llm"].get("gemini_model", "auto")
+    r = requests.get(f"{GEMINI_API}/models", params={"pageSize": 200},
+                     headers={"x-goog-api-key": secret("GEMINI_API_KEY")}, timeout=30)
+    r.raise_for_status()
+    models = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
+              if "generateContent" in m.get("supportedGenerationMethods", [])]
+    if wanted != "auto" and wanted in models:
+        _gemini_model = wanted
+    else:
+        bad = ("lite", "image", "tts", "live", "audio", "embedding", "thinking", "exp", "learnlm", "robotics")
+        flash = [m for m in models if "flash" in m and m.startswith("gemini") and not any(b in m for b in bad)]
+        stable = [m for m in flash if "preview" not in m] or flash
+        if not stable:
+            raise ScriptError(f"No usable Gemini flash model found. Available: {models[:15]}")
+        # prefer the plain name (e.g. gemini-3-flash) over dated variants, newest version first
+        stable.sort(key=lambda m: (_version_key(m), -len(m)), reverse=True)
+        _gemini_model = stable[0]
+        if wanted != "auto":
+            log.warning("Gemini model '%s' not available, using '%s'", wanted, _gemini_model)
+    log.info("Gemini model: %s", _gemini_model)
+    return _gemini_model
+
+
 def _gemini(prompt: str, cfg: dict) -> str:
-    model = cfg["llm"]["gemini_model"]
+    model = _pick_gemini_model(cfg)
     r = requests.post(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        f"{GEMINI_API}/models/{model}:generateContent",
         headers={"x-goog-api-key": secret("GEMINI_API_KEY")},
         json={"contents": [{"role": "user", "parts": [{"text": prompt}]}],
               "generationConfig": {"temperature": cfg["llm"]["temperature"],
                                    "responseMimeType": "application/json"}},
         timeout=180)
-    r.raise_for_status()
+    if r.status_code != 200:
+        raise ScriptError(f"Gemini {model} HTTP {r.status_code}: {r.text[:300]}")
     parts = r.json()["candidates"][0]["content"]["parts"]
     return "".join(p.get("text", "") for p in parts if not p.get("thought"))
 
