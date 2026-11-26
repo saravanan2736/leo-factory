@@ -60,10 +60,10 @@ On any computer, once:
 3. **OAuth consent screen** → External → fill the app name and your email → add yourself as a
    test user → then click **Publish app** (status "In production").
    ⚠️ If it stays in *Testing*, the login expires every 7 days.
-4. **Credentials → Create credentials → OAuth client ID → Desktop app** → copy the ID and secret
-   → secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`.
-5. Run once: `python tools/get_youtube_token.py <client_id> <client_secret>` → log in with
-   the channel's account → copy the printed token → secret `YT_REFRESH_TOKEN`.
+4. **Clients → Create client → Desktop app** → copy the Client ID and secret.
+5. Run once: `.venv\Scripts\python tools\get_youtube_token.py` → paste the ID and secret →
+   log in with the channel's account. It saves `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and
+   `YT_REFRESH_TOKEN` to GitHub Secrets for you.
 6. **Audit:** new API projects can only upload **private** videos. Until Google approves the
    free audit (https://support.google.com/youtube/contact/yt_api_form), publish each video
    with one tap in the YouTube Studio app. After approval, set `youtube.privacy: scheduled`
