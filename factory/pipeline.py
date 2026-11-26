@@ -137,9 +137,12 @@ def assemble_episode(ep_id, cfg: dict, mock=False) -> Path:
 
 
 def build_metadata(ep, script, media, cfg) -> dict:
-    tags = [t.lstrip("#") for t in script["hashtags"]]
-    hashtags = " ".join(script["hashtags"] + ["#shorts"])
     series = cfg["series_name"]
+    series_tag = "#" + series.replace(" ", "")
+    tags_list = [series_tag] + [t for t in script["hashtags"]
+                                if t.lower() not in (series_tag.lower(), "#shorts")] + ["#shorts"]
+    tags = [t.lstrip("#") for t in tags_list]
+    hashtags = " ".join(tags_list)
     return {
         "episode": int(ep["id"]), "season": int(ep["season"]),
         "title": f"{script['title']} | {series} Ep {ep['id']}"[:100],
