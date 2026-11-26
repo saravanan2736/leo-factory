@@ -1,7 +1,7 @@
 # ===================== Leo Episode Factory — settings =====================
 # Secrets (API keys) are NOT here. They come from GitHub Secrets / env vars.
 project_name: LeoFactory
-series_name: "Leo the Little Robot"
+series_name: "Scarf and Bolts"          # YouTube: @ScarfandBolts
 
 video:
   width: 1080          # vertical 9:16 for Shorts / Reels
