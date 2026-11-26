@@ -68,7 +68,7 @@ def _check(r, who):
 
 
 GEMINI_API = "https://generativelanguage.googleapis.com/v1beta"
-_gemini_model = None
+_gemini_models = None
 
 
 def _version_key(name: str):
@@ -76,46 +76,54 @@ def _version_key(name: str):
     return float(nums[0]) if nums else 0.0
 
 
-def _pick_gemini_model(cfg: dict) -> str:
-    """Use the configured model, or ask Google for the newest stable text 'flash' model."""
-    global _gemini_model
-    if _gemini_model:
-        return _gemini_model
+def _pick_gemini_models(cfg: dict) -> list:
+    """Configured model first, then Google's stable text 'flash' models, newest first.
+    If the first one is overloaded we fall back to the next ones."""
+    global _gemini_models
+    if _gemini_models:
+        return _gemini_models
     wanted = cfg["llm"].get("gemini_model", "auto")
     r = requests.get(f"{GEMINI_API}/models", params={"pageSize": 200},
                      headers={"x-goog-api-key": secret("GEMINI_API_KEY")}, timeout=30)
     r.raise_for_status()
     models = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
               if "generateContent" in m.get("supportedGenerationMethods", [])]
-    if wanted != "auto" and wanted in models:
-        _gemini_model = wanted
-    else:
-        bad = ("lite", "image", "tts", "live", "audio", "embedding", "thinking", "exp", "learnlm", "robotics")
-        flash = [m for m in models if "flash" in m and m.startswith("gemini") and not any(b in m for b in bad)]
-        stable = [m for m in flash if "preview" not in m] or flash
-        if not stable:
-            raise ScriptError(f"No usable Gemini flash model found. Available: {models[:15]}")
-        # prefer the plain name (e.g. gemini-3-flash) over dated variants, newest version first
-        stable.sort(key=lambda m: (_version_key(m), -len(m)), reverse=True)
-        _gemini_model = stable[0]
-        if wanted != "auto":
-            log.warning("Gemini model '%s' not available, using '%s'", wanted, _gemini_model)
-    log.info("Gemini model: %s", _gemini_model)
-    return _gemini_model
+    bad = ("image", "tts", "live", "audio", "embedding", "thinking", "exp", "learnlm", "robotics")
+    flash = [m for m in models if "flash" in m and m.startswith("gemini") and not any(b in m for b in bad)]
+    # stable before preview, full before lite, newest version first, plain names before dated ones
+    flash.sort(key=lambda m: ("preview" in m, "lite" in m, -_version_key(m), len(m)))
+    ranked = ([wanted] if wanted != "auto" and wanted in models else []) + [m for m in flash if m != wanted]
+    if wanted != "auto" and wanted not in models:
+        log.warning("Gemini model '%s' not available", wanted)
+    if not ranked:
+        raise ScriptError(f"No usable Gemini flash model found. Available: {models[:15]}")
+    _gemini_models = ranked[:4]
+    log.info("Gemini models (in order): %s", ", ".join(_gemini_models))
+    return _gemini_models
 
 
-def _gemini(prompt: str, cfg: dict) -> str:
-    model = _pick_gemini_model(cfg)
+def _gemini_call(model: str, prompt: str, cfg: dict) -> str:
     r = requests.post(
         f"{GEMINI_API}/models/{model}:generateContent",
         headers={"x-goog-api-key": secret("GEMINI_API_KEY")},
         json={"contents": [{"role": "user", "parts": [{"text": prompt}]}],
               "generationConfig": {"temperature": cfg["llm"]["temperature"],
                                    "responseMimeType": "application/json"}},
-        timeout=180)
+        timeout=120)
     _check(r, f"Gemini {model}")
     parts = r.json()["candidates"][0]["content"]["parts"]
     return "".join(p.get("text", "") for p in parts if not p.get("thought"))
+
+
+def _gemini(prompt: str, cfg: dict) -> str:
+    busy = []
+    for model in _pick_gemini_models(cfg):
+        try:
+            return _gemini_call(model, prompt, cfg)
+        except (TransientError, requests.Timeout, requests.ConnectionError) as e:
+            busy.append(f"{model}: {str(e)[:80]}")
+            log.warning("Gemini %s busy, trying the next model", model)
+    raise TransientError("all Gemini models busy: " + " | ".join(busy))
 
 
 def _groq(prompt: str, cfg: dict) -> str:
