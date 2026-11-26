@@ -1,0 +1,7 @@
+requests>=2.31
+pyyaml>=6.0
+pillow>=10.0
+kaggle>=1.6
+six              # kaggle CLI imports it but doesn't always declare it
+# Voice step (installed by the workflow's assemble job, CPU torch first):
+# kokoro>=0.9  soundfile>=0.12

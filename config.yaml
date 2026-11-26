@@ -1,0 +1,110 @@
+# ===================== Leo Episode Factory — settings =====================
+# Secrets (API keys) are NOT here. They come from GitHub Secrets / env vars.
+project_name: LeoFactory
+series_name: "Leo the Little Robot"
+
+video:
+  width: 1080          # vertical 9:16 for Shorts / Reels
+  height: 1920
+  fps: 30
+  max_seconds: 60
+
+production:
+  daily_limit: 2       # max new episodes started per UTC day
+  max_in_review: 10    # stop making new ones while this many wait for your review
+
+# ---- Script writer: free LLM APIs, tried in order ----
+llm:
+  providers: [gemini, groq]
+  gemini_model: gemini-2.5-flash
+  groq_model: llama-3.3-70b-versatile
+  temperature: 0.9
+  retries: 2
+
+# ---- GPU: images (SDXL + Leo LoRA) and video (Wan 2.2) on a free Kaggle T4 ----
+gpu:
+  provider: kaggle          # kaggle | none (none = backup images + zoom/pan only)
+  lora_dataset: ""          # e.g. "yourkaggleuser/leo-lora" once the LoRA is trained
+  lora_file: leo_robot.safetensors
+  max_wait_minutes: 240     # after this, give up on the GPU job and use backups
+  animate_max_shots: 3      # how many shots per episode become real video clips
+  image_timeout_sec: 900
+  video_timeout_sec: 2400
+  image_values:
+    checkpoint: sd_xl_base_1.0.safetensors
+    lora: leo_robot.safetensors
+    lora_strength: 0.85
+    width: 768
+    height: 1344
+    steps: 28
+    cfg: 6.0
+  video_values:
+    unet: wan2.2_ti2v_5B_fp16.safetensors
+    text_encoder: umt5_xxl_fp8_e4m3fn_scaled.safetensors
+    vae: wan2.2_vae.safetensors
+    width: 480
+    height: 832
+    frames: 73              # must be 4n+1; 73 frames ≈ 3 s at 24 fps
+    steps: 20
+    cfg: 5.0
+    fps: 24
+  video_negative: "blurry, distorted, deformed, flicker, text, watermark, static, low quality"
+  models:                   # downloaded from Hugging Face on every Kaggle run
+    image:
+      - {repo: stabilityai/stable-diffusion-xl-base-1.0, file: sd_xl_base_1.0.safetensors, dir: checkpoints}
+    video:
+      - {repo: Comfy-Org/Wan_2.2_ComfyUI_Repackaged, file: split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors, dir: diffusion_models}
+      - {repo: Comfy-Org/Wan_2.2_ComfyUI_Repackaged, file: split_files/vae/wan2.2_vae.safetensors, dir: vae}
+      - {repo: Comfy-Org/Wan_2.1_ComfyUI_repackaged, file: split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors, dir: text_encoders}
+
+# ---- Backup images when Kaggle is unavailable (Cloudflare Workers AI free tier) ----
+backup_images:
+  provider: cloudflare      # cloudflare | none
+  model: "@cf/black-forest-labs/flux-1-schnell"
+  steps: 6
+
+# ---- Storage: your 2 TB Google Drive via rclone ----
+storage:
+  mode: rclone              # rclone | local (local = work/drive, for testing)
+  remote: "gdrive:LeoFactory"
+  upload_raw: false         # true = also archive raw shot images/clips
+
+# ---- Characters: text added to every image prompt ----
+character:
+  style: "3d animated movie still, pixar style, soft cinematic lighting, vibrant colors, highly detailed"
+  negative: "text, watermark, logo, blurry, deformed, extra limbs, low quality, photo, realistic human skin"
+  cast:
+    Leo: "leo_robot, small round white robot with one big glowing blue eye screen and an orange scarf"
+    Mochi: "mochi_cat, fluffy grumpy grey cat with a squashed face"
+    Mia: "mia_girl, cheerful 9 year old girl with curly black hair in two puffs, yellow raincoat"
+    Mr. Rao: "mr_rao, kind old shopkeeper with white moustache, round glasses and a brown sweater vest"
+
+# ---- Voice: Kokoro TTS (free, commercial use allowed) ----
+voice:
+  engine: kokoro            # kokoro | beeps (beeps = robot beeps only, no download)
+  lang_code: a              # a = American English, b = British, h = Hindi
+  speed: 1.0
+  voices:
+    Leo: am_puck
+    Mia: af_bella
+    Narrator: am_michael
+    Mr. Rao: am_adam
+    default: am_michael
+
+audio:
+  music_volume: 0.15        # background music level under the voice
+
+captions:
+  font: DejaVu Sans
+  size: 74
+  margin_bottom: 380
+
+# ---- Publishing ----
+youtube:
+  enabled: true
+  privacy: private          # private | public | scheduled  (unaudited API projects can only post private)
+  schedule_hour_utc: 12     # used when privacy = scheduled (12 UTC = 5:30 PM IST)
+  category_id: "1"          # Film & Animation
+  made_for_kids: false
+instagram:
+  enabled: false            # turn on after the Instagram secrets are set
