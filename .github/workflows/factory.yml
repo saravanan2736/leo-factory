@@ -2,7 +2,7 @@ name: Leo Factory
 
 on:
   schedule:
-    - cron: "15 */2 * * *"     # every 2 hours (UTC). Your laptop can be off.
+    - cron: "23 */2 * * *"     # every 2 hours (UTC). Your laptop can be off.
   workflow_dispatch:
     inputs:
       mock:
