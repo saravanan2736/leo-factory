@@ -1,5 +1,5 @@
 id,season,title,logline,status,notes,gpu_ref,started,youtube_id,instagram_id,updated
-1,1,Leo Wakes Up,"Leo powers on for the first time in Mr. Rao's dusty junk shop and mistakes everything, including a lamp, for his mother.",needs_assembly,,singlesaro/leo-gpu-ep001,2026-11-26T07:07:56Z,,,2026-11-26T09:29:31Z
+1,1,Leo Wakes Up,"Leo powers on for the first time in Mr. Rao's dusty junk shop and mistakes everything, including a lamp, for his mother.",ready_for_review,,singlesaro/leo-gpu-ep001,2026-11-26T07:07:56Z,,,2026-11-26T09:33:42Z
 2,1,First Rain,Leo sees rain for the first time and tries to catch every drop in a teacup.,error,"start: All script writers failed: gemini try 1: Gemini gemini-3.8-flash HTTP 503: {
   ""error"": {
     ""code"": 503,
