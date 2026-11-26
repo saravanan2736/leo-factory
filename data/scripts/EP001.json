@@ -1,0 +1,98 @@
+{
+  "title": "Leo Wakes Up",
+  "hook": "Leo powers on and immediately hugs a lamp!",
+  "mood": "heartwarming",
+  "description": "Leo wakes up in Mr. Rao's junk shop for the very first time. Finding family has never been so confusing!",
+  "hashtags": [
+    "#shorts",
+    "#animation",
+    "#leotherobot",
+    "#cute",
+    "#wholesome"
+  ],
+  "shots": [
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo passionately hugs a vintage brass desk lamp on a workbench inside a cluttered junk shop, eye-screen displaying a pink heart, close-up shot, warm morning sunlight through dusty windows",
+      "motion_prompt": "Leo powers on with a sudden jolt and wraps both arms tightly around the lamp",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Beep! Mama?",
+      "caption": "Mama...?",
+      "duration": 5.0,
+      "id": 1
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Mochi sits on a wooden shelf above, looking down with a flat expression as Leo gently strokes the metal lampshade below, medium shot, soft dusty atmosphere",
+      "motion_prompt": "Mochi blinks slowly in silence while Leo pats the lamp lovingly",
+      "animate": false,
+      "speaker": "none",
+      "line": "",
+      "caption": "The lamp did not answer.",
+      "duration": 6.0,
+      "id": 2
+    },
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo waddles eagerly toward a round vintage radio on a low table, arms outstretched, eye-screen showing musical notes, medium-wide shot, warm golden glow",
+      "motion_prompt": "Leo trips on a loose wire and crashes gently into the radio",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "New mama makes music!",
+      "caption": "New mama?",
+      "duration": 6.0,
+      "id": 3
+    },
+    {
+      "characters": [
+        "Mr. Rao",
+        "Leo"
+      ],
+      "image_prompt": "Mr. Rao stands leaning against the shop counter holding a warm tea mug, smiling gently down at Leo, medium shot, cozy workshop background",
+      "motion_prompt": "Mr. Rao takes a sip of tea and chuckles quietly",
+      "animate": false,
+      "speaker": "Mr. Rao",
+      "line": "Not quite, little friend.",
+      "caption": "Not your mama.",
+      "duration": 6.0,
+      "id": 4
+    },
+    {
+      "characters": [
+        "Mr. Rao",
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Mr. Rao kneels down beside Leo, while Mochi rubs against Leo's side, eye-screen showing glowing stars, low-angle shot, warm shop lighting",
+      "motion_prompt": "Mochi purrs and winds around Leo as Mr. Rao gently pats Leo",
+      "animate": true,
+      "speaker": "Mr. Rao",
+      "line": "You are home now, Leo.",
+      "caption": "Welcome home, Leo.",
+      "duration": 7.0,
+      "id": 5
+    },
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo stands happily in the center of the aisle, waving both arms enthusiastically, eye-screen showing a smiling face, eye-level medium shot, bright cheerful lighting",
+      "motion_prompt": "Leo does a tiny happy spin in place",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Beep... learning!",
+      "caption": "Beep... learning!",
+      "duration": 6.0,
+      "id": 6
+    }
+  ],
+  "writer": "gemini"
+}
