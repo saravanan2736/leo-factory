@@ -1,7 +1,8 @@
 """Sends an episode's render job to a free Kaggle GPU notebook and collects the results.
 
 Each episode gets its own private Kaggle notebook (leo-gpu-ep001, ...), so outputs never
-overwrite each other. Auth comes from the KAGGLE_USERNAME / KAGGLE_KEY env vars.
+overwrite each other. Auth: KAGGLE_USERNAME plus either KAGGLE_API_TOKEN (new-style token
+from Kaggle → Settings → API Tokens) or KAGGLE_KEY (old kaggle.json key).
 """
 import base64
 import json
@@ -9,8 +10,12 @@ import tempfile
 from pathlib import Path
 
 from . import prompts
-from .config import secret
+from .config import has_secret, secret
 from .util import ROOT, log, run
+
+
+def ready() -> bool:
+    return has_secret("KAGGLE_USERNAME") and (has_secret("KAGGLE_API_TOKEN") or has_secret("KAGGLE_KEY"))
 
 TEMPLATE = Path(__file__).with_name("gpu_job_template.py")
 WORKFLOWS = {
@@ -54,7 +59,8 @@ def render_script(job: dict) -> str:
 
 def submit(ep_id, script: dict, cfg: dict) -> str:
     user = secret("KAGGLE_USERNAME")
-    secret("KAGGLE_KEY")
+    if not ready():
+        raise RuntimeError("Missing Kaggle secret: add KAGGLE_API_TOKEN (or KAGGLE_KEY).")
     slug = kernel_slug(ep_id)
     job = build_job(ep_id, script, cfg)
     meta = {

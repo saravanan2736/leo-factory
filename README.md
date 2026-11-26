@@ -31,8 +31,10 @@ zoom/pan motion. If Gemini fails, Groq writes the script. An episode always gets
 
 ### 3. Free GPU: Kaggle
 1. https://www.kaggle.com → sign up → **Settings → Phone verification** (unlocks GPU + internet).
-2. **Settings → API → Create New Token** → downloads `kaggle.json` with `username` and `key`.
-3. Secrets: `KAGGLE_USERNAME`, `KAGGLE_KEY`.
+2. **Settings → API Tokens → Generate New Token** → copy the token (shown once) → secret
+   `KAGGLE_API_TOKEN`.
+3. Your username (from your profile URL, `kaggle.com/<username>`) → secret `KAGGLE_USERNAME`.
+   (Older accounts with a `kaggle.json` file can use `KAGGLE_KEY` instead of the token.)
 
 ### 4. Backup images: Cloudflare (free, no card)
 1. https://dash.cloudflare.com → sign up. The Account ID is in the URL / right sidebar → `CF_ACCOUNT_ID`.

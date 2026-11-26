@@ -73,7 +73,7 @@ def start_episode(ep: dict, cfg: dict, mock=False):
         script = scriptwriter.write_script(ep, cfg, mock)
         write_json(script_path(ep["id"]), script)
         started = episodes.now_iso()
-        if cfg["gpu"]["provider"] == "kaggle" and not mock and has_secret("KAGGLE_USERNAME", "KAGGLE_KEY"):
+        if cfg["gpu"]["provider"] == "kaggle" and not mock and kaggle_gpu.ready():
             ref = kaggle_gpu.submit(ep["id"], script, cfg)
             episodes.update(ep["id"], status="gpu_running", gpu_ref=ref, started=started)
         else:
@@ -240,7 +240,7 @@ def status():
 def check(cfg: dict):
     import shutil as sh
     tools = {t: bool(sh.which(t)) for t in ("ffmpeg", "ffprobe", "rclone", "kaggle")}
-    secrets = ["GEMINI_API_KEY", "GROQ_API_KEY", "KAGGLE_USERNAME", "KAGGLE_KEY", "CF_ACCOUNT_ID",
+    secrets = ["GEMINI_API_KEY", "GROQ_API_KEY", "KAGGLE_USERNAME", "KAGGLE_API_TOKEN", "KAGGLE_KEY", "CF_ACCOUNT_ID",
                "CF_API_TOKEN", "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN",
                "IG_USER_ID", "IG_ACCESS_TOKEN"]
     print("Tools:   " + "  ".join(f"{k}:{'ok' if v else 'MISSING'}" for k, v in tools.items()))
