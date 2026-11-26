@@ -1,0 +1,96 @@
+{
+  "title": "First Rain",
+  "hook": "The sky is leaking!",
+  "mood": "heartwarming",
+  "description": "Leo sees rain for the very first time and thinks the sky is broken! Luckily, Mia is there to show him what rain is really for.",
+  "hashtags": [
+    "#leotherobot",
+    "#animation",
+    "#shorts",
+    "#funny",
+    "#wholesome"
+  ],
+  "shots": [
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo standing outside the small town junk shop under a gray rainy sky, frantically holding a tiny ceramic teacup up to the falling raindrops, medium shot, morning ambient light",
+      "motion_prompt": "Leo dashes left and right trying to catch individual falling raindrops in his tiny teacup",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Beep! Sky is leaking!",
+      "caption": "Sky is leaking!",
+      "duration": 6.0,
+      "id": 1
+    },
+    {
+      "characters": [
+        "Mochi"
+      ],
+      "image_prompt": "Mochi sitting comfortably on the warm wooden windowsill inside the shop, peering out through rain-streaked glass, close-up shot, warm indoor lighting",
+      "motion_prompt": "Mochi slowly blinks and rests his head on his paws with a tired sigh",
+      "animate": false,
+      "speaker": "none",
+      "line": "",
+      "caption": "Mochi is unimpressed.",
+      "duration": 5.0,
+      "id": 2
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia"
+      ],
+      "image_prompt": "Mia standing beside Leo on the wet sidewalk under a shop awning, laughing softly and leaning down to talk to Leo, wide shot, cozy overcast lighting",
+      "motion_prompt": "Mia points up at the clouds while Leo tilts his head in confusion",
+      "animate": false,
+      "speaker": "Mia",
+      "line": "It is called rain, Leo! You cannot catch it all.",
+      "caption": "It's called rain, Leo!",
+      "duration": 7.0,
+      "id": 3
+    },
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo looking down at a growing puddle on the cobblestone street with a full teacup in hand, medium close-up shot, low angle, rain shimmering on the ground",
+      "motion_prompt": "Leo tries to carefully place a tiny tea saucer over the puddle to protect the ground",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Must save the dry ground!",
+      "caption": "Mission: Save the ground!",
+      "duration": 7.0,
+      "id": 4
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia"
+      ],
+      "image_prompt": "Mia holding an open umbrella over Leo as she gently stomps into a bright puddle, creating a colorful splash, wide shot, vibrant daytime lighting",
+      "motion_prompt": "Mia splashes into the puddle and Leo takes a cautious step forward into the water",
+      "animate": true,
+      "speaker": "Mia",
+      "line": "Rain is not a problem. It is for splashing!",
+      "caption": "Rain is for splashing!",
+      "duration": 8.0,
+      "id": 5
+    },
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo happily stomping in a clear rainwater puddle reflecting the warm shop lights, medium shot, soft post-rain sunlight breaking through clouds",
+      "motion_prompt": "Leo does a gentle little victory dance in the puddle",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Beep... learning! Rain is nice.",
+      "caption": "Beep... learning!",
+      "duration": 7.0,
+      "id": 6
+    }
+  ],
+  "writer": "gemini"
+}
