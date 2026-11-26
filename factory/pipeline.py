@@ -81,6 +81,8 @@ def start_episode(ep: dict, cfg: dict, mock=False):
                 log.warning("No Kaggle keys, using backup images for %s", code)
             episodes.update(ep["id"], status="needs_assembly", gpu_ref="", started=started)
         log.info("%s '%s' started", code, ep["title"])
+    except scriptwriter.TransientError as e:
+        log.warning("%s not started yet (%s). It stays 'todo' and is retried next run.", code, str(e)[:200])
     except Exception as e:
         log.error("%s failed to start: %s", code, e)
         episodes.update(ep["id"], status="error", notes=f"start: {str(e)[:300]}")

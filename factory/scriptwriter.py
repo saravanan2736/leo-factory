@@ -1,6 +1,7 @@
 """Writes an episode script with a free LLM API (Gemini first, Groq as backup)."""
 import json
 import re
+import time
 
 import requests
 
@@ -55,6 +56,17 @@ def _parse_json(text: str) -> dict:
     return json.loads(text[start:end + 1])
 
 
+class TransientError(RuntimeError):
+    """The service is busy or rate-limited; trying again later should work."""
+
+
+def _check(r, who):
+    if r.status_code == 429 or r.status_code >= 500:
+        raise TransientError(f"{who} HTTP {r.status_code} (busy / rate limited)")
+    if r.status_code != 200:
+        raise ScriptError(f"{who} HTTP {r.status_code}: {r.text[:300]}")
+
+
 GEMINI_API = "https://generativelanguage.googleapis.com/v1beta"
 _gemini_model = None
 
@@ -101,8 +113,7 @@ def _gemini(prompt: str, cfg: dict) -> str:
               "generationConfig": {"temperature": cfg["llm"]["temperature"],
                                    "responseMimeType": "application/json"}},
         timeout=180)
-    if r.status_code != 200:
-        raise ScriptError(f"Gemini {model} HTTP {r.status_code}: {r.text[:300]}")
+    _check(r, f"Gemini {model}")
     parts = r.json()["candidates"][0]["content"]["parts"]
     return "".join(p.get("text", "") for p in parts if not p.get("thought"))
 
@@ -115,7 +126,7 @@ def _groq(prompt: str, cfg: dict) -> str:
               "response_format": {"type": "json_object"},
               "messages": [{"role": "user", "content": prompt}]},
         timeout=180)
-    r.raise_for_status()
+    _check(r, "Groq")
     return r.json()["choices"][0]["message"]["content"]
 
 
@@ -126,21 +137,31 @@ def write_script(ep: dict, cfg: dict, mock=False) -> dict:
     if mock:
         return validate(mock_script(ep), cfg["video"]["max_seconds"])
     prompt = _build_prompt(ep)
-    errors = []
+    errors, all_transient, tried = [], True, False
     for name in cfg["llm"]["providers"]:
         fn, key = PROVIDERS[name]
         if not has_secret(key):
-            errors.append(f"{name}: no {key}")
             continue
+        tried = True
         for attempt in range(1, cfg["llm"]["retries"] + 2):
             try:
                 script = validate(_parse_json(fn(prompt, cfg)), cfg["video"]["max_seconds"])
                 script["writer"] = name
                 log.info("Script for EP%03d written by %s (%d shots)", int(ep["id"]), name, len(script["shots"]))
                 return script
+            except (TransientError, requests.Timeout, requests.ConnectionError) as e:
+                errors.append(f"{name} try {attempt}: {str(e)[:200]}")
+                wait = (15, 45, 90)[min(attempt - 1, 2)]
+                log.warning("%s busy (try %d): %s; waiting %ds", name, attempt, str(e)[:120], wait)
+                time.sleep(wait)
             except (requests.RequestException, ScriptError, json.JSONDecodeError, KeyError, IndexError) as e:
+                all_transient = False
                 errors.append(f"{name} try {attempt}: {str(e)[:200]}")
                 log.warning("Script attempt failed (%s #%d): %s", name, attempt, str(e)[:200])
+    if not tried:
+        raise RuntimeError("No script writer configured: add GEMINI_API_KEY or GROQ_API_KEY")
+    if all_transient:
+        raise TransientError("Script writers busy, will retry next run: " + " | ".join(errors))
     raise RuntimeError("All script writers failed: " + " | ".join(errors))
 
 
