@@ -1,0 +1,99 @@
+{
+  "title": "Leo vs. the Automatic Door",
+  "hook": "Why does this door keep running away from me?!",
+  "mood": "funny",
+  "description": "Leo meets a supermarket automatic sliding door and thinks it is a very shy creature. Can Mia help him make friends with it?",
+  "hashtags": [
+    "#robot",
+    "#animation",
+    "#funny",
+    "#shorts",
+    "#leotherobot"
+  ],
+  "shots": [
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Leo lunging toward supermarket glass doors with outstretched hands, Mochi sitting nearby watching calmly, exterior storefront, bright daytime lighting, wide action angle",
+      "motion_prompt": "Leo dives forward onto the welcome mat as the sliding doors zip open rapidly",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Wait! Please do not run away!",
+      "caption": "The door keeps running away!",
+      "duration": 6.0,
+      "id": 1
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Leo tiptoeing on concrete several paces away from the closed supermarket glass door, crouched low, eye-screen displaying question marks, medium side shot, soft morning sunlight",
+      "motion_prompt": "Leo creeps forward on tiptoes one slow step at a time",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Shh. It is very shy.",
+      "caption": "Sneaking up very quietly...",
+      "duration": 7.0,
+      "id": 2
+    },
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo stepping onto the black sensor mat, glass doors sliding apart rapidly, Leo stumbling backward in shock with an exclamation mark on eye-screen, eye-level close-up shot",
+      "motion_prompt": "the automatic glass doors snap open and Leo jumps backward in surprise",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Beep! It hid in the walls!",
+      "caption": "It hid in the walls!",
+      "duration": 6.0,
+      "id": 3
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia"
+      ],
+      "image_prompt": "Mia standing beside Leo holding a grocery basket and giggling, Leo holding out a tiny yellow dandelion toward the empty doorway, medium two-shot, warm afternoon light",
+      "motion_prompt": "Mia gestures kindly toward the open doorway while smiling at Leo",
+      "animate": false,
+      "speaker": "Mia",
+      "line": "Leo, it's not scared! It's welcoming you inside!",
+      "caption": "It's opening to welcome you!",
+      "duration": 7.0,
+      "id": 4
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia",
+        "Mochi"
+      ],
+      "image_prompt": "Mia holding Leo's hand as they walk through the center of the open automatic sliding glass doors together, Mochi trotting behind, tracking front shot, bright interior supermarket lighting",
+      "motion_prompt": "Mia and Leo stroll through the entrance together as the doors remain peacefully open",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Oh! The door is giving hugs!",
+      "caption": "The door wants to be friends!",
+      "duration": 8.0,
+      "id": 5
+    },
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo standing inside the bright market aisle turning back to wave politely at the closed glass doors, glowing heart on eye-screen, medium shot, warm indoor glow",
+      "motion_prompt": "Leo waves gently at the glass doors as they slide shut",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Thank you, friend door. Beep... learning!",
+      "caption": "Beep... learning!",
+      "duration": 6.0,
+      "id": 6
+    }
+  ],
+  "writer": "gemini"
+}
