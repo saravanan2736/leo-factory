@@ -1,0 +1,98 @@
+{
+  "title": "Learning to Say Hello",
+  "hook": "Leo takes saying hello WAY too far!",
+  "mood": "funny",
+  "description": "Mia teaches Leo how to wave hello, but Leo decides to greet literally everything in town! Will Leo ever figure out the right way to wave?",
+  "hashtags": [
+    "#robot",
+    "#animation",
+    "#funny",
+    "#shorts",
+    "#leotherobot"
+  ],
+  "shots": [
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo standing on a park bench, leaning close to a small sparrow, waving both arms wildly, bright morning sunlight, medium shot",
+      "motion_prompt": "Leo rapidly flaps both arms up and down while the bird tilts its head in utter confusion",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "HELLO BIRDIE! BEEP BEEP!",
+      "caption": "Leo learns to wave hello!",
+      "duration": 5.0,
+      "id": 1
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia",
+        "Mochi"
+      ],
+      "image_prompt": "Mia standing in front of Mr. Rao's junk shop gently waving her hand to demonstrate, while Mochi naps on a wooden crate, eye level shot, sunny afternoon",
+      "motion_prompt": "Mia slowly sways her hand back and forth as Leo watches intently",
+      "animate": false,
+      "speaker": "Mia",
+      "line": "Just move your hand like this to say hello!",
+      "caption": "Step 1: The polite wave.",
+      "duration": 6.0,
+      "id": 2
+    },
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo standing in front of a giant tall oak tree in the park, waving both arms enthusiastically, wide angle shot, afternoon glow",
+      "motion_prompt": "the tree leaves sway softly in the wind and Leo waves back to match the movement",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Hello tree! Nice breeze!",
+      "caption": "Waving at the trees...",
+      "duration": 5.0,
+      "id": 3
+    },
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo on the town market street doing a giant windmill wave at a startled postman dropping letters, low angle medium shot",
+      "motion_prompt": "Leo spins his arms in fast circles while envelope papers flutter around in the air",
+      "animate": true,
+      "speaker": "none",
+      "line": "",
+      "caption": "Waving at the postman!",
+      "duration": 7.0,
+      "id": 4
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Leo kneeling on the shop porch next to Mochi, waving politely at Mochi's twitching tail, close up shot, warm soft lighting",
+      "motion_prompt": "Mochi lazily flicks his tail and Leo waves back to the tail tip after every twitch",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Hello fluffy tail!",
+      "caption": "Hello... tail?",
+      "duration": 6.0,
+      "id": 5
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia"
+      ],
+      "image_prompt": "Mia walking up to Leo on the park path waving gently, Leo smiling happily with a gentle single wave back, medium close-up, golden hour light",
+      "motion_prompt": "Leo gives one soft perfect wave as heart icons glow bright on his eye-screen",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Hello Mia! Beep... learning!",
+      "caption": "Hello, friend!",
+      "duration": 7.0,
+      "id": 6
+    }
+  ],
+  "writer": "gemini"
+}
