@@ -1,0 +1,101 @@
+{
+  "title": "Leo Makes Tea",
+  "hook": "Tea making level: extreme!",
+  "mood": "heartwarming",
+  "description": "Leo tries to make a cozy cup of tea for Mr. Rao, but takes the instruction to 'keep it warm' a little too literally!",
+  "hashtags": [
+    "#leotherobot",
+    "#animation",
+    "#funny",
+    "#shorts",
+    "#tea"
+  ],
+  "shots": [
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Leo vigorously dunks a tea bag into a mug on the workbench while Mochi sits nearby covered in tea droplets, close-up shot, warm afternoon sunlight",
+      "motion_prompt": "Leo dunks the tea bag rapidly like a jackhammer while Mochi blinks in disbelief",
+      "animate": true,
+      "speaker": "none",
+      "line": "",
+      "caption": "Tea making level: extreme!",
+      "duration": 6.0,
+      "id": 1
+    },
+    {
+      "characters": [
+        "Mr. Rao",
+        "Mia",
+        "Leo"
+      ],
+      "image_prompt": "Mr. Rao sits in an armchair coughing softly, while Mia points toward the tea kettle on the shop counter with Leo watching attentively, medium shot",
+      "motion_prompt": "Mia gestures toward the kettle while Leo tilts his head curiously",
+      "animate": false,
+      "speaker": "Mia",
+      "line": "Mr. Rao needs warm tea to feel better!",
+      "caption": "Mr. Rao needs warm tea!",
+      "duration": 6.0,
+      "id": 2
+    },
+    {
+      "characters": [
+        "Mia",
+        "Leo"
+      ],
+      "image_prompt": "Mia shows Leo a tea box with simple cartoon diagrams, Leo leaning forward to scan the box with a big question mark on his eye-screen, eye-level shot",
+      "motion_prompt": "Mia taps the tea box picture while Leo's eye-screen updates to show a tea cup icon",
+      "animate": false,
+      "speaker": "Mia",
+      "line": "Just steep the bag and keep it warm!",
+      "caption": "Step 1: Keep it warm.",
+      "duration": 7.0,
+      "id": 3
+    },
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo tightly hugs a metal teapot against his chest, his single eye-screen glowing bright orange with heat symbols as steam pours from the teapot spout, medium close-up shot",
+      "motion_prompt": "Leo hugs the teapot tighter as steam whistles out and his body gently vibrates",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Beep! Activating hug heater!",
+      "caption": "Heating with love!",
+      "duration": 6.0,
+      "id": 4
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mr. Rao"
+      ],
+      "image_prompt": "Leo proudly presents a mug of tea wrapped in a tiny knitted wool sweater to Mr. Rao, who reaches out with a surprised smile, medium shot",
+      "motion_prompt": "Leo lifts the sweater-wrapped mug up proudly to Mr. Rao",
+      "animate": false,
+      "speaker": "none",
+      "line": "",
+      "caption": "Cozy tea is served!",
+      "duration": 7.0,
+      "id": 5
+    },
+    {
+      "characters": [
+        "Mr. Rao",
+        "Mochi",
+        "Leo"
+      ],
+      "image_prompt": "Mr. Rao takes a slow sip of tea with a happy smile while Mochi licks tea off his paw beside him, Leo standing proudly with hearts on his eye-screen, wide shot",
+      "motion_prompt": "Mr. Rao pats Leo on the head as hearts pulse on Leo's eye-screen",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Beep... learning!",
+      "caption": "Beep... learning!",
+      "duration": 6.0,
+      "id": 6
+    }
+  ],
+  "writer": "gemini"
+}
