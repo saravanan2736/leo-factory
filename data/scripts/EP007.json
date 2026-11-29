@@ -1,0 +1,101 @@
+{
+  "title": "Meeting Mochi",
+  "hook": "Can Leo win over the grumpiest cat in town?",
+  "mood": "heartwarming",
+  "description": "Leo tries every silly trick to make friends with Mochi the cat. Will Leo ever get a purr?",
+  "hashtags": [
+    "#robot",
+    "#animation",
+    "#cats",
+    "#shorts",
+    "#leotherobot"
+  ],
+  "shots": [
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Leo holding up a shiny shiny metal gear towards Mochi sitting on a wooden bench, medium shot, bright warm morning light inside the junk shop",
+      "motion_prompt": "Leo offers the gear forward enthusiastically while Mochi slowly turns his head away in contempt",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Beep! Gift for fluffy friend!",
+      "caption": "Leo tries to make a friend.",
+      "duration": 6.0,
+      "id": 1
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Leo wildly waving a colourful feather toy on a stick in front of Mochi on a counter, low angle wide shot, cluttered junk shop background",
+      "motion_prompt": "Leo dances back and forth waving the feather stick wildly while Mochi blinks slowly",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Look! Feather dance! Beep beep!",
+      "caption": "Cat dance: super effective?",
+      "duration": 7.0,
+      "id": 2
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mochi",
+        "Mr. Rao"
+      ],
+      "image_prompt": "Leo tumbling over a brass pipe on the wooden floor while carrying a small treat tray, dynamic mid-action shot, Mr. Rao watching in background",
+      "motion_prompt": "Leo trips forward over the pipe and tumbles gracefully onto the floor",
+      "animate": true,
+      "speaker": "none",
+      "line": "",
+      "caption": "Friendship is hard work.",
+      "duration": 6.0,
+      "id": 3
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Leo sitting motionless on the sunlit wooden floor with arms folded, Mochi watching from a nearby workbench, close-up shot, soft morning light",
+      "motion_prompt": "Leo lowers his head quietly and stays completely still",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Sad beep... Mochi no like Leo.",
+      "caption": "Leo gives up...",
+      "duration": 7.0,
+      "id": 4
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Mochi walking softly towards Leo on the floor, medium shot, warm sunlight stream",
+      "motion_prompt": "Mochi slowly approaches Leo and rubs his head gently against Leo's arm",
+      "animate": true,
+      "speaker": "none",
+      "line": "",
+      "caption": "Wait... it worked?!",
+      "duration": 8.0,
+      "id": 5
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Leo sitting quietly beside Mochi who is curled up, warm cozy lighting in the junk shop, eye-level shot",
+      "motion_prompt": "Leo gently pats Mochi's head as Mochi purrs softly",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Beep... learning! Cats like quiet!",
+      "caption": "Beep... learning!",
+      "duration": 6.0,
+      "id": 6
+    }
+  ],
+  "writer": "gemini"
+}
