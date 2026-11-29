@@ -1,0 +1,100 @@
+{
+  "title": "Escalator Panic",
+  "hook": "The stairs are moving!",
+  "mood": "heartwarming",
+  "description": "Leo thinks the mall escalator is a terrifying metal snake! Luckily, Mia is there to hold his hand and show him how moving stairs work.",
+  "hashtags": [
+    "#robot",
+    "#animation",
+    "#shorts",
+    "#leotherobot",
+    "#cute"
+  ],
+  "shots": [
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Leo crouching behind a indoor plant in a shopping mall, eye-screen displaying big red exclamation marks in terror, low angle shot of a moving escalator, soft bright mall lighting",
+      "motion_prompt": "Leo trembles violently behind the plant while Mochi glides up the escalator in the background unimpressed",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Warning! Giant metal snake eating stairs!",
+      "caption": "Giant metal snake eating stairs?!",
+      "duration": 6.0,
+      "id": 1
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia"
+      ],
+      "image_prompt": "Mia standing beside Leo near the bottom of the escalator, smiling gently while Leo points a dramatic finger at the moving steps, medium shot, warm lighting",
+      "motion_prompt": "Mia giggles and shakes her head softly at Leo",
+      "animate": false,
+      "speaker": "Mia",
+      "line": "It's just an escalator, Leo. It takes us upstairs!",
+      "caption": "It's just an escalator!",
+      "duration": 6.0,
+      "id": 2
+    },
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Extreme close-up of Leo cautious at the edge of the moving step, eye-screen displaying a graphic of a scary robot snake biting, shadow cast over Leo",
+      "motion_prompt": "Leo timidly pokes the moving step with his foot and quickly pulls it back",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Snake will bite Leo!",
+      "caption": "Will it bite?",
+      "duration": 7.0,
+      "id": 3
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia"
+      ],
+      "image_prompt": "Mia reaching out an open hand towards Leo with a encouraging smile, wide shot near the escalator entrance, bright and welcoming mood",
+      "motion_prompt": "Mia steps onto the moving stair effortlessly and reaches back to hold her hand out",
+      "animate": false,
+      "speaker": "Mia",
+      "line": "Hold my hand. We ride together.",
+      "caption": "Hold my hand.",
+      "duration": 6.0,
+      "id": 4
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia"
+      ],
+      "image_prompt": "Leo holding Mia's hand while riding up the escalator, eye-screen transforming from red warning symbols into glowing blue heart icons, medium wide shot, smooth motion angle",
+      "motion_prompt": "Leo glides smoothly upward beside Mia, his body relaxing as he looks around in awe",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Ooh! Snake is... friendly?",
+      "caption": "Moving stairs are safe!",
+      "duration": 7.0,
+      "id": 5
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia",
+        "Mochi"
+      ],
+      "image_prompt": "Leo and Mia stepping safely off at the top landing where Mochi is sleeping on a bench, eye-screen displaying bright stars, warm sunlight streaming through high mall windows",
+      "motion_prompt": "Leo strikes a proud hero pose at the top of the escalator as Mochi blinks slowly at him",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Beep... learning! Escalator is moving sidewalk!",
+      "caption": "Beep... learning!",
+      "duration": 8.0,
+      "id": 6
+    }
+  ],
+  "writer": "gemini"
+}
