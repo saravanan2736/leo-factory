@@ -1,0 +1,100 @@
+{
+  "title": "The First Bubble",
+  "hook": "Leo's new floating friend just vanished into thin air!",
+  "mood": "heartwarming",
+  "description": "Leo meets his very first soap bubble and falls in love, but heartbreaks follow when it pops! Can Mia help him bring back the magic?",
+  "hashtags": [
+    "#robot",
+    "#animation",
+    "#heartwarming",
+    "#shorts",
+    "#leotherobot"
+  ],
+  "shots": [
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Leo reaches high up toward a shimmering soap bubble near a bench in a vibrant sunny park, with Mochi watching lazily from below, medium shot, warm daylight",
+      "motion_prompt": "Leo wobbles precariously on tiptoes trying to touch the floating bubble",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Beep! Flying shiny ball!",
+      "caption": "A floating shiny ball!",
+      "duration": 6.0,
+      "id": 1
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia"
+      ],
+      "image_prompt": "Mia holds up a plastic bubble wand, showing Leo how to gently blow a bubble, green grass background, medium shot, bright morning light",
+      "motion_prompt": "Mia blows softly and a tiny soap bubble forms on the wand",
+      "animate": false,
+      "speaker": "Mia",
+      "line": "Blow softly, Leo! Like this.",
+      "caption": "Blow gently, Leo!",
+      "duration": 6.0,
+      "id": 2
+    },
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo holding the bubble wand near his speaker, blowing a perfect round rainbow bubble into the air, close-up shot, soft sunny glow",
+      "motion_prompt": "a single perfect bubble floats gently off the tip of the wand",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Hello new bubble friend!",
+      "caption": "A new bubble friend!",
+      "duration": 7.0,
+      "id": 3
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "The floating bubble touches Mochi's extended paw and bursts into tiny droplets, close-up shot, dramatic daylight",
+      "motion_prompt": "the bubble pops instantly and Leo jumps back clutching his chest",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "No! Bubble friend is gone!",
+      "caption": "Oh no! It popped!",
+      "duration": 5.0,
+      "id": 4
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia"
+      ],
+      "image_prompt": "Mia hands Leo a giant multi-loop bubble wand and points to a bucket of soap solution, wide shot, cheerful park atmosphere",
+      "motion_prompt": "Mia smiles encouragingly as Leo dips the big wand into soap",
+      "animate": false,
+      "speaker": "Mia",
+      "line": "Don't be sad! Try this one!",
+      "caption": "Try a bigger wand!",
+      "duration": 6.0,
+      "id": 5
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia",
+        "Mochi"
+      ],
+      "image_prompt": "Leo spins around in a circle holding the giant wand, filling the air with hundreds of sparkling bubbles while Mia claps and Mochi swats at them, wide shot, golden afternoon lighting",
+      "motion_prompt": "Leo twirls joyfully as a huge wave of colorful bubbles fills the screen",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Beep... learning! Endless bubble friends!",
+      "caption": "Beep... learning!",
+      "duration": 7.0,
+      "id": 6
+    }
+  ],
+  "writer": "gemini"
+}
