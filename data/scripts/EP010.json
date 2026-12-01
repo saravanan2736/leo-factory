@@ -1,0 +1,100 @@
+{
+  "title": "Leo Discovers Music",
+  "hook": "My legs are moving on their own!",
+  "mood": "funny",
+  "description": "When Mr. Rao turns on an old radio, Leo encounters music for the very first time and his robot body starts dancing!",
+  "hashtags": [
+    "#robot",
+    "#animation",
+    "#funny",
+    "#shorts",
+    "#leotherobot"
+  ],
+  "shots": [
+    {
+      "characters": [
+        "Leo",
+        "Mochi"
+      ],
+      "image_prompt": "Leo shaking and bouncing in a funny dance pose beside a vintage radio on a workbench in the junk shop, Mochi watching unimpressed from a stool, eye-screen displaying question marks, medium shot, warm sunlight",
+      "motion_prompt": "Leo bounces side to side rapidly while Mochi slowly blinks",
+      "animate": true,
+      "speaker": "Leo",
+      "line": "Beep! My legs are malfunctioning!",
+      "caption": "Help! My feet won't stop!",
+      "duration": 6.0,
+      "id": 1
+    },
+    {
+      "characters": [
+        "Mr. Rao",
+        "Leo"
+      ],
+      "image_prompt": "Mr. Rao turning a metallic dial on a vintage wooden radio inside the dusty cozy junk shop, Leo leaning closer in curiosity, close-up shot, golden hour lighting",
+      "motion_prompt": "Mr. Rao turns the radio dial as sound waves ripple out",
+      "animate": false,
+      "speaker": "Mr. Rao",
+      "line": "Let's put on some classic tunes, Leo.",
+      "caption": "Mr. Rao turns on the radio.",
+      "duration": 6.0,
+      "id": 2
+    },
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo standing near the radio with musical note symbols appearing on the eye-screen, camera tilted up at Leo, warm interior lighting",
+      "motion_prompt": "Leo tilts head slowly from side to side in wonder",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Beep? Sound magic?",
+      "caption": "What is this magical sound?",
+      "duration": 7.0,
+      "id": 3
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mia"
+      ],
+      "image_prompt": "Mia dancing cheerfully in the middle of the shop floor showing off a move, Leo attempting to mirror the pose clumsily, wide shot",
+      "motion_prompt": "Mia spins around while Leo awkwardly spins in a circle and stumbles",
+      "animate": true,
+      "speaker": "Mia",
+      "line": "It's called dancing, Leo! Just move to the beat!",
+      "caption": "It's called dancing!",
+      "duration": 8.0,
+      "id": 4
+    },
+    {
+      "characters": [
+        "Leo",
+        "Mochi",
+        "Mia",
+        "Mr. Rao"
+      ],
+      "image_prompt": "Leo full-body dancing enthusiastically while Mr. Rao laughs, Mochi resting on a shelf quietly tapping one paw, medium wide shot",
+      "motion_prompt": "Leo does a fast silly dance routine as Mochi rhythmically taps a paw",
+      "animate": true,
+      "speaker": "none",
+      "line": "",
+      "caption": "Even Mochi has the rhythm!",
+      "duration": 8.0,
+      "id": 5
+    },
+    {
+      "characters": [
+        "Leo"
+      ],
+      "image_prompt": "Leo striking a dramatic final bow pose, eye-screen showing glowing blue hearts, warm shop background, close-up shot",
+      "motion_prompt": "Leo bows deeply as bright hearts flash on the eye-screen",
+      "animate": false,
+      "speaker": "Leo",
+      "line": "Beep... music is happy! Beep... learning!",
+      "caption": "Beep... learning!",
+      "duration": 7.0,
+      "id": 6
+    }
+  ],
+  "writer": "gemini"
+}
