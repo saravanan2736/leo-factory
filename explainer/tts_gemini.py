@@ -15,9 +15,7 @@ import requests
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 KEY = os.environ["GEMINI_API_KEY"]
-STYLE = ("Read this aloud in natural, casual spoken Chennai Tamil, like a friendly, energetic tech YouTuber "
-         "explaining to a friend. Pronounce the English words (like bike, engine, piston, valve, crankshaft) "
-         "clearly in English. Read every single word, do not skip or add anything:\n\n")
+STYLE = "Say in casual, energetic Chennai Tamil, like a friendly tech YouTuber: "
 
 
 def pick_models():
@@ -56,8 +54,15 @@ def main(script_path, voice, out_dir):
     models = pick_models()
     timing = []
     for seg in script["segments"]:
-        pcm, mime = speak(models, seg["text"], voice)
-        rate = int(mime.split("rate=")[1].split(";")[0]) if "rate=" in mime else 24000
+        expected = len(seg["text"]) * 0.085  # seconds, rough speaking speed
+        for take in range(3):
+            pcm, mime = speak(models, seg["text"], voice)
+            rate = int(mime.split("rate=")[1].split(";")[0]) if "rate=" in mime else 24000
+            got = len(pcm) / 2 / rate
+            if got < expected * 1.6:
+                break
+            print(f"   take {take + 1} too long ({got:.1f}s vs ~{expected:.1f}s), probably read extra words; again")
+            time.sleep(10)
         raw = out / f"{seg['id']}_raw.wav"
         with wave.open(str(raw), "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
@@ -72,7 +77,7 @@ def main(script_path, voice, out_dir):
                                      str(wav)], capture_output=True, text=True).stdout)
         timing.append({"id": seg["id"], "file": wav.name, "seconds": round(secs, 3)})
         print(f"{voice} {seg['id']}: {secs:.1f}s")
-        time.sleep(7)  # stay under the free-tier per-minute limit
+        time.sleep(10)  # stay under the free-tier per-minute limit
     (out / "timing.json").write_text(json.dumps(timing, indent=2), encoding="utf-8")
     print(voice, "total %.1fs" % sum(t["seconds"] for t in timing))
 
