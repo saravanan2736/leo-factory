@@ -1,10 +1,17 @@
-"""Make one audio file per script segment with Gemini text-to-speech (free tier, needs GEMINI_API_KEY).
+"""Narration with Gemini text-to-speech (free tier, needs GEMINI_API_KEY).
+
+The whole script is spoken in ONE request (plain text only: Gemini TTS reads any instruction aloud,
+and the free tier allows only a few requests a day). The audio is then split into one clip per
+segment at the pauses nearest to where each segment should end, and every clip is transcribed back
+and compared with the script, so skipped or extra words are caught.
 
 usage: python tts_gemini.py <script.json> <voice_name> <out_dir>
 """
 import base64
+import difflib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -14,76 +21,173 @@ from pathlib import Path
 import requests
 
 API = "https://generativelanguage.googleapis.com/v1beta"
-KEY = os.environ["GEMINI_API_KEY"]
-STYLE = "Say in casual, energetic Chennai Tamil, like a friendly tech YouTuber: "
+KEY = os.environ.get("GEMINI_API_KEY", "")
+H = {"x-goog-api-key": KEY}
 
 
-def pick_models():
-    r = requests.get(f"{API}/models", params={"pageSize": 200}, headers={"x-goog-api-key": KEY}, timeout=30)
+def _models(want):
+    r = requests.get(f"{API}/models", params={"pageSize": 200}, headers=H, timeout=30)
     r.raise_for_status()
-    names = [m["name"].split("/", 1)[1] for m in r.json()["models"] if "tts" in m["name"]]
-    # flash first (bigger free quota), newest first; pro as backup
-    names.sort(key=lambda n: ("pro" in n, -float(next((p for p in n.replace("-", " ").split()
-                                                         if p.replace(".", "").isdigit()), 0))))
-    print("TTS models:", names)
-    return names
+    names = [m["name"].split("/", 1)[1] for m in r.json()["models"]
+             if "generateContent" in m.get("supportedGenerationMethods", [])]
+
+    def ver(n):
+        m = re.search(r"-(\d+(?:\.\d+)?)-", n)
+        return float(m.group(1)) if m else 0.0
+    if want == "tts":
+        out = [n for n in names if "tts" in n]
+        out.sort(key=lambda n: ("pro" in n, "lite" in n, -ver(n)))
+    else:
+        bad = ("tts", "image", "live", "lite", "audio", "embedding", "preview")
+        out = [n for n in names if "flash" in n and not any(b in n for b in bad)]
+        out.sort(key=lambda n: -ver(n))
+    return out
 
 
-def speak(models, text, voice):
-    body = {"systemInstruction": {"parts": [{"text": STYLE.rstrip(": ") + ". Speak only the user's text."}]},
-            "contents": [{"parts": [{"text": text}]}],
-            "generationConfig": {"responseModalities": ["AUDIO"],
-                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+def _post(model, body, tries=4):
     last = ""
-    for attempt in range(6):
-        for model in models:
-            try:
-                r = requests.post(f"{API}/models/{model}:generateContent", json=body,
-                                  headers={"x-goog-api-key": KEY}, timeout=180)
-            except requests.RequestException as e:
-                last = f"{model}: {e}"; print("  ", last); continue
+    for attempt in range(tries):
+        try:
+            r = requests.post(f"{API}/models/{model}:generateContent", json=body, headers=H, timeout=300)
             if r.status_code == 200:
-                part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
-                return base64.b64decode(part["data"]), part.get("mimeType", "")
-            last = f"{model} HTTP {r.status_code}: {r.text[:200]}"
-            print("  ", last)
-        time.sleep(20 * (attempt + 1))
+                return r.json()
+            last = f"{model} HTTP {r.status_code}: {r.text[:160]}"
+            if r.status_code == 400:
+                break
+        except requests.RequestException as e:
+            last = f"{model}: {e}"
+        print("  ", last)
+        time.sleep(15 * (attempt + 1))
     raise RuntimeError(last)
 
 
-def main(script_path, voice, out_dir):
+def speak(text, voice, tts_models):
+    body = {"contents": [{"parts": [{"text": text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    err = ""
+    for m in tts_models:
+        try:
+            part = _post(m, body, tries=2)["candidates"][0]["content"]["parts"][0]["inlineData"]
+            mime = part.get("mimeType", "")
+            rate = int(mime.split("rate=")[1].split(";")[0]) if "rate=" in mime else 24000
+            return base64.b64decode(part["data"]), rate
+        except (RuntimeError, KeyError, IndexError) as e:
+            err = str(e)
+    raise RuntimeError("TTS failed: " + err)
+
+
+def transcribe(wav_path, model):
+    data = base64.b64encode(Path(wav_path).read_bytes()).decode()
+    body = {"contents": [{"parts": [
+        {"text": "Transcribe this speech exactly, word for word. It is Tamil mixed with English words. Write Tamil "
+                 "in Tamil script and English words in English letters, numbers as digits. Output only the transcript."},
+        {"inlineData": {"mimeType": "audio/wav", "data": data}}]}]}
+    res = _post(model, body)
+    return "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"]).strip()
+
+
+def similarity(a, b):
+    norm = lambda s: re.sub(r"[\W_]+", "", s.lower())  # noqa: E731
+    return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio()
+
+
+# ------------------------------------------------------------------ audio helpers
+def write_wav(path, pcm, rate):
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
+
+
+def duration(path):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                 str(path)], capture_output=True, text=True).stdout)
+
+
+def silences(path, min_len=0.18):
+    out = subprocess.run(["ffmpeg", "-v", "info", "-i", str(path), "-af", f"silencedetect=noise=-38dB:d={min_len}",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", out)]
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", out)]
+    return list(zip(starts, ends))
+
+
+def align(wav_path, texts, model):
+    """Ask Gemini where each part of the script starts in the audio (seconds)."""
+    data = base64.b64encode(Path(wav_path).read_bytes()).decode()
+    parts = "\n".join(f"{i + 1}. {t}" for i, t in enumerate(texts))
+    body = {"contents": [{"parts": [
+        {"text": "This audio is a narration of the numbered script below, read in order. For each part, give the "
+                 "time in seconds (with decimals) where that part starts being spoken. Reply with only a JSON list "
+                 f"of {len(texts)} numbers.\n\n{parts}"},
+        {"inlineData": {"mimeType": "audio/wav", "data": data}}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
+    res = _post(model, body)
+    txt = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
+    starts = [float(x) for x in json.loads(txt)]
+    if len(starts) != len(texts):
+        raise RuntimeError(f"aligner returned {len(starts)} times for {len(texts)} parts")
+    return starts
+
+
+def split_points(starts, gaps, window=1.5):
+    """Snap each estimated part start to the nearest pause (within the window), keeping order."""
+    cuts = []
+    for t in starts[1:]:
+        near = [g for g in gaps if abs((g[0] + g[1]) / 2 - t) <= window and (not cuts or (g[0] + g[1]) / 2 > cuts[-1])]
+        mid = min(near, key=lambda g: abs((g[0] + g[1]) / 2 - t), default=None)
+        cuts.append((mid[0] + mid[1]) / 2 if mid else t)
+    return cuts
+
+
+def cut(src, dst, start, end):
+    trim = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+            "silenceremove=start_periods=1:start_threshold=-45dB,areverse")
+    args = ["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.3f}"] + (["-to", f"{end:.3f}"] if end else []) + \
+           ["-i", str(src), "-af", trim, "-ar", "48000", "-ac", "1", str(dst)]
+    subprocess.run(args, check=True)
+
+
+# ------------------------------------------------------------------ main
+def main(script_path, voice, out_dir, min_match=0.8):
     script = json.loads(Path(script_path).read_text(encoding="utf-8"))
+    segs = script["segments"]
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    models = pick_models()
-    timing = []
-    for seg in script["segments"]:
-        expected = len(seg["text"]) * 0.085  # seconds, rough speaking speed
-        for take in range(3):
-            pcm, mime = speak(models, seg["text"], voice)
-            rate = int(mime.split("rate=")[1].split(";")[0]) if "rate=" in mime else 24000
-            got = len(pcm) / 2 / rate
-            if got < expected * 1.6:
-                break
-            print(f"   take {take + 1} too long ({got:.1f}s vs ~{expected:.1f}s), probably read extra words; again")
-            time.sleep(10)
-        raw = out / f"{seg['id']}_raw.wav"
-        with wave.open(str(raw), "wb") as w:
-            w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
+    tts, text_model = _models("tts"), _models("text")[0]
+    print("TTS models:", tts, "| checker:", text_model)
+
+    full = out / "_full.wav"
+    pcm, rate = speak("\n\n".join(s["text"] for s in segs), voice, tts)
+    write_wav(full, pcm, rate)
+    total = duration(full)
+    starts = align(full, [s["text"] for s in segs], text_model)
+    cuts = split_points(starts, silences(full))
+    bounds = [0.0] + cuts + [None]
+    print(f"{voice}: {total:.1f}s, split at " + ", ".join(f"{c:.2f}" for c in cuts))
+
+    timing, report = [], []
+    for i, seg in enumerate(segs):
         wav = out / f"{seg['id']}.wav"
-        # 48 kHz, trim silence at both ends
-        trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse," \
-               "silenceremove=start_periods=1:start_threshold=-45dB,areverse"
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", trim, "-ar", "48000", "-ac", "1",
-                        str(wav)], check=True)
-        raw.unlink()
-        secs = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                                     str(wav)], capture_output=True, text=True).stdout)
-        timing.append({"id": seg["id"], "file": wav.name, "seconds": round(secs, 3)})
-        print(f"{voice} {seg['id']}: {secs:.1f}s")
-        time.sleep(10)  # stay under the free-tier per-minute limit
+        cut(full, wav, bounds[i], bounds[i + 1])
+        for take in range(3):
+            heard = transcribe(wav, text_model)
+            score = similarity(seg["text"], heard)
+            print(f"[{seg['id']}] {score:.2f}  heard: {heard}")
+            if score >= min_match:
+                break
+            print(f"   words missing or extra, re-making this part alone (take {take + 2})")
+            pcm, rate = speak(seg["text"], voice, tts)
+            write_wav(out / "_part.wav", pcm, rate)
+            cut(out / "_part.wav", wav, 0, None)
+        timing.append({"id": seg["id"], "file": wav.name, "seconds": round(duration(wav), 3)})
+        report.append({"id": seg["id"], "match": round(score, 3), "heard": heard})
+        time.sleep(3)
+    for f in out.glob("_*.wav"):
+        f.unlink()
     (out / "timing.json").write_text(json.dumps(timing, indent=2), encoding="utf-8")
-    print(voice, "total %.1fs" % sum(t["seconds"] for t in timing))
+    (out / "check.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    bad = [r["id"] for r in report if r["match"] < min_match]
+    print(voice, "total %.1fs" % sum(t["seconds"] for t in timing), "| below match:", bad or "none")
 
 
 if __name__ == "__main__":
