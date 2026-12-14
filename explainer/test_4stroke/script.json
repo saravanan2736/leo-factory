@@ -1,0 +1,21 @@
+{
+  "title": "How a 4-Stroke Bike Engine Works",
+  "segments": [
+    {"id": "hook", "scene": "hook", "caption": "50 BLASTS / SECOND",
+     "text": "6000 RPM-ல ஓடும்போது, உங்க bike engine ஒரு second-ல 50 தடவை வெடிக்குது! தெரியுமா?"},
+    {"id": "intro", "scene": "intro", "caption": "4-STROKE ENGINE",
+     "text": "இந்த magic-க்கு பேரு, 4-stroke cycle. நாலே நாலு simple steps."},
+    {"id": "intake", "scene": "intake", "caption": "1  INTAKE",
+     "text": "Step 1, Intake. Piston கீழ இறங்குது. Intake valve திறந்து, air-உம் petrol-உம் கலந்த mixture உள்ள வருது."},
+    {"id": "compression", "scene": "compression", "caption": "2  COMPRESSION",
+     "text": "Step 2, Compression. ரெண்டு valve-உம் மூடிக்குது. Piston மேல ஏறி, அந்த mixture-ஐ நல்லா squeeze பண்ணுது."},
+    {"id": "power", "scene": "power", "caption": "3  POWER",
+     "text": "Step 3, Power. Spark plug ஒரு சின்ன spark அடிக்குது. Mixture வெடிச்சு, piston-ஐ வேகமா கீழ தள்ளுது. இது தான் உங்க bike-ஓட power!"},
+    {"id": "exhaust", "scene": "exhaust", "caption": "4  EXHAUST",
+     "text": "Step 4, Exhaust. Exhaust valve திறக்குது. Piston மேல ஏறி, எரிஞ்ச gas-ஐ silencer வழியா வெளிய தள்ளுது."},
+    {"id": "crank", "scene": "crank", "caption": "UP-DOWN  →  ROUND",
+     "text": "Piston-ஓட மேல கீழ movement-ஐ, crankshaft சுத்துற motion-ஆ மாத்துது. அந்த சுத்து தான், chain வழியா உங்க back wheel-க்கு போகுது."},
+    {"id": "outro", "scene": "outro", "caption": "4 STROKES = 2 TURNS",
+     "text": "நாலு stroke-க்கு, crankshaft ரெண்டு தடவை சுத்துது. இது மாதிரி engine secrets-க்கு, Scarf and Bolts-ஐ follow பண்ணுங்க!"}
+  ]
+}

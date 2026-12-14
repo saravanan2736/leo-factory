@@ -1,0 +1,25 @@
+name: Voice test
+# Runs only when the voice-test branch is pushed. Makes Gemini TTS voices for the test script.
+on:
+  push:
+    branches: [voice-test]
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install requests
+      - name: Make voices
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          cd explainer
+          for v in Puck Kore; do
+            python tts_gemini.py test_4stroke/script.json "$v" "out/voice_gemini_$v"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: voices, path: explainer/out}
