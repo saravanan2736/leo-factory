@@ -30,14 +30,18 @@ def pick_models():
 
 
 def speak(models, text, voice):
-    body = {"contents": [{"parts": [{"text": STYLE + text}]}],
+    body = {"systemInstruction": {"parts": [{"text": STYLE.rstrip(": ") + ". Speak only the user's text."}]},
+            "contents": [{"parts": [{"text": text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
     last = ""
     for attempt in range(6):
         for model in models:
-            r = requests.post(f"{API}/models/{model}:generateContent", json=body,
-                              headers={"x-goog-api-key": KEY}, timeout=180)
+            try:
+                r = requests.post(f"{API}/models/{model}:generateContent", json=body,
+                                  headers={"x-goog-api-key": KEY}, timeout=180)
+            except requests.RequestException as e:
+                last = f"{model}: {e}"; print("  ", last); continue
             if r.status_code == 200:
                 part = r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]
                 return base64.b64decode(part["data"]), part.get("mimeType", "")

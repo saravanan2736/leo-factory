@@ -26,9 +26,12 @@ def main(script_path, *dirs):
             data = base64.b64encode((Path(d) / f"{seg['id']}.wav").read_bytes()).decode()
             body = {"contents": [{"parts": [{"text": PROMPT}, {"inlineData": {"mimeType": "audio/wav", "data": data}}]}]}
             for attempt in range(5):
-                r = requests.post(f"{API}/models/{m}:generateContent", json=body, headers={"x-goog-api-key": KEY}, timeout=180)
-                if r.status_code == 200:
-                    break
+                try:
+                    r = requests.post(f"{API}/models/{m}:generateContent", json=body, headers={"x-goog-api-key": KEY}, timeout=180)
+                    if r.status_code == 200:
+                        break
+                except requests.RequestException:
+                    pass
                 print("  retry", r.status_code); time.sleep(20)
             text = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
             print(f"[{seg['id']}] SCRIPT: {seg['text']}\n[{seg['id']}] HEARD:  {text.strip()}\n")
