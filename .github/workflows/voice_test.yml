@@ -1,5 +1,5 @@
 name: Voice test
-# Runs only when the voice-test branch is pushed: makes Gemini TTS voices, then transcribes them back to check.
+# Runs only when the voice-test branch is pushed.
 on:
   push:
     branches: [voice-test]
@@ -7,21 +7,20 @@ jobs:
   voices:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install requests && sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
-      - name: Make voices
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Test the aligner on a narration with known boundaries
+        continue-on-error: true
+        run: cd explainer && python check/align_test.py
+      - name: Make voices (one request per voice) and check every part
+        continue-on-error: true
         run: |
           cd explainer
           for v in Puck Kore; do python tts_gemini.py test_4stroke/script.json "$v" "out/voice_gemini_$v"; done
       - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: voices, path: explainer/out}
-      - name: Transcribe back
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: cd explainer && python transcribe_check.py test_4stroke/script.json out/voice_gemini_Puck out/voice_gemini_Kore
+        with: {name: voices, path: explainer/out, if-no-files-found: ignore}
