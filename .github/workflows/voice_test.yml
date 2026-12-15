@@ -1,12 +1,12 @@
 name: Voice test
-# Runs only when the voice-test branch is pushed.
+# Runs only when the voice-test branch is pushed: makes the narration for the long 4-stroke video.
 on:
   push:
     branches: [voice-test]
 jobs:
   voices:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
@@ -14,13 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install requests && sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null
-      - name: Test the aligner on a narration with known boundaries
-        continue-on-error: true
-        run: cd explainer && python check/align_test.py
-      - name: Make voices (one request per voice) and check every part
-        continue-on-error: true
-        run: |
-          cd explainer
-          for v in Puck Kore; do python tts_gemini.py test_4stroke/script.json "$v" "out/voice_gemini_$v"; done
+      - name: Make the narration (Puck) and check every part
+        run: cd explainer && python tts_gemini.py long_4stroke/script.json Puck out/long_puck
       - uses: actions/upload-artifact@v4
-        with: {name: voices, path: explainer/out, if-no-files-found: ignore}
+        if: always()
+        with: {name: long_voice, path: explainer/out, if-no-files-found: ignore}

@@ -148,7 +148,7 @@ def cut(src, dst, start, end):
 
 
 # ------------------------------------------------------------------ main
-def main(script_path, voice, out_dir, min_match=0.8):
+def main(script_path, voice, out_dir, min_match=0.8, max_chunk=1400):
     script = json.loads(Path(script_path).read_text(encoding="utf-8"))
     segs = script["segments"]
     out = Path(out_dir)
@@ -156,19 +156,32 @@ def main(script_path, voice, out_dir, min_match=0.8):
     tts, text_model = _models("tts"), _models("text")[0]
     print("TTS models:", tts, "| checker:", text_model)
 
-    full = out / "_full.wav"
-    pcm, rate = speak("\n\n".join(s["text"] for s in segs), voice, tts)
-    write_wav(full, pcm, rate)
-    total = duration(full)
-    starts = align(full, [s["text"] for s in segs], text_model)
-    cuts = split_points(starts, silences(full))
-    bounds = [0.0] + cuts + [None]
-    print(f"{voice}: {total:.1f}s, split at " + ", ".join(f"{c:.2f}" for c in cuts))
+    # long scripts go in chunks of ~1400 characters (a few requests per video, reliable output)
+    chunks, cur = [], []
+    for s in segs:
+        if cur and sum(len(x["text"]) for x in cur) + len(s["text"]) > max_chunk:
+            chunks.append(cur); cur = []
+        cur.append(s)
+    chunks.append(cur)
+    for k, chunk in enumerate(chunks):
+        full = out / f"_full{k}.wav"
+        pcm, rate = speak("\n\n".join(s["text"] for s in chunk), voice, tts)
+        write_wav(full, pcm, rate)
+        total = duration(full)
+        if len(chunk) == 1:
+            cuts = []
+        else:
+            starts = align(full, [s["text"] for s in chunk], text_model)
+            cuts = split_points(starts, silences(full))
+        bounds = [0.0] + cuts + [None]
+        print(f"{voice} chunk {k + 1}/{len(chunks)}: {total:.1f}s, split at " + ", ".join(f"{c:.2f}" for c in cuts))
+        for i, seg in enumerate(chunk):
+            cut(full, out / f"{seg['id']}.wav", bounds[i], bounds[i + 1])
+        time.sleep(8)
 
     timing, report = [], []
-    for i, seg in enumerate(segs):
+    for seg in segs:
         wav = out / f"{seg['id']}.wav"
-        cut(full, wav, bounds[i], bounds[i + 1])
         for take in range(3):
             heard = transcribe(wav, text_model)
             score = similarity(seg["text"], heard)
