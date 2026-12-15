@@ -1,0 +1,5 @@
+pycairo
+numpy
+scipy
+requests
+edge-tts

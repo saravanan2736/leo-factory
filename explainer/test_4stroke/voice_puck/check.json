@@ -1,0 +1,42 @@
+[
+  {
+    "id": "hook",
+    "match": 1.0,
+    "heard": "6000 RPM-ல ஓடும்போது உங்க bike engine ஒரு second-ல 50 தடவை வெடிக்குது தெரியுமா?"
+  },
+  {
+    "id": "intro",
+    "match": 1.0,
+    "heard": "இந்த magicக்கு பேரு 4 stroke cycle. நாலே நாலு simple steps."
+  },
+  {
+    "id": "intake",
+    "match": 0.985,
+    "heard": "Step 1 intake piston கீழே இறங்குது intake valve திறந்து air-ம் petrol-ம் கலந்த mixture உள்ள வருது"
+  },
+  {
+    "id": "compression",
+    "match": 0.985,
+    "heard": "Step 2, compression. ரெண்டு valve-உம் மூடிக்குது. piston மேல ஏறி அந்த mixture-அ நல்லா squeeze பண்ணுது."
+  },
+  {
+    "id": "power",
+    "match": 0.987,
+    "heard": "Step 3, Power. Spark plug ஒரு சின்ன spark அடிக்குது. Mixture வெடிச்சு piston-அ வேகமா கீழ தள்ளுது. இதுதான் உங்க bike-ஓட power."
+  },
+  {
+    "id": "exhaust",
+    "match": 0.985,
+    "heard": "Step 4 exhaust. Exhaust valve திறக்குது, piston மேல ஏறி எரிஞ்ச gas-அ silencer வழியா வெளிய தள்ளுது."
+  },
+  {
+    "id": "crank",
+    "match": 0.981,
+    "heard": "Piston-ோட மேலே கீழ movement-அ crankshaft சுத்துற motion-ஆ மாத்துது. அந்த சுத்து தான் chain வழியா உங்க back wheel-க்கு போகுது."
+  },
+  {
+    "id": "outro",
+    "match": 0.939,
+    "heard": "4 stroke-க்கு crankshaft 2 தடவ சுத்துது. இது மாதிரி engine secrets-க்கு Scarf and Bolts-அ follow பண்ணுங்க."
+  }
+]

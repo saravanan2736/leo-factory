@@ -1,0 +1,42 @@
+[
+  {
+    "id": "hook",
+    "file": "hook.wav",
+    "seconds": 6.074
+  },
+  {
+    "id": "intro",
+    "file": "intro.wav",
+    "seconds": 4.991
+  },
+  {
+    "id": "intake",
+    "file": "intake.wav",
+    "seconds": 7.207
+  },
+  {
+    "id": "compression",
+    "file": "compression.wav",
+    "seconds": 6.412
+  },
+  {
+    "id": "power",
+    "file": "power.wav",
+    "seconds": 8.765
+  },
+  {
+    "id": "exhaust",
+    "file": "exhaust.wav",
+    "seconds": 7.158
+  },
+  {
+    "id": "crank",
+    "file": "crank.wav",
+    "seconds": 7.175
+  },
+  {
+    "id": "outro",
+    "file": "outro.wav",
+    "seconds": 6.376
+  }
+]

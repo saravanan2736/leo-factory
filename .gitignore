@@ -4,3 +4,15 @@ __pycache__/
 *.pyc
 assets/music/*
 !assets/music/.keep
+
+# explainer: renders and scratch output
+explainer/**/*.mp4
+explainer/**/frames/
+explainer/**/f3/
+explainer/**/f4/
+explainer/**/gem/
+explainer/**/gem2/
+explainer/**/trim_*/
+explainer/**/audio_demo/
+explainer/**/voice_ta-IN-*/
+explainer/**/out/
