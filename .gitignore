@@ -16,3 +16,6 @@ explainer/**/trim_*/
 explainer/**/audio_demo/
 explainer/**/voice_ta-IN-*/
 explainer/**/out/
+explainer/**/prev*/
+explainer/**/fake_voice/
+explainer/**/*.timeline.json

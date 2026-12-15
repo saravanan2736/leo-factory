@@ -271,6 +271,8 @@ def soft_blob(c, x, y, r, rgb, a):
 def draw_gas(c, phi, top_y, t, burst, stroke=None):
     phase = stroke or phase_of(phi)
     p = min(max((phi - PHASES.index(phase) * 180) / 180, 0), 1) if stroke else (phi % 180) / 180
+    if phase == "power" and burst <= 0 and p < 0.02:   # not fired yet: still squeezed mixture
+        phase, p = "compression", 1.0
     h = max(top_y - HEAD_Y, 1)
     c.save()
     c.rectangle(BORE_L, HEAD_Y, BORE_R - BORE_L, h)
@@ -378,7 +380,7 @@ def draw_ports(c, phi, t):
 def draw_valve(c, x, lift, open_col):
     y = HEAD_Y + lift
     # stem
-    c.set_source(cyl(x - 8, x + 8, STEEL)); c.rectangle(x - 8, 440, 16, y - 440); c.fill()
+    c.set_source(cyl(x - 8, x + 8, STEEL)); c.rectangle(x - 8, 440 + lift, 16, HEAD_Y - 440); c.fill()
     # head (mushroom)
     c.move_to(x - 46, y); c.line_to(x + 46, y); c.line_to(x + 14, y - 24); c.line_to(x - 14, y - 24); c.close_path()
     c.set_source(cyl(x - 46, x + 46, STEEL)); c.fill_preserve()
@@ -386,8 +388,8 @@ def draw_valve(c, x, lift, open_col):
         c.set_source_rgba(*open_col, 0.35); c.fill_preserve()
     c.set_source_rgba(0.1, 0.1, 0.12, 0.9); c.set_line_width(2); c.stroke()
     # spring as a coil
-    top, bot = 452, 522
-    span = bot - top + lift * 0.6
+    top, bot = 452 + lift, 522   # the retainer moves down with the stem, the spring squeezes
+    span = bot - top
     turns = 7
     c.set_line_width(6)
     pts = [(x + 25 * math.cos(math.pi * i / 10), top + span * i / (turns * 20)) for i in range(turns * 20 + 1)]
