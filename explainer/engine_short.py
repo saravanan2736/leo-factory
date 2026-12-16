@@ -599,7 +599,7 @@ def draw_drive(c, theta, a):
 # ------------------------------------------------------------------ layout: Shorts safe zone
 # On phones YouTube covers the right edge (like/comment/share buttons), the bottom ~420 px
 # (title, channel name) and a strip at the top. Everything important stays inside SAFE.
-SAFE = (48, 150, 892, 1480)       # x0, y0, x1, y1
+SAFE = (100, 150, 980, 1480)      # x0, y0, x1, y1 (centred on the frame: x 540)
 MIDX = (SAFE[0] + SAFE[2]) / 2    # 470: horizontal centre of the safe zone
 FOCUS = (MIDX, 930)               # screen point the camera looks through
 VIEW_TOP = 404                    # picture window starts below the caption + chips
@@ -949,7 +949,7 @@ def continuous(phi):
 
 def draw_recap(c, t):
     """Outro: the four strokes side by side, each looping."""
-    cells = [(270, 760), (690, 760), (270, 1210), (690, 1210)]
+    cells = [(330, 760), (750, 760), (330, 1210), (750, 1210)]
     for k, (x, y) in enumerate(cells):
         loop = (t * 150) % 180
         phi = k * 180 + loop
