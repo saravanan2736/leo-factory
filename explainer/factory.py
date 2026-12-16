@@ -1,10 +1,11 @@
-"""Scarf and Bolts explainer factory: topic → script (you approve) → voice + videos (you approve) → YouTube.
+"""Scarf and Bolts explainer factory: topic → script → voice + videos (you approve) → YouTube.
 
-Runs on GitHub Actions; the laptop can be off. You steer it from Google Drive (folder ScarfAndBolts):
+Runs on GitHub Actions; the laptop can be off. You only check the finished videos, in Google Drive
+(folder ScarfAndBolts):
 
-  1_review/      new things waiting for you: "EX002 Script - ..." or "EX002 Video - ..."
-  2_approved/    move a folder here = yes  (script → videos get made; videos → uploaded to YouTube)
-  3_rejected/    move a folder here = no   (put your reason in a note.txt inside; scripts get rewritten)
+  1_review/      new videos waiting for you: "EX002 Video - ..."
+  2_approved/    move the folder here = yes → uploaded to YouTube
+  3_rejected/    move it here = no, with a note.txt saying why → script rewritten with your note, videos re-made
   4_published/   archive
 
     python explainer/factory.py tick            # every few hours: check Drive, write the next script
@@ -35,17 +36,11 @@ CONFIG = {
     "youtube": {"enabled": True, "privacy": "private", "schedule_hour_utc": 12,
                 "category_id": "27", "made_for_kids": False},   # 27 = Education
 }
-README_SCRIPT = """NEW SCRIPT: {title}
-
-Read SCRIPT.md (the narration, scene by scene).
-  Good?  Move this whole folder to 2_approved  → the voice, long video and Shorts get made (about 2 hours).
-  Not good?  Move it to 3_rejected and put a note.txt inside saying what to change → it gets rewritten.
-"""
 README_VIDEO = """NEW VIDEOS: {title}
 
 long.mp4 = the full video, short_*.mp4 = the Shorts.  check.json = word check of the narration.
   Good?  Move this whole folder to 2_approved  → uploaded to YouTube ({privacy}).
-  Not good?  Move it to 3_rejected with a note.txt (what's wrong) → it waits for a fix.
+  Not good?  Move it to 3_rejected with a note.txt (what's wrong) → script rewritten, videos re-made.
 """
 
 
@@ -129,13 +124,8 @@ def write_script(e, note=""):
     d.mkdir(parents=True, exist_ok=True)
     (d / "script.json").write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
     (d / "SCRIPT.md").write_text(writer.to_markdown(s), encoding="utf-8")
-    up = WORK / "up" / e["code"]
-    shutil.rmtree(up, ignore_errors=True); up.mkdir(parents=True)
-    shutil.copy(d / "SCRIPT.md", up); shutil.copy(d / "script.json", up)
-    (up / "README.txt").write_text(README_SCRIPT.format(title=s["title"]), encoding="utf-8")
-    drive_up(up, f"1_review/{folder(e, 'Script')}")
-    e.update(status="script_review", title=s["title"], notes="", script_at=now().isoformat())
-    log(f"{e['code']}: script ready for review → Drive 1_review/{folder(e, 'Script')}")
+    e.update(status="building", title=s["title"], notes="", script_at=now().isoformat())
+    log(f"{e['code']}: script written ({len(s['segments'])} scenes) → building the videos")
 
 
 def build(code):
@@ -179,7 +169,7 @@ def build(code):
                                     encoding="utf-8")
     drive_up(out, f"1_review/{folder(e, 'Video')}")
     st = load(); e = get(st, code)
-    e.update(status="video_review", notes="", built_at=now().isoformat())
+    e.update(status="video_review", notes="", tries=0, built_at=now().isoformat())
     save(st)
     log(f"{code}: videos ready for review → Drive 1_review/{folder(e, 'Video')}")
 
@@ -210,36 +200,31 @@ def tick():
     to_build = []
     for e in st["episodes"]:
         try:
-            if e["status"] == "script_review":
-                stage, name = find(e, "Script")
-                if stage == "2_approved":
-                    drive_move(f"2_approved/{name}", f"4_published/{name}")
-                    e.update(status="building", notes="")
-                    to_build.append(e["code"])
-                elif stage == "3_rejected":
-                    note = drive_read(f"3_rejected/{name}/note.txt").strip()
-                    drive_move(f"3_rejected/{name}", f"3_rejected/_old/{name} {now():%Y%m%d-%H%M}")
-                    write_script(e, note or "Make it clearer and more interesting.")
-            elif e["status"] == "building" and e.get("retry_build"):
-                to_build.append(e["code"]); e.pop("retry_build")
+            if e["status"] == "building" and e.get("notes", "").startswith("build:") and e.get("tries", 0) < 2:
+                e["tries"] = e.get("tries", 0) + 1          # a failed build is tried again (twice at most)
+                to_build.append(e["code"])
             elif e["status"] == "video_review":
                 stage, name = find(e, "Video")
                 if stage == "2_approved":
                     publish(e)
-                elif stage == "3_rejected":
-                    note = drive_read(f"3_rejected/{name}/note.txt").strip()
-                    e.update(status="video_rejected", notes=note or "rejected without a note")
-                    log(f"{e['code']}: videos rejected: {e['notes']}")
+                elif stage == "3_rejected":  # rewrite the script with the note, make new voice + videos
+                    note = drive_read(f"3_rejected/{name}/note.txt").strip() or "Make it clearer and more interesting."
+                    drive_move(f"3_rejected/{name}", f"3_rejected/_old/{name} {now():%Y%m%d-%H%M}")
+                    rclone("purge", dpath(f"0_work/{e['code']}"), check=False)
+                    log(f"{e['code']}: videos rejected ({note}) → rewriting")
+                    write_script(e, note)
+                    to_build.append(e["code"])
         except Exception as ex:  # keep going with the others; retried next tick
             e["notes"] = f"{type(ex).__name__}: {str(ex)[:300]}"
             log(f"{e['code']}: error: {ex}")
-    open_ = [e for e in st["episodes"] if e["status"] in ("script_review", "building", "video_review")]
+    open_ = [e for e in st["episodes"] if e["status"] in ("building", "video_review")]
     last = max((e.get("script_at", "") for e in st["episodes"]), default="")
     due = not last or now() - datetime.fromisoformat(last) >= timedelta(days=CONFIG["days_between_scripts"])
     nxt = next((e for e in st["episodes"] if e["status"] == "todo"), None)
     if nxt and due and len(open_) < CONFIG["max_open"]:
         try:
             write_script(nxt)
+            to_build.append(nxt["code"])
         except Exception as ex:
             nxt["notes"] = f"script: {str(ex)[:300]}"
             log(f"{nxt['code']}: script failed: {ex}")
