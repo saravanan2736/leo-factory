@@ -52,6 +52,36 @@ def C(wx, wy, z):
 WIDE = C(540, 930, 0.95)
 
 
+PORTRAIT = False
+
+
+def set_portrait():
+    """Switch every layout constant to the vertical Short (1080x1920, Shorts safe zone)."""
+    global PORTRAIT, W, H, FOCUS, K, WIDE, PANEL, PX, PY, PW, PH, PMX
+    global L_TOP, L_MID, L_LOW, L_BOT, R_TOP, R_MID, R_LOW, R_BOT
+    PORTRAIT = True
+    W, H = 1080, 1920
+    es.W, es.H = W, H
+    es.GRAIN, es._GRAIN_BUF = es._grain()
+    es.VIEW_TOP = 404
+    FOCUS = (es.MIDX, 770)
+    es.FOCUS = FOCUS
+    K = 0.68
+    WIDE = C(540, 930, 0.95)
+    PANEL = (es.SAFE[0], 1125, es.SAFE[2] - es.SAFE[0], 350)
+    PX, PY, PW, PH = PANEL
+    PMX = PX + PW / 2
+    x0, x1 = es.SAFE[0], es.SAFE[2]
+    L_TOP, L_MID, L_LOW, L_BOT = (x0, 520), (x0, 720), (x0, 900), (x0, 1050)
+    R_TOP, R_MID, R_LOW, R_BOT = (x1, 520), (x1, 720), (x1, 900), (x1, 1050)
+
+
+def text_fit(c, s, x, y, size, maxw, rgb=(1, 1, 1), alpha=1.0, bold=True, shadow=False):
+    font(c, size, bold)
+    w = c.text_extents(s).x_advance
+    text_center(c, s, x, y, size * min(1, maxw / max(w, 1)), rgb, alpha, bold, shadow=shadow)
+
+
 def lerp(a, b, k):
     return a + (b - a) * k
 
@@ -71,6 +101,9 @@ def fade_io(frac, dur, a=0.25):
 
 # ------------------------------------------------------------------ shared overlays
 def caption(c, s, lt, sub=None):
+    if PORTRAIT:
+        es.draw_caption(c, s, lt, sub)
+        return
     k = pop(lt, 0.22)
     g = cairo.LinearGradient(0, 0, 0, 220)
     g.add_color_stop_rgba(0, 0.01, 0.02, 0.03, 0.85); g.add_color_stop_rgba(1, 0.01, 0.02, 0.03, 0)
@@ -89,6 +122,9 @@ def caption(c, s, lt, sub=None):
 
 
 def brand(c):
+    if PORTRAIT:
+        es.draw_brand(c)
+        return
     font(c, 24); e = c.text_extents("SCARF AND BOLTS")
     x0 = W - 60 - e.x_advance
     es.bolt_icon(c, x0 - 22, 1036, 13, ACCENT, 0.8)
@@ -148,12 +184,18 @@ def count_text(v, fmt):
 
 # ------------------------------------------------------------------ the engine on stage
 def engine(c, cam, phi, t, spark=0.0, burst=0.0, glow=0.0, wheel=0.0, stroke=None, shadow=True, shake=(0, 0)):
+    c.save()
+    if PORTRAIT:  # stage = between the caption and the info card
+        c.rectangle(0, es.VIEW_TOP, W, PY - 12 - es.VIEW_TOP); c.clip()
     if shadow:
         es.soft_shadow(c, cam, es.engine_silhouette, (20, 30), 0.55, 10)
     c.save()
     es.cam_apply(c, cam, shake)
     pin = es.draw_engine(c, phi, t, spark, burst, glow, wheel, stroke)
     c.restore()
+    c.restore()
+    if PORTRAIT:
+        es.view_edge(c)
     return pin
 
 
@@ -395,11 +437,11 @@ def icon(c, kind, x, y, s, rgb=ACCENT, alpha=1.0):
     c.restore()
 
 
-def stamp(c, s, x, y, rgb, k, angle=-0.12):
+def stamp(c, s, x, y, rgb, k, angle=-0.12, size=1.0):
     """Rubber stamp that slams in."""
     if k <= 0:
         return
-    sc = 1 + 1.4 * (1 - min(k, 1)) ** 2
+    sc = (1 + 1.4 * (1 - min(k, 1)) ** 2) * size
     c.save(); c.translate(x, y); c.rotate(angle); c.scale(sc, sc)
     font(c, 96); e = c.text_extents(s)
     w, h = e.x_advance + 70, 140
@@ -816,6 +858,21 @@ def scene_flywheel(c, x):
         if a > 0:
             x.once("fw", "pop", 0.34)
         label(c, "Flywheel", cam, (CX + 160, CY + 150), R_BOT, a)
+        if PORTRAIT:
+            pm_power = 360 <= pm < 540
+            card(c, PX, PY, PW, PH, fa)
+            text_center(c, "STORED ENERGY", PMX, PY + 55, 34, SOFT, fa)
+            bx, by, bw, bh = PX + 50, PY + 95, PW - 100, 66
+            rrect(c, bx, by, bw, bh, 33); c.set_source_rgba(1, 1, 1, 0.08 * fa); c.fill()
+            g = cairo.LinearGradient(bx, 0, bx + bw, 0)
+            g.add_color_stop_rgba(0, 1, 0.75, 0.2, fa); g.add_color_stop_rgba(1, 1, 0.4, 0.05, fa)
+            rrect(c, bx, by, max(66, bw * energy), bh, 33); c.set_source(g); c.fill()
+            text_center(c, "POWER stroke: filling up" if pm_power else "Other strokes: using it", PMX, PY + 225, 44,
+                        PHASE["power"] if pm_power else WHITE, fa)
+            text_center(c, "→ smooth turning", PMX, PY + 292, 38, ACCENT, fa, bold=False)
+            if 360 <= pm < 380:
+                x.ev.once(("fwthump", int(phi // 720)), "thump")
+    if fa > 0 and not PORTRAIT:
         panel(c, fa)
         dial(c, phi, PMX, PY + 220, 120, fa, show_text=False)
         text_center(c, "STORED ENERGY", PMX, PY + 450, 30, SOFT, fa)
@@ -833,16 +890,18 @@ def scene_flywheel(c, x):
     if q > 0:  # the question card first
         c.set_source_rgba(0.01, 0.015, 0.025, 0.86 * q); c.paint()
         k = pop(lt, 0.3)
-        text_center(c, "?", W / 2, 360, 220, ACCENT, q * min(1, k), scale=0.6 + 0.4 * min(k, 1), shadow=True)
-        text_center(c, "4 strokes  ·  only 1 gives power", W / 2, 610, 60, WHITE, q * clamp01(lt * 3 - 0.6))
+        qx, dy, mw = (es.MIDX, 330, 820) if PORTRAIT else (W / 2, 0, 1700)
+        bx0 = qx - 410
+        text_center(c, "?", qx, 360 + dy, 220, ACCENT, q * min(1, k), scale=0.6 + 0.4 * min(k, 1), shadow=True)
+        text_fit(c, "4 strokes  ·  only 1 gives power", qx, 610 + dy, 60, mw, WHITE, q * clamp01(lt * 3 - 0.6))
         for i in range(4):
             col = PHASE[PHASES[i]]
             a2 = q * pop(lt - 0.8 - i * 0.2)
-            rrect(c, 560 + i * 210, 700, 180, 100, 24)
+            rrect(c, bx0 + i * 210, 700 + dy, 190, 100, 24)
             c.set_source_rgba(*col, (0.95 if i == 2 else 0.25) * a2); c.fill()
-            text_center(c, ["IN", "COMP", "POWER", "EX"][i], 650 + i * 210, 750, 34,
+            text_center(c, ["IN", "COMP", "POWER", "EX"][i], bx0 + 95 + i * 210, 750 + dy, 34,
                         (0.03, 0.05, 0.08) if i == 2 else WHITE, a2)
-        text_center(c, "So who moves the piston in the other 3?", W / 2, 880, 40, SOFT, q * clamp01(x.at(0.15) * 3), bold=False)
+        text_fit(c, "So who moves the piston in the other 3?", qx, 880 + dy, 40, mw, SOFT, q * clamp01(x.at(0.15) * 3), bold=False)
         x.once("q", "pop", 0.0)
     caption(c, x.seg["caption"], lt)
 
@@ -853,7 +912,10 @@ def scene_camshaft(c, x):
     spark, burst = running(phi)
     cam = es.cam_at(frac, [(0, C(540, 470, 2.2)), (0.3, C(540, 470, 2.2)), (0.38, C(540, 830, 0.8)), (1, C(540, 830, 0.8))])
     engine(c, cam, phi, t, spark, burst)
-    c.save(); es.cam_apply(c, cam)
+    c.save()
+    if PORTRAIT:
+        c.rectangle(0, es.VIEW_TOP, W, PY - 12 - es.VIEW_TOP); c.clip()
+    es.cam_apply(c, cam)
     draw_camshafts(c, phi, ramp(frac, 0.02, 0.1), ramp(frac, 0.3, 0.4))
     es.draw_spark_plug(c, spark)
     c.restore()
@@ -866,7 +928,25 @@ def scene_camshaft(c, x):
             x.once(s, "pop", f)
         label(c, s, cam, anchor, spot, a)
     pa = ramp(frac, 0.45, 0.55)
-    if pa > 0:
+    if pa > 0 and PORTRAIT:
+        card(c, PX, PY, PW, PH, pa)
+        turns_crank = phi / 360
+        for i, (nm, ang, r, n) in enumerate((("CRANKSHAFT", math.radians(phi), 42, turns_crank),
+                                            ("CAMSHAFT", math.radians(phi) / 2, 84, turns_crank / 2))):
+            xx, yy = PX + PW * (0.2 + 0.6 * i), PY + 115
+            c.save(); c.translate(xx, yy); c.rotate(ang)
+            teeth = 12 if i == 0 else 24
+            for k in range(teeth):
+                c.rotate(2 * math.pi / teeth); c.rectangle(-4, -r - 6, 8, 10)
+            c.arc(0, 0, r, 0, 2 * math.pi)
+            c.restore()
+            c.set_source(ball(xx, yy, r + 6, (0.85, 0.6, 0.25) if i else STEEL)); c.fill()
+            c.save(); c.translate(xx, yy); c.rotate(ang)
+            c.set_source_rgba(1, 1, 1, pa); c.rectangle(-3, -r + 6, 6, r * 0.6); c.fill(); c.restore()
+            text_center(c, nm, xx, PY + 240, 30, SOFT, pa)
+            text_center(c, f"{n:.1f} turns", xx, PY + 295, 46, WHITE, pa)
+        text_center(c, "2 : 1", PMX, PY + 140, 64, ACCENT, pa)
+    if pa > 0 and not PORTRAIT:
         panel(c, pa)
         turns_crank = phi / 360
         for i, (nm, ang, r, n) in enumerate((("CRANKSHAFT", math.radians(phi), 70, turns_crank),
@@ -1200,10 +1280,14 @@ def scene_myth(c, x):
         for f, s in ((0.28, "p1"), (0.42, "p2"), (0.6, "p3")):
             x.once(s, "pop", f)
         panel(c, 1.0, GREEN)
-        stamp(c, "FACT", PMX, PY + 110, GREEN, pop(x.at(0.22), 0.3), 0.08)
         x.once("fact", "thump", 0.22)
+        if PORTRAIT:
+            stamp(c, "FACT", PX + PW - 150, PY + PH - 75, GREEN, pop(x.at(0.22), 0.3), 0.08, 0.55)
+            gx, gy, gw, gh = PX + 35, PY + 40, PW / 2 - 60, PH - 80
+        else:
+            stamp(c, "FACT", PMX, PY + 110, GREEN, pop(x.at(0.22), 0.3), 0.08)
+            gx, gy, gw, gh = PX + 50, PY + 220, PW - 100, 230
         # pressure graph: smooth curve, then knock spikes
-        gx, gy, gw, gh = PX + 50, PY + 220, PW - 100, 230
         c.set_source_rgba(1, 1, 1, 0.12); c.set_line_width(2)
         c.move_to(gx, gy + gh); c.line_to(gx + gw, gy + gh); c.move_to(gx, gy); c.line_to(gx, gy + gh); c.stroke()
         text_left(c, "pressure", gx + 10, gy + 20, 22, SOFT, 1, bold=False)
@@ -1217,7 +1301,10 @@ def scene_myth(c, x):
             yy = gy + gh - p_ * gh * 0.8
             (c.move_to if i == 0 else c.line_to)(gx + u * gw, yy)
         c.stroke()
-        bullets(c, ["Carbon deposits", "Overheating", "Wrong fuel"], x.at(0.68), PX + 60, PY + 515, start=0, step=0.7, size=34, gap=54, mark=RED)
+        if PORTRAIT:
+            bullets(c, ["Carbon deposits", "Overheating", "Wrong fuel"], x.at(0.68), PX + PW / 2, PY + 70, start=0, step=0.7, size=34, gap=56, mark=RED)
+        else:
+            bullets(c, ["Carbon deposits", "Overheating", "Wrong fuel"], x.at(0.68), PX + 60, PY + 515, start=0, step=0.7, size=34, gap=54, mark=RED)
         if frac > 0.86:
             a = ramp(frac, 0.86, 0.9)
             card(c, PX + 30, PY + PH - 120, PW - 60, 90, a, ACCENT, 22)
@@ -1227,9 +1314,10 @@ def scene_myth(c, x):
     if m > 0:
         c.push_group()
         c.set_source_rgb(0.04, 0.02, 0.025); c.paint()
-        stamp(c, "MYTH", W / 2, 380, RED, pop(lt - 0.15, 0.3))
-        text_center(c, "“Engine knocking is normal”", W / 2, 620, 64, WHITE, clamp01(lt * 2 - 0.6))
-        icon(c, "warn", W / 2, 800, 110, RED, clamp01(lt * 2 - 1))
+        qx, dy, mw = (es.MIDX, 300, 820) if PORTRAIT else (W / 2, 0, 1700)
+        stamp(c, "MYTH", qx, 380 + dy, RED, pop(lt - 0.15, 0.3))
+        text_fit(c, "“Engine knocking is normal”", qx, 620 + dy, 64, mw, WHITE, clamp01(lt * 2 - 0.6))
+        icon(c, "warn", qx, 800 + dy, 110, RED, clamp01(lt * 2 - 1))
         c.pop_group_to_source(); c.paint_with_alpha(m)
         x.once("myth", "thump", at_time=0.15)
     caption(c, x.seg["caption"] if frac < 0.2 else "FACT: KNOCKING DAMAGES", lt if frac < 0.2 else x.at(0.2))
@@ -1290,7 +1378,7 @@ def scene_outro(c, x):
 
 # ------------------------------------------------------------------ timeline
 class Timeline:
-    def __init__(self, script, timing, gap=0.35):
+    def __init__(self, script, timing, gap=0.35, tail=0.0):
         tm = {x["id"]: x for x in timing}
         self.segs, t = [], 0.2
         for seg in script["segments"]:
@@ -1298,7 +1386,8 @@ class Timeline:
             d = v["seconds"] + gap + (3.5 if seg["scene"] == "outro" else 0)
             self.segs.append({**seg, "start": t, "dur": d, "voice": v["file"], "vlen": v["seconds"]})
             t += d
-        self.total = t + 0.3
+        self.segs[-1]["dur"] += tail
+        self.total = t + tail + 0.3
 
     def at(self, t):
         for s in self.segs:
@@ -1355,6 +1444,14 @@ def draw_frame(c, layer, tl, t, ev, st):
         scene_outro(c, x)
     c.restore()
     brand(c)
+    if PORTRAIT and t > tl.total - 2.3:  # Shorts end tag pointing to the full video
+        a = clamp01((t - (tl.total - 2.3)) / 0.25)
+        c.set_source_rgba(0.01, 0.015, 0.025, 0.8 * a); c.paint()
+        es.bolt_icon(c, es.MIDX, 760, 56, ACCENT, a)
+        text_center(c, "FULL VIDEO", es.MIDX, 900, 84, WHITE, a, shadow=True)
+        text_center(c, "on Scarf and Bolts", es.MIDX, 990, 46, SOFT, a, bold=False)
+        text_center(c, "How a 4-stroke engine works", es.MIDX, 1070, 40, ACCENT, a)
+        ev.once(("endtag", 0), "pop")
     if sc not in ("hook",):
         flash(c, lt, 0.09)
     es.finish(c, t)
@@ -1380,11 +1477,13 @@ def mix_audio(tl, voice_dir, events, out_wav):
             cache[kind] = audio.sfx(kind).astype(np.float32)
         add(fx, cache[kind], t, SFX_GAIN.get(kind, 0.7))
     by_scene = {s["scene"]: s for s in tl.segs}
-    hook = tl.segs[0]
-    add(fx, audio.engine_rev(hook["dur"] + 0.3), hook["start"], 0.5)
-    intro = tl.segs[1]
-    add(fx, audio.engine_rev(intro["dur"] * 0.5, 3000, 1500) * np.linspace(1, 0, int(intro["dur"] * 0.5 * SR)),
-        intro["start"], 0.3)
+    if "hook" in by_scene:
+        hook = by_scene["hook"]
+        add(fx, audio.engine_rev(hook["dur"] + 0.3), hook["start"], 0.5)
+    if "intro" in by_scene:
+        intro = by_scene["intro"]
+        add(fx, audio.engine_rev(intro["dur"] * 0.5, 3000, 1500) * np.linspace(1, 0, int(intro["dur"] * 0.5 * SR)),
+            intro["start"], 0.3)
     if "throttle" in by_scene:
         s = by_scene["throttle"]
         rev = audio.engine_rev(s["dur"] * 0.78, 1500, 7000)
@@ -1403,14 +1502,19 @@ def mix_audio(tl, voice_dir, events, out_wav):
         w.writeframes((mix * 32767).astype(np.int16).tobytes())
 
 
-def load(script_path, voice_dir):
+def load(script_path, voice_dir, only=None):
     script = json.loads(Path(script_path).read_text(encoding="utf-8"))
+    tail = 0.0
+    if only:  # a Short cut from the long video: just these segments, a bit faster, end tag
+        script = {**script, "segments": [s for s in script["segments"] if s["id"] in only],
+                  "voice_speed": script.get("short_voice_speed", 1.08)}
+        tail = 2.3
     vd, timing = es.prepare_voice(voice_dir, float(script.get("voice_speed", 1.0)))
-    return script, vd, Timeline(script, timing)
+    return script, vd, Timeline(script, timing, gap=0.2 if only else 0.35, tail=tail)
 
 
-def render(script_path, voice_dir, out_mp4):
-    script, vd, tl = load(script_path, voice_dir)
+def render(script_path, voice_dir, out_mp4, only=None):
+    script, vd, tl = load(script_path, voice_dir, only)
     n = int(tl.total * FPS)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     c = cairo.Context(surf)
@@ -1444,9 +1548,9 @@ def render(script_path, voice_dir, out_mp4):
         [{"id": s["id"], "start": round(s["start"], 2), "dur": round(s["dur"], 2)} for s in tl.segs], indent=1))
 
 
-def stills(script_path, voice_dir, out_dir, times):
+def stills(script_path, voice_dir, out_dir, times, only=None):
     """Preview: a few frames as PNGs. Times are 'seconds' or 'segment_id:fraction'."""
-    script, vd, tl = load(script_path, voice_dir)
+    script, vd, tl = load(script_path, voice_dir, only)
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     c = cairo.Context(surf)
@@ -1465,8 +1569,15 @@ def stills(script_path, voice_dir, out_dir, times):
 
 
 if __name__ == "__main__":
-    if "--frames" in sys.argv:
-        i = sys.argv.index("--frames")
-        stills(*sys.argv[1:4], sys.argv[i + 1:])
+    args = sys.argv[1:]
+    only = None
+    if "--short" in args:  # --short flywheel,camshaft  → vertical Short of those segments
+        i = args.index("--short")
+        only = args[i + 1].split(",")
+        del args[i:i + 2]
+        set_portrait()
+    if "--frames" in args:
+        i = args.index("--frames")
+        stills(*args[:3], args[i + 1:], only)
     else:
-        render(*sys.argv[1:4])
+        render(*args[:3], only)
