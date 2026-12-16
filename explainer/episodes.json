@@ -14,7 +14,7 @@
       "topic": "Engine knocking: why it happens and how to stop it",
       "angle": "pinging sound, fuel octane, carbon, ignition timing, overheating; use the knock myth scene",
       "status": "building",
-      "notes": "build: rclone copy failed: ",
+      "notes": "build: could not convert string to float: 'N/A\\n'",
       "title": "Engine Knocking Reason & Fix | ஏன் Engine-ல தட்டுற சத்தம் வருது?",
       "script_at": "2026-12-16T10:29:55.474869+00:00",
       "tries": 1
