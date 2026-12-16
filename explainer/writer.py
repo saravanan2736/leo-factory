@@ -144,7 +144,7 @@ def write(topic, angle="", note="", tries=4):
     for attempt in range(tries):
         body = {"contents": [{"parts": [{"text": prompt + feedback}]}],
                 "generationConfig": {"responseMimeType": "application/json", "temperature": 0.8}}
-        res = tg._post(model, body)
+        res = tg.ask(body)
         txt = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
         try:
             s = json.loads(txt)
@@ -179,7 +179,7 @@ SCENE CATALOGUE:
 def review(s, model):
     body = {"contents": [{"parts": [{"text": REVIEW + "\nSCRIPT:\n" + json.dumps(s, ensure_ascii=False)}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
-    res = tg._post(model, body)
+    res = tg.ask(body)
     txt = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
     try:
         out = json.loads(txt)

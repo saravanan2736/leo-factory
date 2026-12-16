@@ -38,10 +38,18 @@ def _models(want):
         out = [n for n in names if "tts" in n]
         out.sort(key=lambda n: ("pro" in n, "lite" in n, -ver(n)))
     else:
-        bad = ("tts", "image", "live", "lite", "audio", "embedding", "preview")
+        bad = ("tts", "image", "live", "audio", "embedding", "preview")
         out = [n for n in names if "flash" in n and not any(b in n for b in bad)]
-        out.sort(key=lambda n: -ver(n))
+        out.sort(key=lambda n: ("lite" in n, -ver(n)))   # each model has its own free daily quota
     return out
+
+
+class QuotaError(RuntimeError):
+    """This model's free daily quota is used up: waiting won't help today."""
+
+
+EXHAUSTED = set()
+TEXT_MODELS = []
 
 
 def _post(model, body, tries=6):
@@ -54,11 +62,29 @@ def _post(model, body, tries=6):
             last = f"{model} HTTP {r.status_code}: {r.text[:160]}"
             if r.status_code == 400:
                 break
+            if r.status_code == 429 and ("quota" in r.text.lower() and "per day" in r.text.lower()
+                                         or "PerDay" in r.text or attempt >= 1):
+                raise QuotaError(f"{model}: daily quota used up")
         except requests.RequestException as e:
             last = f"{model}: {e}"
         print("  ", last)
         time.sleep(min(20 * (attempt + 1), 90))   # 503 "high demand" usually clears in a minute or two
     raise RuntimeError(last)
+
+
+def ask(body):
+    """Text/audio-understanding request: try each free text model until one has quota left."""
+    if not TEXT_MODELS:
+        TEXT_MODELS.extend(_models("text"))
+    for m in TEXT_MODELS:
+        if m in EXHAUSTED:
+            continue
+        try:
+            return _post(m, body, tries=4)
+        except QuotaError as e:
+            print("  ", e, "-> trying the next model")
+            EXHAUSTED.add(m)
+    raise QuotaError("all Gemini text models are out of free quota for today")
 
 
 def speak(text, voice, tts_models):
@@ -77,13 +103,13 @@ def speak(text, voice, tts_models):
     raise RuntimeError("TTS failed: " + err)
 
 
-def transcribe(wav_path, model):
+def transcribe(wav_path, model=None):
     data = base64.b64encode(Path(wav_path).read_bytes()).decode()
     body = {"contents": [{"parts": [
         {"text": "Transcribe this speech exactly, word for word. It is Tamil mixed with English words. Write Tamil "
                  "in Tamil script and English words in English letters, numbers as digits. Output only the transcript."},
         {"inlineData": {"mimeType": "audio/wav", "data": data}}]}]}
-    res = _post(model, body)
+    res = ask(body)
     return "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"]).strip()
 
 
@@ -115,7 +141,7 @@ def silences(path, min_len=0.18):
     return list(zip(starts, ends))
 
 
-def align(wav_path, texts, model):
+def align(wav_path, texts, model=None):
     """Ask Gemini where each part of the script starts in the audio (seconds)."""
     data = base64.b64encode(Path(wav_path).read_bytes()).decode()
     parts = "\n".join(f"{i + 1}. {t}" for i, t in enumerate(texts))
@@ -125,7 +151,7 @@ def align(wav_path, texts, model):
                  f"of {len(texts)} numbers.\n\n{parts}"},
         {"inlineData": {"mimeType": "audio/wav", "data": data}}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
-    res = _post(model, body)
+    res = ask(body)
     txt = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
     starts = [float(x) for x in json.loads(txt)]
     if len(starts) != len(texts):
@@ -196,6 +222,8 @@ def main(script_path, voice, out_dir, min_match=0.8, max_chunk=1400):
             for _ in range(3):
                 try:
                     st = align(full, texts, text_model)
+                except QuotaError as e:
+                    print("   aligner:", e); break
                 except (RuntimeError, ValueError, json.JSONDecodeError) as e:
                     print("   aligner failed:", str(e)[:120]); continue
                 if plausible(st, texts, total):
