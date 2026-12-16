@@ -13,12 +13,12 @@
       "code": "EX002",
       "topic": "Engine knocking: why it happens and how to stop it",
       "angle": "pinging sound, fuel octane, carbon, ignition timing, overheating; use the knock myth scene",
-      "status": "building",
-      "notes": "build: rebuild with fixed arrows, labels and scenes",
+      "status": "video_review",
+      "notes": "",
       "title": "Engine Knocking Reason & Fix | ஏன் Engine-ல தட்டுற சத்தம் வருது?",
       "script_at": "2026-12-16T10:29:55.474869+00:00",
-      "tries": 1,
-      "built_at": "2026-12-16T17:51:44.316022+00:00"
+      "tries": 0,
+      "built_at": "2026-12-16T18:43:48.247554+00:00"
     },
     {
       "code": "EX003",
