@@ -97,9 +97,9 @@ def drive_up(local, rel):
     rclone("copy", local, dpath(rel))
 
 
-def drive_down(rel, local):
+def drive_down(rel, local, check=True):
     Path(local).mkdir(parents=True, exist_ok=True)
-    rclone("copy", dpath(rel), local)
+    rclone("copy", dpath(rel), local, check=check)
 
 
 def drive_move(src, dst):
@@ -138,7 +138,7 @@ def build(code):
     w.mkdir(parents=True, exist_ok=True)
     voice = w / "voice"
     # voice: reuse a finished narration from Drive if an earlier build made one
-    drive_down(f"0_work/{code}/voice", voice)
+    drive_down(f"0_work/{code}/voice", voice, check=False)   # not there on a first build
     if not (voice / "timing.json").exists():
         report = tts_gemini.main(str(d / "script.json"), CONFIG["voice"], str(voice))
         drive_up(voice, f"0_work/{code}/voice")
