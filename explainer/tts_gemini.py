@@ -183,7 +183,12 @@ def main(script_path, voice, out_dir, min_match=0.8, max_chunk=1400):
     for seg in segs:
         wav = out / f"{seg['id']}.wav"
         for take in range(3):
-            heard = transcribe(wav, text_model)
+            try:
+                heard = transcribe(wav, text_model)
+            except RuntimeError as e:  # checker busy (503/429): keep the clip, mark it unchecked
+                print(f"[{seg['id']}] not checked: {e}")
+                heard, score = "", None
+                break
             score = similarity(seg["text"], heard)
             print(f"[{seg['id']}] {score:.2f}  heard: {heard}")
             if score >= min_match:
@@ -193,14 +198,17 @@ def main(script_path, voice, out_dir, min_match=0.8, max_chunk=1400):
             write_wav(out / "_part.wav", pcm, rate)
             cut(out / "_part.wav", wav, 0, None)
         timing.append({"id": seg["id"], "file": wav.name, "seconds": round(duration(wav), 3)})
-        report.append({"id": seg["id"], "match": round(score, 3), "heard": heard})
+        report.append({"id": seg["id"], "match": None if score is None else round(score, 3), "heard": heard})
         time.sleep(3)
     for f in out.glob("_*.wav"):
         f.unlink()
     (out / "timing.json").write_text(json.dumps(timing, indent=2), encoding="utf-8")
     (out / "check.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    bad = [r["id"] for r in report if r["match"] < min_match]
-    print(voice, "total %.1fs" % sum(t["seconds"] for t in timing), "| below match:", bad or "none")
+    bad = [r["id"] for r in report if r["match"] is not None and r["match"] < min_match]
+    unchecked = [r["id"] for r in report if r["match"] is None]
+    print(voice, "total %.1fs" % sum(t["seconds"] for t in timing), "| below match:", bad or "none",
+          "| unchecked:", unchecked or "none")
+    return report
 
 
 if __name__ == "__main__":

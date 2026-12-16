@@ -520,7 +520,7 @@ def scene_hook(c, x):
     es.draw_tacho(c, rpm, min(1, lt / 0.2)); c.restore()
     if fl > 0.5:
         c.set_source_rgba(1, 0.8, 0.5, 0.1 * fl); c.paint()
-    caption(c, x.seg["caption"], lt, "at 6000 RPM  ·  single cylinder")
+    caption(c, x.seg["caption"], lt, x.seg.get("sub", "at 6000 RPM  ·  single cylinder"))
 
 
 def scene_intro(c, x, layer):
@@ -545,7 +545,7 @@ def scene_intro(c, x, layer):
         if a > 0:
             panel(c, a)
             text_center(c, "Most commuter bikes", PMX, PY + 90, 34, SOFT, a, bold=False)
-            for i, (big, small) in enumerate((("1", "cylinder"), ("AIR", "cooled"), ("4", "strokes"), ("PETROL", "fuel"))):
+            for i, (big, small) in enumerate(x.seg.get("facts") or (("1", "cylinder"), ("AIR", "cooled"), ("4", "strokes"), ("PETROL", "fuel"))):
                 k = pop(x.at(0.72) - i * 0.25)
                 yy = PY + 210 + i * 140
                 text_center(c, big, PMX, yy, 64, ACCENT, min(1, k), scale=0.8 + 0.2 * min(k, 1))
@@ -632,8 +632,8 @@ def scene_part(c, x):
     for j in range(5):
         c.set_source_rgba(*(ACCENT if j <= i else (0.3, 0.35, 0.4)), pa)
         rrect(c, PMX - 150 + j * 62, PY + 110, 54, 8, 4); c.fill()
-    text_center(c, p["title"], PMX, PY + 200, 50, WHITE, pa)
-    bullets(c, p["facts"], x.at(0.18), PX + 60, PY + 380, start=0, step=1.2, size=34, gap=80)
+    text_fit(c, x.seg.get("title", p["title"]), PMX, PY + 200, 50, PW - 60, WHITE, pa)
+    bullets(c, x.seg.get("facts") or p["facts"], x.at(0.18), PX + 60, PY + 380, start=0, step=1.2, size=34, gap=80)
     caption(c, x.seg["caption"], lt)
 
 
@@ -744,7 +744,7 @@ def scene_stroke(c, x, st):
         label(c, s, cam, anchor(pin), spot, a, rgb)
     panel(c, 1.0, PHASE[sc])
     dial(c, phi, PMX, PY + 250, 150, 1.0)
-    bullets(c, STROKE_FACTS[sc], x.at(0.1), PX + 60, PY + 560, start=0, step=1.0, size=34, gap=66, mark=PHASE[sc])
+    bullets(c, x.seg.get("facts") or STROKE_FACTS[sc], x.at(0.1), PX + 60, PY + 560, start=0, step=1.0, size=34, gap=66, mark=PHASE[sc])
     if sc == "power" and burst > 0:
         c.set_source_rgba(1, 0.75, 0.4, 0.22 * max(0, 1 - burst * 2.5)); c.paint()
     caption(c, x.seg["caption"], lt)
@@ -753,7 +753,19 @@ def scene_stroke(c, x, st):
 def scene_stat(c, x):
     t, lt, frac = x.t, x.lt, x.frac
     sid = x.seg["id"]
-    if sid == "afr":
+    kind = x.seg.get("stat_visual") or {"afr": "air_fuel", "cr": "compression"}.get(sid, "plain")
+    if kind == "plain":
+        k = pop(lt, 0.3)
+        text_fit(c, x.seg.get("stat", ""), W / 2, H * 0.36, 170, W * 0.85, ACCENT, min(1, k), shadow=True)
+        text_fit(c, x.seg.get("sub", ""), W / 2, H * 0.36 + 130, 44, W * 0.85, SOFT, ramp(frac, 0.05, 0.12), bold=False)
+        facts = x.seg.get("facts") or []
+        for i, f in enumerate(facts):
+            a = pop(x.at(0.15) - i * 0.6)
+            if a > 0:
+                x.once(f"sf{i}", "pop", at_time=0.15 * x.dur + i * 0.6)
+            text_fit(c, f, W / 2, H * 0.36 + 240 + i * 70, 40, W * 0.85, WHITE, min(1, a))
+        x.once("riser", "riser", 0.0)
+    elif kind == "air_fuel":
         k = ease(ramp(frac, 0.08, 0.55))
         v = 14.7 * k
         text_center(c, f"{v:.1f} : 1", W / 2, 320, 150, WHITE, ramp(frac, 0, 0.06), shadow=True)
@@ -785,7 +797,7 @@ def scene_stat(c, x):
         c.restore()
         text_center(c, "PETROL", dx, dy + 230, 40, ACCENT, da)
         x.once("drop", "pop", 0.55)
-    else:  # compression ratio: full cylinder vs squeezed
+    else:  # "compression": full cylinder vs squeezed
         k = ease(ramp(frac, 0.15, 0.6))
         v = 1 + 9 * k
         text_center(c, f"≈ {v:.0f} : 1", W / 2, 230, 120, WHITE, ramp(frac, 0, 0.06), shadow=True)
@@ -816,11 +828,12 @@ def scene_history(c, x):
         g.add_color_stop_rgb(0, 0.86, 0.76, 0.58); g.add_color_stop_rgb(1, 0.45, 0.35, 0.22)
         c.set_source(g); c.paint()
         otto_engine(c, 760, 640, 1.25, t * 1.6, 1.0)
-        text_center(c, "1876", 1520, 420, 150, (0.25, 0.18, 0.1), pop(x.at(0.04)) and 1)
-        text_center(c, "Nikolaus Otto", 1520, 560, 52, (0.25, 0.18, 0.1), clamp01(x.at(0.12) * 3))
-        text_center(c, "Germany", 1520, 630, 40, (0.35, 0.26, 0.15), clamp01(x.at(0.18) * 3), bold=False)
-        text_center(c, "first practical 4-stroke engine", 1520, 720, 34, (0.35, 0.26, 0.15), clamp01(x.at(0.25) * 3), bold=False)
-        text_center(c, "“OTTO CYCLE”", 1520, 840, 56, (0.55, 0.2, 0.08), clamp01(x.at(0.38) * 3))
+        hs = x.seg
+        text_center(c, str(hs.get("year", "1876")), 1520, 420, 150, (0.25, 0.18, 0.1), 1)
+        text_fit(c, hs.get("who", "Nikolaus Otto"), 1520, 560, 52, 700, (0.25, 0.18, 0.1), clamp01(x.at(0.12) * 3))
+        text_fit(c, hs.get("where", "Germany"), 1520, 630, 40, 700, (0.35, 0.26, 0.15), clamp01(x.at(0.18) * 3), bold=False)
+        text_fit(c, hs.get("note", "first practical 4-stroke engine"), 1520, 720, 34, 700, (0.35, 0.26, 0.15), clamp01(x.at(0.25) * 3), bold=False)
+        text_fit(c, hs.get("name", "“OTTO CYCLE”"), 1520, 840, 56, 700, (0.55, 0.2, 0.08), clamp01(x.at(0.38) * 3))
         c.set_source_rgba(0.2, 0.15, 0.08, 0.5); c.set_line_width(30); c.rectangle(15, 15, W - 30, H - 30); c.stroke()
         c.pop_group_to_source(); c.paint_with_alpha(sep)
         x.once("stamp", "thump", 0.04)
@@ -832,11 +845,12 @@ def scene_history(c, x):
         c.push_group()
         engine(c, cam, phi, t, spark, burst)
         panel(c)
-        text_center(c, "1876", PMX - 140, PY + 220, 70, (0.86, 0.7, 0.45))
+        text_center(c, str(x.seg.get("year", "1876")), PMX - 140, PY + 220, 70, (0.86, 0.7, 0.45))
         text_center(c, "→", PMX, PY + 220, 70, ACCENT)
         text_center(c, "TODAY", PMX + 150, PY + 220, 64, WHITE)
-        text_center(c, "150 years,", PMX, PY + 400, 44, WHITE)
-        text_center(c, "same idea", PMX, PY + 470, 54, ACCENT)
+        l1, l2 = x.seg.get("today", ["150 years,", "same idea"])
+        text_fit(c, l1, PMX, PY + 400, 44, PW - 60, WHITE)
+        text_fit(c, l2, PMX, PY + 470, 54, PW - 60, ACCENT)
         c.pop_group_to_source(); c.paint_with_alpha(a)
         x.once("whoosh2", "whoosh", 0.6)
     caption(c, x.seg["caption"], lt)
@@ -1120,7 +1134,7 @@ TIP_ICONS = [("oil", "ENGINE OIL", "on time"), ("filter", "AIR FILTER", "keep cl
 
 def scene_tips_title(c, x):
     lt = x.lt
-    for i, (ic, title, sub) in enumerate(TIP_ICONS):
+    for i, (ic, title, sub) in enumerate(x.seg.get("tips") or TIP_ICONS):
         k = pop(lt - 0.2 - i * 0.35, 0.3)
         if k <= 0:
             continue
@@ -1170,7 +1184,7 @@ def scene_tip(c, x):
             x.once("oil", "whoosh", 0.4)
         panel(c, 1.0, ACCENT)
         icon(c, "oil", PMX, PY + 160, 130, ACCENT)
-        bullets(c, ["Less friction", "Less heat", "Longer engine life"], x.at(0.45), PX + 70, PY + 380, start=0, step=0.8, size=38)
+        bullets(c, x.seg.get("facts") or ["Less friction", "Less heat", "Longer engine life"], x.at(0.45), PX + 70, PY + 380, start=0, step=0.8, size=38)
         text_center(c, "Follow your service manual", PMX, PY + 700, 30, SOFT, ramp(frac, 0.7, 0.78), bold=False)
     elif kind == "filter":
         for i, (cx_, dirty, title, col) in enumerate(((560, 0.0, "CLEAN", GREEN), (1360, 1.0, "CHOKED", RED))):
@@ -1207,6 +1221,13 @@ def scene_tip(c, x):
             card(c, 1360 - 300, 900, 600, 100, b, RED, 24)
             text_center(c, "Mileage ↓    Power ↓", 1360, 950, 42, WHITE, b)
             x.once("bad", "pop", 0.6)
+    elif kind != "clock":  # any other tip: engine + big icon + points
+        phi = lt * 0.3 * 720
+        spark, burst = running(phi)
+        engine(c, WIDE, phi, t, spark, burst)
+        panel(c, 1.0, ACCENT)
+        icon(c, kind, PMX, PY + 160, 130, ACCENT)
+        bullets(c, x.seg.get("facts") or [], x.at(0.2), PX + 60, PY + 380, start=0, step=0.9, size=36, gap=72)
     else:  # warm-up
         phi = lt * 0.25 * 720
         spark, burst = running(phi)
@@ -1244,7 +1265,25 @@ def scene_tip(c, x):
 def scene_myth(c, x):
     t, lt, frac = x.t, x.lt, x.frac
     m = 1 - ramp(frac, 0.2, 0.25)
-    if frac >= 0.2:
+    plain = x.seg.get("myth_visual", "knock") != "knock"
+    if frac >= 0.2 and plain:
+        phi = lt * 0.3 * 720
+        spark, burst = running(phi)
+        engine(c, WIDE, phi, t, spark, burst)
+        panel(c, 1.0, GREEN)
+        if PORTRAIT:
+            stamp(c, "FACT", PX + PW - 150, PY + PH - 75, GREEN, pop(x.at(0.22), 0.3), 0.08, 0.55)
+            bullets(c, x.seg.get("facts") or [], x.at(0.3), PX + 40, PY + 70, start=0, step=0.9, size=34, gap=60, mark=GREEN)
+        else:
+            stamp(c, "FACT", PMX, PY + 110, GREEN, pop(x.at(0.22), 0.3), 0.08)
+            bullets(c, x.seg.get("facts") or [], x.at(0.3), PX + 60, PY + 300, start=0, step=0.9, size=36, gap=74, mark=GREEN)
+        x.once("fact", "thump", 0.22)
+        if frac > 0.86 and x.seg.get("action"):
+            a = ramp(frac, 0.86, 0.9)
+            card(c, PX + 30, PY + PH - 120, PW - 60, 90, a, ACCENT, 22)
+            icon(c, "wrench", PX + 90, PY + PH - 75, 50, ACCENT, a)
+            text_left(c, x.seg["action"], PX + 140, PY + PH - 62, 36, WHITE, a)
+    elif frac >= 0.2:
         phi = kf(ramp(frac, 0.22, 0.6), [(0, 352), (1, 392)])
         cam = C(540, 760, 1.6)
         sub = ramp(frac, 0.22, 0.6)
@@ -1302,25 +1341,26 @@ def scene_myth(c, x):
             (c.move_to if i == 0 else c.line_to)(gx + u * gw, yy)
         c.stroke()
         if PORTRAIT:
-            bullets(c, ["Carbon deposits", "Overheating", "Wrong fuel"], x.at(0.68), PX + PW / 2, PY + 70, start=0, step=0.7, size=34, gap=56, mark=RED)
+            bullets(c, x.seg.get("causes") or ["Carbon deposits", "Overheating", "Wrong fuel"], x.at(0.68), PX + PW / 2, PY + 70, start=0, step=0.7, size=34, gap=56, mark=RED)
         else:
-            bullets(c, ["Carbon deposits", "Overheating", "Wrong fuel"], x.at(0.68), PX + 60, PY + 515, start=0, step=0.7, size=34, gap=54, mark=RED)
+            bullets(c, x.seg.get("causes") or ["Carbon deposits", "Overheating", "Wrong fuel"], x.at(0.68), PX + 60, PY + 515, start=0, step=0.7, size=34, gap=54, mark=RED)
         if frac > 0.86:
             a = ramp(frac, 0.86, 0.9)
             card(c, PX + 30, PY + PH - 120, PW - 60, 90, a, ACCENT, 22)
             icon(c, "wrench", PX + 90, PY + PH - 75, 50, ACCENT, a)
-            text_left(c, "Show a mechanic", PX + 140, PY + PH - 62, 38, WHITE, a)
+            text_left(c, x.seg.get("action", "Show a mechanic"), PX + 140, PY + PH - 62, 38, WHITE, a)
             x.once("mech", "pop", 0.86)
     if m > 0:
         c.push_group()
         c.set_source_rgb(0.04, 0.02, 0.025); c.paint()
         qx, dy, mw = (es.MIDX, 300, 820) if PORTRAIT else (W / 2, 0, 1700)
         stamp(c, "MYTH", qx, 380 + dy, RED, pop(lt - 0.15, 0.3))
-        text_fit(c, "“Engine knocking is normal”", qx, 620 + dy, 64, mw, WHITE, clamp01(lt * 2 - 0.6))
+        text_fit(c, "“" + x.seg.get("myth", "Engine knocking is normal") + "”", qx, 620 + dy, 64, mw, WHITE, clamp01(lt * 2 - 0.6))
         icon(c, "warn", qx, 800 + dy, 110, RED, clamp01(lt * 2 - 1))
         c.pop_group_to_source(); c.paint_with_alpha(m)
         x.once("myth", "thump", at_time=0.15)
-    caption(c, x.seg["caption"] if frac < 0.2 else "FACT: KNOCKING DAMAGES", lt if frac < 0.2 else x.at(0.2))
+    caption(c, x.seg["caption"] if frac < 0.2 else x.seg.get("fact_caption", "FACT: KNOCKING DAMAGES"),
+            lt if frac < 0.2 else x.at(0.2))
 
 
 def scene_recap(c, x):
@@ -1343,7 +1383,7 @@ def scene_recap(c, x):
         text_center(c, f"{k + 1}  {PHASES[k].upper()}", xx + w / 2, y0 + h - 45, 36, col, a, shadow=True)
         if k < 3:
             text_center(c, "→", xx + w + 20, y0 + h / 2, 40, SOFT, a)
-    text_center(c, "4 strokes  =  2 crankshaft turns  =  1 power stroke", W / 2, 950, 44, ACCENT,
+    text_fit(c, x.seg.get("sub", "4 strokes  =  2 crankshaft turns  =  1 power stroke"), W / 2, 950, 44, W * 0.9, ACCENT,
                 min(1, pop(lt - 1.8)), shadow=True)
     for i in range(4):
         x.once(f"r{i}", "pop", at_time=0.2 + i * 0.35)
@@ -1365,7 +1405,7 @@ def scene_outro(c, x):
         text_center(c, "SUBSCRIBE", 0, 0, 52, WHITE, min(1, k))
         c.restore()
     text_center(c, "Which machine next? Tell us in the comments", W / 2, 760, 42, WHITE, clamp01(lt - 1.2))
-    for i, s in enumerate(("CLUTCH", "GEARBOX", "ABS BRAKES", "CARBURETTOR")):
+    for i, s in enumerate((x.seg.get("next") or ["CLUTCH", "GEARBOX", "ABS BRAKES", "CARBURETTOR"])[:4]):
         k2 = pop(lt - 1.6 - i * 0.25)
         if k2 <= 0:
             continue
@@ -1450,7 +1490,7 @@ def draw_frame(c, layer, tl, t, ev, st):
         es.bolt_icon(c, es.MIDX, 760, 56, ACCENT, a)
         text_center(c, "FULL VIDEO", es.MIDX, 900, 84, WHITE, a, shadow=True)
         text_center(c, "on Scarf and Bolts", es.MIDX, 990, 46, SOFT, a, bold=False)
-        text_center(c, "How a 4-stroke engine works", es.MIDX, 1070, 40, ACCENT, a)
+        text_fit(c, tl.title, es.MIDX, 1070, 40, 800, ACCENT, a)
         ev.once(("endtag", 0), "pop")
     if sc not in ("hook",):
         flash(c, lt, 0.09)
@@ -1510,7 +1550,9 @@ def load(script_path, voice_dir, only=None):
                   "voice_speed": script.get("short_voice_speed", 1.08)}
         tail = 2.3
     vd, timing = es.prepare_voice(voice_dir, float(script.get("voice_speed", 1.0)))
-    return script, vd, Timeline(script, timing, gap=0.2 if only else 0.35, tail=tail)
+    tl = Timeline(script, timing, gap=0.2 if only else 0.35, tail=tail)
+    tl.title = script.get("short_title") or script.get("title", "").split("|")[-1].strip()
+    return script, vd, tl
 
 
 def render(script_path, voice_dir, out_mp4, only=None):

@@ -3,18 +3,6 @@
   "topic": "4-stroke single cylinder bike engine",
   "shorts": [
     {
-      "name": "4 strokes in 60 seconds",
-      "segments": [
-        "hook",
-        "cycle",
-        "intake",
-        "compression",
-        "power",
-        "exhaust",
-        "recap"
-      ]
-    },
-    {
       "name": "Flywheel and camshaft secret",
       "segments": [
         "flywheel",
@@ -34,14 +22,33 @@
       "scene": "hook",
       "caption": "50 BLASTS / SECOND",
       "visual": "Bike speeding, rev counter climbing, engine flashing on every explosion",
-      "text": "உங்க bike-ஐ 6000 RPM-ல ஓட்டும்போது, engine உள்ள ஒரு second-க்கு 50 தடவை ஒரு சின்ன வெடிப்பு நடக்குது. ஆனா அது எப்படி உங்க bike-ஐ முன்னாடி தள்ளுது? இந்த video முடியும்போது, உங்க engine உள்ள நடக்குற ஒவ்வொரு விஷயமும் உங்களுக்கு clear-ஆ புரியும்."
+      "text": "உங்க bike-ஐ 6000 RPM-ல ஓட்டும்போது, engine உள்ள ஒரு second-க்கு 50 தடவை ஒரு சின்ன வெடிப்பு நடக்குது. ஆனா அது எப்படி உங்க bike-ஐ முன்னாடி தள்ளுது? இந்த video முடியும்போது, உங்க engine உள்ள நடக்குற ஒவ்வொரு விஷயமும் உங்களுக்கு clear-ஆ புரியும்.",
+      "sub": "at 6000 RPM  ·  single cylinder"
     },
     {
       "id": "intro",
       "scene": "intro",
       "caption": "LET'S OPEN IT UP",
       "visual": "Camera zooms into the bike's engine and cross-fades to the cutaway",
-      "text": "நம்ம roads-ல ஓடுற பெரும்பாலான commuter bikes-ல இருக்குறது, single cylinder, air-cooled, 4-stroke petrol engine. இன்னைக்கு அதை முழுசா திறந்து பார்க்கலாம்."
+      "text": "நம்ம roads-ல ஓடுற பெரும்பாலான commuter bikes-ல இருக்குறது, single cylinder, air-cooled, 4-stroke petrol engine. இன்னைக்கு அதை முழுசா திறந்து பார்க்கலாம்.",
+      "facts": [
+        [
+          "1",
+          "cylinder"
+        ],
+        [
+          "AIR",
+          "cooled"
+        ],
+        [
+          "4",
+          "strokes"
+        ],
+        [
+          "PETROL",
+          "fuel"
+        ]
+      ]
     },
     {
       "id": "part_cylinder",
@@ -103,7 +110,8 @@
       "stat": "14.7 : 1",
       "caption": "AIR : FUEL RATIO",
       "visual": "Big number card: 14.7 kg of air bubbles next to 1 kg petrol drop",
-      "text": "Perfect-ஆ எரிய, ஒரு கிலோ petrol-க்கு சுமார் 14.7 கிலோ air வேணும். இதை air-fuel ratio-னு சொல்லுவாங்க."
+      "text": "Perfect-ஆ எரிய, ஒரு கிலோ petrol-க்கு சுமார் 14.7 கிலோ air வேணும். இதை air-fuel ratio-னு சொல்லுவாங்க.",
+      "stat_visual": "air_fuel"
     },
     {
       "id": "compression",
@@ -118,7 +126,8 @@
       "stat": "≈ 10 : 1",
       "caption": "COMPRESSION RATIO",
       "visual": "Two cylinders side by side: full volume vs squeezed volume, ratio counts up",
-      "text": "நம்ம commuter bikes-ல, mixture சுமார் பத்துல ஒரு பங்கா squeeze ஆகுது. இதுக்கு பேரு compression ratio. நல்லா squeeze ஆன mixture எரியும்போது, அதிக power கிடைக்குது."
+      "text": "நம்ம commuter bikes-ல, mixture சுமார் பத்துல ஒரு பங்கா squeeze ஆகுது. இதுக்கு பேரு compression ratio. நல்லா squeeze ஆன mixture எரியும்போது, அதிக power கிடைக்குது.",
+      "stat_visual": "compression"
     },
     {
       "id": "power",
@@ -139,7 +148,16 @@
       "scene": "history",
       "caption": "1876: THE OTTO CYCLE",
       "visual": "Old-photo style card: 1876, Germany, a big stationary engine silhouette, morphing into today's bike engine",
-      "text": "இந்த idea ரொம்ப பழசு. 1876-ல, Germany-ஐ சேர்ந்த Nikolaus Otto, முதல் practical 4-stroke engine-ஐ உருவாக்கினார். அதனால தான் இதை Otto cycle-னும் சொல்லுவாங்க. 150 வருஷம் ஆனாலும், உங்க bike-ல இன்னும் அதே idea தான் ஓடுது."
+      "text": "இந்த idea ரொம்ப பழசு. 1876-ல, Germany-ஐ சேர்ந்த Nikolaus Otto, முதல் practical 4-stroke engine-ஐ உருவாக்கினார். அதனால தான் இதை Otto cycle-னும் சொல்லுவாங்க. 150 வருஷம் ஆனாலும், உங்க bike-ல இன்னும் அதே idea தான் ஓடுது.",
+      "year": 1876,
+      "who": "Nikolaus Otto",
+      "where": "Germany",
+      "note": "first practical 4-stroke engine",
+      "name": "“OTTO CYCLE”",
+      "today": [
+        "150 years,",
+        "same idea"
+      ]
     },
     {
       "id": "flywheel",
@@ -181,7 +199,24 @@
       "scene": "tips_title",
       "caption": "3 TIPS FOR YOUR ENGINE",
       "visual": "Three tip cards slide in (oil can, air filter, clock)",
-      "text": "இதெல்லாம் தெரிஞ்சா, உங்க bike engine-ஐ நல்லா பார்த்துக்கலாம். மூணு simple tips."
+      "text": "இதெல்லாம் தெரிஞ்சா, உங்க bike engine-ஐ நல்லா பார்த்துக்கலாம். மூணு simple tips.",
+      "tips": [
+        [
+          "oil",
+          "ENGINE OIL",
+          "on time"
+        ],
+        [
+          "filter",
+          "AIR FILTER",
+          "keep clean"
+        ],
+        [
+          "clock",
+          "WARM-UP",
+          "30 seconds"
+        ]
+      ]
     },
     {
       "id": "tip_oil",
@@ -212,22 +247,53 @@
       "scene": "myth",
       "caption": "MYTH: KNOCKING IS NORMAL",
       "visual": "MYTH stamp, then FACT: uncontrolled second flame front hits the main flame, pressure spike, piston crown damage",
-      "text": "ஒரு myth-ஐ பார்க்கலாம். Engine-ல knocking சத்தம் வந்தா அது சாதாரணம், அப்படின்னு சில பேர் நினைக்குறாங்க. இல்ல! Knocking-னா, mixture-ஓட ஒரு பகுதி, spark-ஆல ஒழுங்கா எரியாம, கட்டுப்பாடு இல்லாம தானா வெடிக்குது. இது piston-ஐ damage பண்ணலாம். Carbon deposit, overheating, தப்பான fuel, இதெல்லாம் காரணமா இருக்கலாம். அந்த சத்தம் கேட்டா, உடனே mechanic-கிட்ட காட்டுங்க."
+      "text": "ஒரு myth-ஐ பார்க்கலாம். Engine-ல knocking சத்தம் வந்தா அது சாதாரணம், அப்படின்னு சில பேர் நினைக்குறாங்க. இல்ல! Knocking-னா, mixture-ஓட ஒரு பகுதி, spark-ஆல ஒழுங்கா எரியாம, கட்டுப்பாடு இல்லாம தானா வெடிக்குது. இது piston-ஐ damage பண்ணலாம். Carbon deposit, overheating, தப்பான fuel, இதெல்லாம் காரணமா இருக்கலாம். அந்த சத்தம் கேட்டா, உடனே mechanic-கிட்ட காட்டுங்க.",
+      "myth": "Engine knocking is normal",
+      "fact_caption": "FACT: KNOCKING DAMAGES",
+      "myth_visual": "knock",
+      "causes": [
+        "Carbon deposits",
+        "Overheating",
+        "Wrong fuel"
+      ],
+      "action": "Show a mechanic"
     },
     {
       "id": "recap",
       "scene": "outro_recap",
       "caption": "4 STROKES = 2 TURNS",
       "visual": "2x2 recap grid of the four strokes",
-      "text": "Recap பண்ணலாம். Intake, Compression, Power, Exhaust. நாலு stroke, crankshaft-க்கு ரெண்டு சுத்து, ஒரே ஒரு power stroke."
+      "text": "Recap பண்ணலாம். Intake, Compression, Power, Exhaust. நாலு stroke, crankshaft-க்கு ரெண்டு சுத்து, ஒரே ஒரு power stroke.",
+      "sub": "4 strokes  =  2 crankshaft turns  =  1 power stroke"
     },
     {
       "id": "outro",
       "scene": "outro",
       "caption": "WHAT NEXT?",
       "visual": "End card: Subscribe button, comment prompt",
-      "text": "அடுத்த video-ல எந்த part எப்படி வேலை செய்யுதுன்னு பார்க்கணும்னு, comment-ல சொல்லுங்க. இது மாதிரி machine secrets-க்கு, Scarf and Bolts-ஐ subscribe பண்ணுங்க!"
+      "text": "அடுத்த video-ல எந்த part எப்படி வேலை செய்யுதுன்னு பார்க்கணும்னு, comment-ல சொல்லுங்க. இது மாதிரி machine secrets-க்கு, Scarf and Bolts-ஐ subscribe பண்ணுங்க!",
+      "next": [
+        "CLUTCH",
+        "GEARBOX",
+        "ABS BRAKES",
+        "CARBURETTOR"
+      ]
     }
   ],
-  "voice_speed": 1.0
+  "voice_speed": 1.0,
+  "short_title": "How a 4-stroke engine works",
+  "description": "Bike engine-க்குள்ள என்ன நடக்குது? Intake, Compression, Power, Exhaust: 4-stroke engine-ஐ animation-ல முழுசா பார்க்கலாம். Flywheel, camshaft, cooling, engine knocking myth, உங்க engine-க்கு 3 tips.\n\n#bikeengine #4stroke #howitworks #tamil #scarfandbolts #mechanical",
+  "tags": [
+    "bike engine",
+    "4 stroke engine",
+    "how engine works",
+    "tamil",
+    "tanglish",
+    "engine explained",
+    "piston",
+    "crankshaft",
+    "camshaft",
+    "engine knocking",
+    "scarf and bolts"
+  ]
 }

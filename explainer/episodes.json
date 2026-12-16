@@ -1,0 +1,90 @@
+{
+  "episodes": [
+    {
+      "code": "EX001",
+      "topic": "How a 4-stroke bike engine works",
+      "angle": "",
+      "status": "video_review",
+      "notes": "",
+      "title": "Bike Engine Full Explanation | How a 4-Stroke Engine Works",
+      "script_at": "2026-12-13T10:00:00+00:00"
+    },
+    {
+      "code": "EX002",
+      "topic": "Engine knocking: why it happens and how to stop it",
+      "angle": "pinging sound, fuel octane, carbon, ignition timing, overheating; use the knock myth scene",
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "code": "EX003",
+      "topic": "What engine oil really does",
+      "angle": "friction, heat, cleaning, sealing; when to change; use oil tip scene",
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "code": "EX004",
+      "topic": "Air-cooled vs liquid-cooled bike engines",
+      "angle": "fins vs radiator and coolant; pros and cons; use cooling scene",
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "code": "EX005",
+      "topic": "Compression ratio explained",
+      "angle": "what it is, why higher gives more power, why it needs better fuel; use compression stat",
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "code": "EX006",
+      "topic": "What happens when you twist the throttle",
+      "angle": "throttle valve, air and fuel, RPM, carburettor vs fuel injection in words",
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "code": "EX007",
+      "topic": "Engine braking explained",
+      "angle": "closing the throttle, compression slowing the bike, downshifting; when to use it",
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "code": "EX008",
+      "topic": "Spark plug: how it works and when to change it",
+      "angle": "spark timing, electrode gap, fouled plug signs",
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "code": "EX009",
+      "topic": "Why your bike needs a warm-up",
+      "angle": "cold oil, clearances, choke; myth vs fact about long idling",
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "code": "EX010",
+      "topic": "Why engines overheat",
+      "angle": "cooling fins, coolant, oil, lean mixture, traffic; warning signs",
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "code": "EX011",
+      "topic": "Mileage tips from inside the engine",
+      "angle": "air filter, tyre pressure in words, smooth throttle, right gear, service",
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "code": "EX012",
+      "topic": "Camshaft and valve timing explained",
+      "angle": "cam lobes, timing chain, half speed, valve clearance sound",
+      "status": "todo",
+      "notes": ""
+    }
+  ]
+}

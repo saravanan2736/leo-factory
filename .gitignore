@@ -19,3 +19,8 @@ explainer/**/out/
 explainer/**/prev*/
 explainer/**/fake_voice/
 explainer/**/*.timeline.json
+explainer/**/dl/
+explainer/**/fv/
+explainer/**/ps*/
+explainer/long_4stroke/voice_puck/
+work/
