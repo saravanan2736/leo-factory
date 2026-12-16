@@ -112,13 +112,13 @@ def caption(c, s, lt, sub=None):
     e = c.text_extents(s)
     a = min(1, k * 1.5)
     x, y = 80 - 30 * (1 - min(k, 1)), 112
-    c.set_source_rgba(0, 0, 0, 0.55 * a); c.move_to(x + 3, y + 4); c.show_text(s)
-    c.set_source_rgba(1, 1, 1, a); c.move_to(x, y); c.show_text(s)
+    c.set_source_rgba(0, 0, 0, 0.55 * a); c.move_to(x + 3, y + 4); es.show(c, s)
+    c.set_source_rgba(1, 1, 1, a); c.move_to(x, y); es.show(c, s)
     c.set_source_rgba(*ACCENT, a)
     rrect(c, 80, 132, (e.x_advance * 0.25 + 60) * min(k, 1), 8, 4); c.fill()
     if sub:
         font(c, 32, bold=False)
-        c.set_source_rgba(*SOFT, a); c.move_to(82, 180); c.show_text(sub)
+        c.set_source_rgba(*SOFT, a); c.move_to(82, 180); es.show(c, sub)
 
 
 def brand(c):
@@ -129,7 +129,7 @@ def brand(c):
     x0 = W - 60 - e.x_advance
     es.bolt_icon(c, x0 - 22, 1036, 13, ACCENT, 0.8)
     c.set_source_rgba(1, 1, 1, 0.65)
-    c.move_to(x0, 1044); c.show_text("SCARF AND BOLTS")
+    c.move_to(x0, 1044); es.show(c, "SCARF AND BOLTS")
 
 
 def card(c, x, y, w, h, alpha=1.0, rgb=None, r=28):
@@ -147,7 +147,7 @@ def panel(c, alpha=1.0, rgb=None):
 
 def text_left(c, s, x, y, size, rgb=WHITE, alpha=1.0, bold=True):
     font(c, size, bold)
-    c.set_source_rgba(*rgb, alpha); c.move_to(x, y); c.show_text(s)
+    c.set_source_rgba(*rgb, alpha); c.move_to(x, y); es.show(c, s)
 
 
 def bullets(c, items, lt, x, y, start=0.6, step=0.9, size=38, gap=70, rgb=WHITE, mark=ACCENT):

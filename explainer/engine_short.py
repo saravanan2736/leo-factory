@@ -184,6 +184,30 @@ def section_fill(c, edge=True):
     c.stroke()
 
 
+# Arrows and other symbols aren't in Noto Sans (cloud): draw just those characters with a font that has them.
+SYMBOL_FONT = None if sys.platform == "win32" else os.environ.get("EXPLAINER_SYMBOL_FONT", "DejaVu Sans")
+
+
+def _is_symbol(ch):
+    o = ord(ch)
+    return 0x2190 <= o <= 0x23FF or 0x25A0 <= o <= 0x27BF or 0x2900 <= o <= 0x2BFF
+
+
+def show(c, s):
+    """c.show_text, with symbol characters switched to SYMBOL_FONT so they don't render as boxes."""
+    if not SYMBOL_FONT or not any(_is_symbol(ch) for ch in s):
+        c.show_text(s); return
+    face = c.get_font_face()
+    sym = cairo.ToyFontFace(SYMBOL_FONT, face.get_slant(), face.get_weight())
+    run, run_sym = "", False
+    for ch in s + "\0":
+        is_sym = _is_symbol(ch)
+        if ch == "\0" or (run and is_sym != run_sym):
+            c.set_font_face(sym if run_sym else face); c.show_text(run); run = ""
+        run_sym = is_sym; run += ch if ch != "\0" else ""
+    c.set_font_face(face)
+
+
 def font(c, size, bold=True):
     c.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
     c.set_font_size(size)
@@ -195,10 +219,10 @@ def text_center(c, s, x, y, size, rgb=(1, 1, 1), alpha=1.0, bold=True, scale=1.0
     x0, y0 = x - e.x_advance / 2, y - e.y_bearing / 2 - e.height / 2
     if shadow:
         c.set_source_rgba(0, 0, 0, 0.55 * alpha)
-        c.move_to(x0 + 3, y0 + 4); c.show_text(s)
+        c.move_to(x0 + 3, y0 + 4); show(c, s)
     c.set_source_rgba(*rgb, alpha)
     c.move_to(x0, y0)
-    c.show_text(s)
+    show(c, s)
 
 
 def label(c, s, anchor, pos, alpha, rgb=ACCENT):
@@ -210,6 +234,8 @@ def label(c, s, anchor, pos, alpha, rgb=ACCENT):
     e = c.text_extents(s)
     w, h = e.x_advance + 46, 66
     x = pos[0] if pos[0] < W / 2 else pos[0] - w
+    lo, hi = (SAFE[0], SAFE[2]) if H > W else (40, W - 40)   # keep the pill fully on screen
+    x = max(lo, min(x, hi - w))
     y = pos[1] - h / 2
     ex = x + w if pos[0] < W / 2 else x
     c.save()
@@ -229,7 +255,7 @@ def label(c, s, anchor, pos, alpha, rgb=ACCENT):
     c.set_source_rgba(*rgb, k); c.set_line_width(3); c.stroke()
     c.set_source_rgba(1, 1, 1, k)
     c.move_to(x + 23, pos[1] - e.y_bearing / 2 - e.height / 2)
-    c.show_text(s)
+    show(c, s)
     c.restore()
 
 
@@ -738,7 +764,7 @@ def draw_brand(c, alpha=0.85):
     font(c, 26)
     c.set_source_rgba(1, 1, 1, alpha * 0.85)
     c.move_to(SAFE[0] + 44, 127)
-    c.show_text("SCARF AND BOLTS")
+    show(c, "SCARF AND BOLTS")
 
 
 def draw_caption(c, s, t, sub=None):
@@ -872,7 +898,7 @@ def draw_tacho(c, rpm, alpha=1.0):
         c.line_to(x + (r - 22) * math.cos(a), y + (r - 22) * math.sin(a)); c.stroke()
         s = str(k); e = c.text_extents(s)
         c.move_to(x + (r - 42) * math.cos(a) - e.x_advance / 2, y + (r - 42) * math.sin(a) + e.height / 2)
-        c.show_text(s)
+        show(c, s)
     a = a0 + (a1 - a0) * min(rpm, 8000) / 8000
     c.set_source_rgba(1, 0.35, 0.1, alpha); c.set_line_width(6); c.set_line_cap(cairo.LINE_CAP_ROUND)
     c.move_to(x - 16 * math.cos(a), y - 16 * math.sin(a)); c.line_to(x + (r - 18) * math.cos(a), y + (r - 18) * math.sin(a)); c.stroke()

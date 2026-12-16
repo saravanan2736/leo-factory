@@ -110,6 +110,10 @@ def problems(s):
             out.append(f"{sid}: tips must be 3 items [icon, TITLE, sub]")
         if sc == "stat" and (not x.get("stat") or x.get("stat_visual", "plain") not in ("air_fuel", "compression", "plain")):
             out.append(f"{sid}: stat needs stat and stat_visual")
+        if sc == "history" and not 1850 <= int(str(x.get("year", 0))[:4] or 0) <= 1900:
+            out.append(f"{sid}: history scene shows an 1870s engine photo, so its year must be 1850-1900")
+        if sc == "camshaft" and re.search(r"ignition|spark", x.get("caption", ""), re.I):
+            out.append(f"{sid}: camshaft scene is about valve timing, not ignition/spark timing")
         if sc == "myth" and not x.get("myth"):
             out.append(f"{sid}: myth needs the myth text")
         if len(x.get("caption", "")) > 34:

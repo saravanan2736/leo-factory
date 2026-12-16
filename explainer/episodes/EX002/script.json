@@ -233,9 +233,14 @@
     },
     {
       "id": "camshaft",
-      "scene": "camshaft",
       "caption": "ADVANCED IGNITION TIMING",
-      "text": "Ignition timing முன்னாடியே தப்பா வெக்கப்பட்டிருந்தாலும் பிரச்சனை வரும். Piston மேல வர்றதுக்கு ரொம்ப முன்னாடியே spark அடிச்சா, piston மேல ஏறும்போதே pressure உச்சத்தை அடையும். இதனால piston-ஐ அழுத்தம் எதிர்த்து தாக்கி knock சத்தத்தை கொடுக்கும்."
+      "text": "Ignition timing முன்னாடியே தப்பா வெக்கப்பட்டிருந்தாலும் பிரச்சனை வரும். Piston மேல வர்றதுக்கு ரொம்ப முன்னாடியே spark அடிச்சா, piston மேல ஏறும்போதே pressure உச்சத்தை அடையும். இதனால piston-ஐ அழுத்தம் எதிர்த்து தாக்கி knock சத்தத்தை கொடுக்கும்.",
+      "scene": "compression",
+      "facts": [
+        "Spark fires too early",
+        "Piston still rising",
+        "Pressure fights the piston"
+      ]
     },
     {
       "id": "crank",
@@ -257,18 +262,17 @@
     },
     {
       "id": "history",
-      "scene": "history",
-      "caption": "1921: THE OCTANE DISCOVERY",
-      "year": 1921,
-      "who": "Thomas Midgley",
-      "where": "United States",
-      "note": "discovered anti-knock fuels",
-      "name": "“ANTI-KNOCK RATING”",
-      "today": [
-        "Modern Octane scale,",
-        "saves modern engines"
-      ],
-      "text": "1920-கள்ல ஆரம்ப கால engines-ல இந்த தட்டுற சத்தம் பெரிய தலைவலியா இருந்துச்சு. 1921-ல தான் fuel-ஓட நிலைப்புத்தன்மை மற்றும் Octane rating பத்தின ஆராய்ச்சிகள் வெற்றி அடைஞ்சு, modern petrol உருவாக்க வழி வகுத்துச்சு."
+      "caption": "1920s: THE OCTANE IDEA",
+      "text": "1920-கள்ல ஆரம்ப கால engines-ல இந்த தட்டுற சத்தம் பெரிய தலைவலியா இருந்துச்சு. 1921-ல தான் fuel-ஓட நிலைப்புத்தன்மை மற்றும் Octane rating பத்தின ஆராய்ச்சிகள் வெற்றி அடைஞ்சு, modern petrol உருவாக்க வழி வகுத்துச்சு.",
+      "scene": "stat",
+      "stat_visual": "plain",
+      "stat": "1920s",
+      "sub": "knock research began",
+      "facts": [
+        "Fuel tested for knock",
+        "Octane rating was born",
+        "Better petrol today"
+      ]
     },
     {
       "id": "tips_intro",

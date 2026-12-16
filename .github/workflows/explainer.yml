@@ -73,7 +73,7 @@ jobs:
       - name: System packages
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fonts-noto-core > /dev/null
+          sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fonts-noto-core fonts-dejavu-core > /dev/null
       - run: pip install -q pycairo numpy scipy requests pyyaml
       - name: Set up rclone (Google Drive)
         env:

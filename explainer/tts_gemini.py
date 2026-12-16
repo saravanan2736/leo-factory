@@ -62,6 +62,8 @@ def _post(model, body, tries=6):
             last = f"{model} HTTP {r.status_code}: {r.text[:160]}"
             if r.status_code == 400:
                 break
+            if r.status_code in (403, 404):  # model listed but not usable with this key
+                raise QuotaError(f"{model}: not available (HTTP {r.status_code})")
             if r.status_code == 429 and ("quota" in r.text.lower() and "per day" in r.text.lower()
                                          or "PerDay" in r.text or attempt >= 1):
                 raise QuotaError(f"{model}: daily quota used up")

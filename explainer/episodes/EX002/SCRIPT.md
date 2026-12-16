@@ -66,7 +66,7 @@ Cylinder தலைப்பகுதியில பல வருஷமா ச�
 
 எரிஞ்ச gas வெளியே போற Exhaust valve ரொம்ப சூடாகி சிவப்பு நிறத்துல கனலும். Engine சரியா cool ஆகலனா, இந்த exhaust valve-ஓட விளிம்பு கூட ஒரு தீப்பந்தம் மாதிரி மாறி knocking-க்கு காரணமா அமையும்.
 
-## 16. ADVANCED IGNITION TIMING  ·  scene: camshaft
+## 16. ADVANCED IGNITION TIMING  ·  scene: compression
 
 Ignition timing முன்னாடியே தப்பா வெக்கப்பட்டிருந்தாலும் பிரச்சனை வரும். Piston மேல வர்றதுக்கு ரொம்ப முன்னாடியே spark அடிச்சா, piston மேல ஏறும்போதே pressure உச்சத்தை அடையும். இதனால piston-ஐ அழுத்தம் எதிர்த்து தாக்கி knock சத்தத்தை கொடுக்கும்.
 
@@ -82,7 +82,7 @@ Ignition timing முன்னாடியே தப்பா வெக்க�
 
 Flywheel தொடர்ந்து சுத்தி momentum கொடுக்க முயற்சி பண்ணும். ஆனா knocking உருவாக்கும் திடீர் எதிர் விசை, flywheel-ஓட smooth சுழற்சியையே jerk பண்ணி vibration-ஐ அதிகமாக்கும்.
 
-## 20. 1921: THE OCTANE DISCOVERY  ·  scene: history
+## 20. 1920s: THE OCTANE IDEA  ·  scene: stat
 
 1920-கள்ல ஆரம்ப கால engines-ல இந்த தட்டுற சத்தம் பெரிய தலைவலியா இருந்துச்சு. 1921-ல தான் fuel-ஓட நிலைப்புத்தன்மை மற்றும் Octane rating பத்தின ஆராய்ச்சிகள் வெற்றி அடைஞ்சு, modern petrol உருவாக்க வழி வகுத்துச்சு.
 
