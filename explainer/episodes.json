@@ -16,7 +16,8 @@
       "status": "building",
       "notes": "build: rclone copy failed: ",
       "title": "Engine Knocking Reason & Fix | ஏன் Engine-ல தட்டுற சத்தம் வருது?",
-      "script_at": "2026-12-16T10:29:55.474869+00:00"
+      "script_at": "2026-12-16T10:29:55.474869+00:00",
+      "tries": 1
     },
     {
       "code": "EX003",
