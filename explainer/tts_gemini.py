@@ -44,7 +44,7 @@ def _models(want):
     return out
 
 
-def _post(model, body, tries=4):
+def _post(model, body, tries=6):
     last = ""
     for attempt in range(tries):
         try:
@@ -57,7 +57,7 @@ def _post(model, body, tries=4):
         except requests.RequestException as e:
             last = f"{model}: {e}"
         print("  ", last)
-        time.sleep(15 * (attempt + 1))
+        time.sleep(min(20 * (attempt + 1), 90))   # 503 "high demand" usually clears in a minute or two
     raise RuntimeError(last)
 
 
@@ -99,8 +99,12 @@ def write_wav(path, pcm, rate):
 
 
 def duration(path):
-    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
-                                 str(path)], capture_output=True, text=True).stdout)
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                          str(path)], capture_output=True, text=True).stdout.strip()
+    try:
+        return float(out)
+    except ValueError:  # empty or broken clip
+        return 0.0
 
 
 def silences(path, min_len=0.18):
@@ -127,6 +131,22 @@ def align(wav_path, texts, model):
     if len(starts) != len(texts):
         raise RuntimeError(f"aligner returned {len(starts)} times for {len(texts)} parts")
     return starts
+
+
+def plausible(starts, texts, total):
+    """Cut points must be in order, inside the audio, and give each part a speaking speed a person could have."""
+    b = list(starts) + [total]
+    if b[0] > 3 or any(y <= x for x, y in zip(b, b[1:])):
+        return False
+    return all(6 <= len(t) / (y - x) <= 35 for t, x, y in zip(texts, b, b[1:]))
+
+
+def proportional(texts, total):
+    """Fallback: start times by share of characters (speech speed is fairly even)."""
+    n, acc, out = sum(len(t) for t in texts), 0, []
+    for t in texts:
+        out.append(total * acc / n); acc += len(t)
+    return out
 
 
 def split_points(starts, gaps, window=1.5):
@@ -171,8 +191,20 @@ def main(script_path, voice, out_dir, min_match=0.8, max_chunk=1400):
         if len(chunk) == 1:
             cuts = []
         else:
-            starts = align(full, [s["text"] for s in chunk], text_model)
-            cuts = split_points(starts, silences(full))
+            texts = [s["text"] for s in chunk]
+            starts, guessed = None, False
+            for _ in range(3):
+                try:
+                    st = align(full, texts, text_model)
+                except (RuntimeError, ValueError, json.JSONDecodeError) as e:
+                    print("   aligner failed:", str(e)[:120]); continue
+                if plausible(st, texts, total):
+                    starts = st; break
+                print("   aligner gave impossible times, asking again:", [round(x, 1) for x in st])
+            if starts is None:
+                print("   cutting by text length at the nearest pauses instead")
+                starts, guessed = proportional(texts, total), True
+            cuts = split_points(starts, silences(full), window=3 if guessed else 1.5)
         bounds = [0.0] + cuts + [None]
         print(f"{voice} chunk {k + 1}/{len(chunks)}: {total:.1f}s, split at " + ", ".join(f"{c:.2f}" for c in cuts))
         for i, seg in enumerate(chunk):
@@ -182,6 +214,12 @@ def main(script_path, voice, out_dir, min_match=0.8, max_chunk=1400):
     timing, report = [], []
     for seg in segs:
         wav = out / f"{seg['id']}.wav"
+        rate_ok = lambda: duration(wav) > 0.5 and 6 <= len(seg["text"]) / duration(wav) <= 35
+        if not rate_ok():  # clip length doesn't fit its words: make this part alone
+            print(f"[{seg['id']}] clip length {duration(wav):.1f}s doesn't fit its text, re-making it alone")
+            pcm, rate = speak(seg["text"], voice, tts)
+            write_wav(out / "_part.wav", pcm, rate)
+            cut(out / "_part.wav", wav, 0, None)
         for take in range(3):
             try:
                 heard = transcribe(wav, text_model)
