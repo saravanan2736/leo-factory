@@ -24,9 +24,12 @@ stat         A big number card. Fields: stat (e.g. "14.7 : 1", "≈ 10 : 1", "20
              ("air_fuel" = 15 air blocks vs 1 petrol drop, ONLY for the air-fuel ratio; "compression" = full vs
              squeezed cylinder, ONLY for compression ratio; "plain" = big number + sub + facts), sub, facts.
 history      Sepia 'old photo' of an 1870s stationary engine, then today's engine. Fields: caption, year, who, where,
-             note, name, today (2 short lines). Only for real, well-known history.
-flywheel     Question card ("only 1 of 4 strokes gives power"), then the flywheel storing energy. Fields: caption.
-camshaft     Overhead cams + timing chain, crank vs cam turn counters (2:1). Fields: caption.
+             note, name, today (2 short lines). ONLY for the history of the engine itself (1860s-1890s: Otto,
+             Daimler, Benz). Use at most once, and only with dates you are certain of.
+flywheel     ALWAYS opens with a question card "4 strokes, only 1 gives power - who moves the piston in the other 3?",
+             then the flywheel storing energy. Use ONLY when the narration asks/answers exactly that.
+camshaft     Overhead cams + timing chain, crank vs cam turn counters (2:1). ONLY about camshaft / valve timing
+             (NOT ignition timing).
 crank        Crankshaft → chain → rear wheel, with a crank→clutch→gearbox→chain→wheel list. Fields: caption.
 throttle     Throttle grip twisting, throttle valve opening, rev counter climbing. Fields: caption.
 cooling      Heat map of the engine, air carrying heat off the fins, thermometer, then radiator. Fields: caption.
@@ -50,7 +53,9 @@ No emojis, no stage directions, nothing in brackets: every character is read alo
 On-screen text (caption, title, facts, sub...): short ENGLISH, captions in UPPERCASE, max ~28 characters.
 
 Accuracy matters more than drama: only state facts that are true for typical petrol bike engines. No made-up
-statistics. If unsure, say it more generally.
+statistics or percentages, no invented dates or names. If unsure, say it more generally.
+Every scene has FIXED visuals (described below): the narration of that segment must match what is on screen.
+If no scene fits a point, use a "stat" (plain) or "tip" (warn/wrench) scene, or leave the point out.
 
 Structure: 22-28 segments, about 4.5 to 6 minutes when read (around 4500-5500 characters of narration in total;
 each segment 80-350 characters). Start with a strong hook question or surprising fact, end with recap + outro.
@@ -127,7 +132,7 @@ def problems(s):
     return out
 
 
-def write(topic, angle="", note="", tries=3):
+def write(topic, angle="", note="", tries=4):
     model = tg._models("text")[0]
     example = json.loads(EXAMPLE.read_text(encoding="utf-8"))
     prompt = (RULES + "\nSCENE CATALOGUE:\n" + SCENES +
@@ -147,6 +152,11 @@ def write(topic, angle="", note="", tries=3):
             feedback = f"\n\nYour last reply was not valid JSON ({e}). Reply with only the JSON object."
             continue
         bad = problems(s)
+        if not bad:  # second opinion: facts and scene fit
+            bad = review(s, model)
+            if bad and attempt == tries - 1:  # last round: keep the script, but say what the checker thought
+                s["review_notes"] = bad
+                bad = []
         print(f"writer attempt {attempt + 1}: {len(s.get('segments', []))} segments, problems: {bad or 'none'}")
         if not bad:
             s.setdefault("voice_speed", 1.0)
@@ -156,11 +166,35 @@ def write(topic, angle="", note="", tries=3):
     raise RuntimeError("script still has problems: " + "; ".join(bad))
 
 
+REVIEW = """You are a strict fact-checker and video editor for an educational YouTube channel about bike engines.
+Check this script (narration is Tamil/Tanglish). Report ONLY real problems:
+1. Facts: anything false, doubtful, exaggerated, or a made-up number/percentage/date/name.
+2. Scene fit: a segment whose narration does not match its scene's FIXED visuals (catalogue below).
+Reply with only a JSON list of short English strings "segment_id: problem -> fix". Empty list if all good.
+
+SCENE CATALOGUE:
+""" + SCENES
+
+
+def review(s, model):
+    body = {"contents": [{"parts": [{"text": REVIEW + "\nSCRIPT:\n" + json.dumps(s, ensure_ascii=False)}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
+    res = tg._post(model, body)
+    txt = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
+    try:
+        out = json.loads(txt)
+        return [str(x) for x in out] if isinstance(out, list) else []
+    except json.JSONDecodeError:
+        return []
+
+
 def to_markdown(s):
     out = [f"# {s['title']}", "", s.get("description", ""), "",
            f"**Shorts:** " + "; ".join(x["name"] for x in s.get("shorts", [])), ""]
     for i, x in enumerate(s["segments"], 1):
         out += [f"## {i}. {x['caption']}  ·  scene: {x['scene']}", "", x["text"], ""]
+    if s.get("review_notes"):
+        out += ["## Fact-checker notes (not fixed automatically)", ""] + [f"- {n}" for n in s["review_notes"]] + [""]
     return "\n".join(out)
 
 
