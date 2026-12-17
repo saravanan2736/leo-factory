@@ -1,0 +1,339 @@
+{
+  "title": "What Engine Oil Really Does | Engine Oil Explained in Tamil",
+  "short_title": "What engine oil really does",
+  "topic": "Engine oil functions and bike engine lubrication",
+  "description": "Engine oil வெறும் உராய்வை மட்டும் குறைக்கல! Cooling, sealing, cleaning-னு engine-க்குள்ள அது செய்யுற 4 அதிசய வேலைகளை தெரிஞ்சுக்கோங்க. Viscosity ratings மற்றும் maintenance tips.\n\n#engineoil #bikeengine #howitworks #tamil #scarfandbolts #motorcycle #mechanic",
+  "tags": [
+    "engine oil",
+    "bike engine oil",
+    "how engine oil works",
+    "tamil",
+    "tanglish",
+    "engine lubrication",
+    "engine oil viscosity",
+    "bike maintenance",
+    "scarf and bolts"
+  ],
+  "shorts": [
+    {
+      "name": "Microscopic oil film",
+      "segments": [
+        "part_piston",
+        "tip_lubrication",
+        "stat_film"
+      ]
+    },
+    {
+      "name": "How oil seals compression",
+      "segments": [
+        "cycle_title",
+        "compression_seal",
+        "power_blowby"
+      ]
+    },
+    {
+      "name": "Why engine oil turns black",
+      "segments": [
+        "myth_black_oil",
+        "recap"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "hook",
+      "scene": "hook",
+      "caption": "NO OIL = ENGINE DEAD!",
+      "sub": "within 5 minutes",
+      "text": "உங்க bike engine-ல oil இல்லாம அஞ்சு நிமிஷம் வண்டியை ஓட்டுனா என்ன ஆகும் தெரியுமா? உள்ள இருக்குற metal parts ஒன்னோட ஒன்னு உரசிகிட்டு சூடாகி engine உடனே lock ஆயிடும்! Engine oil வெறும் உராய்வை குறைக்க மட்டும்தான் பயன்படுதுன்னு நெனச்சா அது தப்பு."
+    },
+    {
+      "id": "intro",
+      "scene": "intro",
+      "caption": "MORE THAN LUBRICANT",
+      "facts": [
+        [
+          "LUBRICATE",
+          "friction"
+        ],
+        [
+          "COOL",
+          "carries heat"
+        ],
+        [
+          "SEAL",
+          "compression"
+        ],
+        [
+          "CLEAN",
+          "carbon & soot"
+        ]
+      ],
+      "text": "நம்ம bike-ல ஊத்துற இந்த engine oil, engine-ஓட ரத்தம் மாதிரி. இது ஒரே நேரத்துல நாலு முக்கியமான வேலைகளை செய்யுது: Lubrication, cooling, sealing, அப்புறம் cleaning. இந்த video முடியும்போது, engine oil உள்ள எப்படி வேலை செய்யுதுன்னு அக்குவேரா ஆணிவேரா புரிஞ்சிடும்."
+    },
+    {
+      "id": "part_piston",
+      "scene": "part",
+      "part": "piston",
+      "caption": "PISTON & CYLINDER WALL",
+      "title": "CRUCIAL CONTACT POINT",
+      "facts": [
+        "Up to 10000 RPM",
+        "Metal never touches",
+        "Floating on oil film"
+      ],
+      "text": "முதல்ல piston. Piston ஒரு நிமிஷத்துக்கு ஆயிரக்கணக்கான தடவை cylinder wall மேல ஏறி இறங்குது. ஆனா ஒரு நல்ல engine-ல piston metal-உம் cylinder wall-உம் நேரடியா ஒன்னோட ஒன்னு தொடவே தொடாது."
+    },
+    {
+      "id": "tip_lubrication",
+      "scene": "tip",
+      "icon": "oil",
+      "caption": "HYDRODYNAMIC LUBRICATION",
+      "facts": [
+        "Forms liquid barrier",
+        "Prevents metal welding",
+        "Stops direct wear"
+      ],
+      "text": "அங்க தான் engine oil-ஓட முதல் வேலை வருது: Lubrication. Piston-க்கும் cylinder-க்கும் நடுவுல oil ஒரு மெல்லிய hydrodynamic படலத்தை உருவாக்குது. ரெண்டு metal பரப்புகளும் நேரடியா உரசாம oil film மேல மிதக்குறதால உராய்வும் தேய்மானமும் தடுக்கப்படுது."
+    },
+    {
+      "id": "stat_film",
+      "scene": "stat",
+      "stat": "≈ 5 MICRONS",
+      "caption": "OIL FILM THICKNESS",
+      "stat_visual": "plain",
+      "sub": "thinner than human hair",
+      "facts": [
+        "Protects bearings",
+        "Handles tons of force",
+        "Microscopic barrier"
+      ],
+      "text": "இந்த oil film எவ்வளவு மெல்லிசு தெரியுமா? வெறும் 5 microns. நம்ம தலைமுடியை விட பத்து மடங்கு மெல்லிய இந்த layer தான், power stroke-ல வர்ற டன்கணக்கான அழுத்தத்தை தாங்கி metal உடையாம காப்பாத்துது."
+    },
+    {
+      "id": "part_crank",
+      "scene": "part",
+      "part": "crank",
+      "caption": "CRANKSHAFT BEARINGS",
+      "title": "HEAVY LOAD ZONE",
+      "facts": [
+        "High pressure oil feed",
+        "Prevents metal contact",
+        "Absorbs power shocks"
+      ],
+      "text": "அடுத்தது Crankshaft bearings. Combustion நடக்கும்போது ஏற்படுற அதீத force, connecting rod வழியா crank journal மேல விழுது. அங்க pressurized oil ஒரு cushion மாதிரி இருந்து metal contact ஆகாம bearings-ஐ பாதுகாக்குது."
+    },
+    {
+      "id": "job_cool",
+      "scene": "cooling",
+      "caption": "COOLING THE CORE",
+      "text": "Engine oil-ஓட ரெண்டாவது வேலை: Cooling. Combustion-ல piston crown 300 டிகிரிக்கு மேல சூடாகும். வெளிய இருக்குற air fins-ஆல piston உட்பகுதியை நேரடியா குளிர வைக்க முடியாது. Engine oil பட்டு அந்த வெப்பத்தை crankcase-க்கு கொண்டு வருது."
+    },
+    {
+      "id": "stat_heat",
+      "scene": "stat",
+      "stat": "UP TO 40%",
+      "caption": "HEAT CARRIED BY OIL",
+      "stat_visual": "plain",
+      "sub": "in air-cooled engines",
+      "facts": [
+        "Cools piston underside",
+        "Carries heat to sump",
+        "Prevents seizure"
+      ],
+      "text": "Air-cooled bike engines-ல, மொத்த internal heat-ல சுமார் 40 சதவிகித வெப்பத்தை இந்த engine oil தான் எடுத்துட்டு வந்து crankcase வழியா காத்துல பரப்புது. Oil இல்லன்னா piston சூடாகி விரிவடைஞ்சு engine seize ஆயிடும்."
+    },
+    {
+      "id": "cycle_title",
+      "scene": "cycle_title",
+      "caption": "SEALING COMPRESSION",
+      "text": "இப்போ மூணாவது வேலையான Sealing பத்தி பார்க்கலாம். 4-stroke cycle-ல compression மற்றும் power strokes ரொம்ப முக்கியம். Piston-க்கும் cylinder-க்கும் நடுவுல gap இருக்கும்போது, pressure தப்பாம எப்படி engine முழு power தருது?"
+    },
+    {
+      "id": "compression_seal",
+      "scene": "compression",
+      "caption": "THE LIQUID GASKET",
+      "facts": [
+        "Fills microscopic gaps",
+        "Prevents compression leak",
+        "Maximizes cylinder psi"
+      ],
+      "text": "Stroke 2, Compression. Piston rings-க்கும் cylinder wall-க்கும் நடுவுல இருக்குற இடைவெளியை engine oil ஒரு liquid gasket மாதிரி அடைக்குது. இதனால compressed air-fuel mixture கீழ கசியாம முழு compression pressure கிடைக்குது."
+    },
+    {
+      "id": "power_blowby",
+      "scene": "power",
+      "caption": "STOPPING BLOW-BY GAS",
+      "facts": [
+        "Hot combustion pressure",
+        "Piston rings sealed tight",
+        "Power stays in chamber"
+      ],
+      "text": "Stroke 3, Power. Spark அடிச்சு எரிஞ்ச gas விரிவடையும்போது, அந்த அழுத்தத்தை piston rings தாங்குது. Oil film rings-ஐ இறுக்கமா seal பண்றதால, blow-by gas கீழ தப்பாம தடுத்து, எல்லா சக்தியும் piston-ஐ பலமா கீழ தள்ளுது."
+    },
+    {
+      "id": "exhaust_clean",
+      "scene": "exhaust",
+      "caption": "HEAT PROTECTION",
+      "facts": [
+        "Extreme exhaust heat",
+        "Protects cylinder wall",
+        "Prevents metal scoring"
+      ],
+      "text": "Stroke 4, Exhaust. Exhaust valve திறந்து சுடச்சுட எரிஞ்ச gas வெளிய போகும்போது, cylinder சுவர்கள்ல இருக்குற மிக மெல்லிய oil film அந்த தீவிர வெப்பத்தை தாங்கி, piston தேய்மானம் அடையாம பாதுகாக்குது."
+    },
+    {
+      "id": "part_valves",
+      "scene": "part",
+      "part": "valves",
+      "caption": "VALVE TRAIN PROTECTION",
+      "title": "TOP END LUBRICATION",
+      "facts": [
+        "Cam lobes push valves",
+        "Extreme boundary wear",
+        "Oil stops rapid friction"
+      ],
+      "text": "Engine-ஓட தலைப்பகுதியில Camshaft மற்றும் Valves இருக்கு. Valves-ஐ ஆயிரக்கணக்கான முறை திறந்து மூடும் rocker arm மற்றும் valve stem பகுதிகள்ல oil gallery வழியா continuous-ஆ oil பாய்ஞ்சு தேய்மானத்தை தடுக்குது."
+    },
+    {
+      "id": "camshaft_timing",
+      "scene": "camshaft",
+      "caption": "CAMSHAFT AT HALF SPEED",
+      "text": "Crankshaft ரெண்டு சுத்து சுத்தும்போது Camshaft ஒரு தடவை சுத்துது. இந்த camshaft lobes அதிவேகத்துல valves-ஐ அழுத்தி திறக்கும்போது உருவாகுற friction-ஐ இந்த oil film தான் மென்மையா மாத்துது."
+    },
+    {
+      "id": "stat_additives",
+      "scene": "stat",
+      "stat": "15% - 25%",
+      "caption": "ADDITIVE PACKAGE",
+      "stat_visual": "plain",
+      "sub": "detergents & dispersants",
+      "facts": [
+        "Detergents dissolve carbon",
+        "Dispersants suspend soot",
+        "Prevents engine sludge"
+      ],
+      "text": "நாலாவது வேலை: Cleaning. Engine oil-ல 15 முதல் 25 சதவிகிதம் வரை additives இருக்கும். இதுல இருக்குற detergents உள்ள படிஞ்ச carbon-ஐ கரைக்குது. Dispersants அந்த அழுக்கு துகள்களை ஒட்டவிடாம oil-க்குள்ளயே மிதக்க வெக்குது."
+    },
+    {
+      "id": "crank_drive",
+      "scene": "crank",
+      "caption": "CRANK → CLUTCH → GEARS",
+      "text": "Bike engines-ல Crankshaft-ல இருந்து கிளம்புற power, clutch மற்றும் gearbox வழியா rear wheel-க்கு போகுது. பெரும்பாலான பைக்குகள்ல இந்த gearbox gears மற்றும் wet clutch plates-க்கும் இதே engine oil தான் shared lubrication தருது."
+    },
+    {
+      "id": "throttle_heat",
+      "scene": "throttle",
+      "caption": "HIGH RPM SHEAR STRESS",
+      "text": "நீங்க throttle-ஐ முறுக்கும்போது engine RPM எகிறி, அதிக heat உருவாகுது. Oil molecule சங்கிலிகள் உடையாம, high temperature-லயும் தன் பாகுத்தன்மையை தக்க வெச்சுக்குறது ரொம்ப முக்கியம்."
+    },
+    {
+      "id": "stat_viscosity",
+      "scene": "stat",
+      "stat": "10W - 40",
+      "caption": "WHAT VISCOSITY MEANS",
+      "stat_visual": "plain",
+      "sub": "winter & hot ratings",
+      "facts": [
+        "10W = Cold pumpability",
+        "40 = High temp protection",
+        "Multi-grade motor oil"
+      ],
+      "text": "Oil கேன் மேல 10W-40-னு போட்டுருக்கிறதை பார்த்திருப்பீங்க. இது Viscosity grade. W-னா Winter. 10W என்பது cold start-ல oil எவ்வளவு சீக்கிரம் பாயும்னு குறிக்குது. 40 என்பது சூடான பிறகும் oil தரும் பாதுகாப்பை குறிக்குது."
+    },
+    {
+      "id": "tips_title",
+      "scene": "tips_title",
+      "caption": "3 RULES FOR ENGINE OIL",
+      "tips": [
+        [
+          "oil",
+          "REGULAR CHANGE",
+          "stick to interval"
+        ],
+        [
+          "wrench",
+          "NEW OIL FILTER",
+          "every oil change"
+        ],
+        [
+          "clock",
+          "WARM UP IDLE",
+          "30 seconds count"
+        ]
+      ],
+      "text": "உங்க bike engine வருஷக்கணக்கா எந்த பிரச்சனையும் இல்லாம ஸ்மூத்தா ஓடணும்னா, engine oil பராமரிப்புல இந்த மூணு விதிகளை கண்டிப்பா ஃபாலோ பண்ணுங்க."
+    },
+    {
+      "id": "tip_interval",
+      "scene": "tip",
+      "icon": "oil",
+      "caption": "1  CHANGE OIL ON TIME",
+      "facts": [
+        "Additives deplete",
+        "Viscosity shears thin",
+        "Friction damages parts"
+      ],
+      "text": "ஒன்னு: Service manual-ல சொன்ன கிலோமீட்டர் வந்ததும் oil-ஐ மாத்துங்க. நாள் ஆக ஆக additives தீர்ந்துபோகும், viscosity குறைஞ்சு தண்ணி மாதிரி ஆயிடும். பழசான oil-ஆல engine parts-ஐ பாதுகாக்க முடியாது."
+    },
+    {
+      "id": "tip_filter",
+      "scene": "tip",
+      "icon": "wrench",
+      "caption": "2  REPLACE OIL FILTER",
+      "facts": [
+        "Traps metal shavings",
+        "Clogged filter bypasses",
+        "Dirty oil ruins engine"
+      ],
+      "text": "ரெண்டு: Oil மாத்தும்போது மறக்காம oil filter-ஐயும் புதுசா மாத்துங்க. உராய்வுல வர்ற மெல்லிய metal துகள்களை filter தான் பிடிச்சு வெக்குது. Filter அடைச்சா, அழுக்கு oil bearings உள்ள போய் என்ஜினை காலி பண்ணிடும்."
+    },
+    {
+      "id": "tip_warmup",
+      "scene": "tip",
+      "icon": "clock",
+      "caption": "3  COLD START 30 SECONDS",
+      "facts": [
+        "Oil rests in sump",
+        "Pump needs 20s to head",
+        "Prevents dry cam start"
+      ],
+      "text": "மூணு: காலையில bike start பண்ண உடனே throttle-ஐ முறுக்காதீங்க! ஒரு 30 seconds idle-ல ஓட விடுங்க. Overnight sump-ல இறங்கி நின்ன oil, மேல valve head வரைக்கும் போய் சேர இந்த கொஞ்ச நேரம் ரொம்ப அவசியம்."
+    },
+    {
+      "id": "myth_black_oil",
+      "scene": "myth",
+      "caption": "MYTH: BLACK OIL IS BAD",
+      "myth": "Black oil must be replaced immediately",
+      "fact_caption": "FACT: OIL TRAPS SOOT",
+      "myth_visual": "plain",
+      "facts": [
+        "Detergents hold soot",
+        "Turns dark within 500 km",
+        "Still protects engine"
+      ],
+      "action": "Follow service schedule",
+      "text": "ஒரு myth: புது oil ஊத்தி சீக்கிரமே ஆயில் கருப்பா மாறிட்டா oil கெட்டுப்போச்சுன்னு நெனைக்குறது தப்பு! Detergents உள்ள இருக்குற soot மற்றும் கரியை சுத்தப்படுத்தி தனக்குள்ள இழுத்து வெச்சுக்குறதால தான் கருப்பாகுது. அது oil ஒழுங்கா வேலை செய்யுதுங்கிற அடையாளம்!"
+    },
+    {
+      "id": "recap",
+      "scene": "outro_recap",
+      "caption": "PROTECTS ALL 4 STROKES",
+      "sub": "intake · compression · power · exhaust",
+      "text": "Recap: Intake, Compression, Power, Exhaust-னு engine-ஓட நாலு stroke-லயும் piston, crankshaft, valves எல்லாத்தையும் உராய்வு இல்லாம, சூடாகாம, தேய்மானம் இல்லாம பாதுகாக்குறது இந்த engine oil தான்!"
+    },
+    {
+      "id": "outro",
+      "scene": "outro",
+      "caption": "WHAT NEXT?",
+      "next": [
+        "OIL VISCOSITY",
+        "WET CLUTCH",
+        "COOLING SYSTEM",
+        "SPARK PLUG"
+      ],
+      "text": "உங்க bike-ல நீங்க எந்த grade engine oil யூஸ் பண்றீங்கன்னு comment-ல சொல்லுங்க. அடுத்த video-ல எந்த machine ரகசியத்தை பார்க்கணும்? Scarf and Bolts-க்கு subscribe பண்ணுங்க, அடுத்த video-ல சந்திப்போம்!"
+    }
+  ],
+  "voice_speed": 1.0
+}
