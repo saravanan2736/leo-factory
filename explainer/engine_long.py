@@ -768,10 +768,12 @@ def scene_stat(c, x):
     elif kind == "air_fuel":
         k = ease(ramp(frac, 0.08, 0.55))
         v = 14.7 * k
-        text_center(c, f"{v:.1f} : 1", W / 2, 320, 150, WHITE, ramp(frac, 0, 0.06), shadow=True)
-        text_center(c, "kg of AIR  for  1 kg of PETROL", W / 2, 430, 40, SOFT, ramp(frac, 0.05, 0.12), bold=False)
+        ny = 560 if PORTRAIT else 320                       # Shorts: below the caption
+        text_center(c, f"{v:.1f} : 1", W / 2, ny, 150, WHITE, ramp(frac, 0, 0.06), shadow=True)
+        text_fit(c, "kg of AIR  for  1 kg of PETROL", W / 2, ny + 110, 40, W * 0.8, SOFT, ramp(frac, 0.05, 0.12),
+                 bold=False)
         # 15 air blocks (the last one 0.7 full) vs one petrol drop
-        bx, by, s, gap = 300, 560, 120, 18
+        bx, by, s, gap = (W / 2 - (5 * 130 - 16) / 2, ny + 200, 114, 16) if PORTRAIT else (300, 560, 120, 18)
         for i in range(15):
             fill = clamp01(v - i)
             col, row = i % 5, i // 5
@@ -787,33 +789,41 @@ def scene_stat(c, x):
                     x.once(f"blk{i}", "pop", at_time=lt) if False else None
         text_center(c, "AIR", bx + 2.5 * (s + gap) - gap / 2, by + 3 * (s + gap) + 30, 40, BLUE, ramp(frac, 0.1, 0.2))
         da = ramp(frac, 0.55, 0.65)
-        dx, dy = 1480, 760
-        c.save(); c.translate(dx, dy); sc_ = 0.6 + 0.4 * pop(x.at(0.55)); c.scale(sc_, sc_)
+        dx, dy = (W / 2, by + 3 * (s + gap) + 260) if PORTRAIT else (1480, 760)
+        c.save(); c.translate(dx, dy); sc_ = (0.6 + 0.4 * pop(x.at(0.55))) * (0.55 if PORTRAIT else 1); c.scale(sc_, sc_)
         c.move_to(0, -150); c.curve_to(60, -60, 110, 0, 110, 50); c.curve_to(110, 120, 55, 160, 0, 160)
         c.curve_to(-55, 160, -110, 120, -110, 50); c.curve_to(-110, 0, -60, -60, 0, -150); c.close_path()
         g = cairo.RadialGradient(-30, 20, 10, 0, 40, 170)
         g.add_color_stop_rgba(0, 1, 0.85, 0.5, da); g.add_color_stop_rgba(1, 0.85, 0.4, 0.05, da)
         c.set_source(g); c.fill()
         c.restore()
-        text_center(c, "PETROL", dx, dy + 230, 40, ACCENT, da)
+        text_center(c, "PETROL", dx, dy + (150 if PORTRAIT else 230), 40, ACCENT, da)
         x.once("drop", "pop", 0.55)
     else:  # "compression": full cylinder vs squeezed
         k = ease(ramp(frac, 0.15, 0.6))
         v = 1 + 9 * k
-        text_center(c, f"≈ {v:.0f} : 1", W / 2, 230, 120, WHITE, ramp(frac, 0, 0.06), shadow=True)
-        for i, (cxp, lab_) in enumerate(((620, "BEFORE"), (1300, "AFTER"))):
+        if PORTRAIT:   # two narrower cards side by side under the caption
+            ny, cy0, cw, ch, sc, cards = 540, 660, 400, 560, 0.36, ((320, "BEFORE"), (760, "AFTER"))
+        else:
+            ny, cy0, cw, ch, sc, cards = 230, 330, 500, 650, 0.46, ((620, "BEFORE"), (1300, "AFTER"))
+        text_center(c, f"≈ {v:.0f} : 1", W / 2, ny, 120, WHITE, ramp(frac, 0, 0.06), shadow=True)
+        for i, (cxp, lab_) in enumerate(cards):
             phi = 180 if i == 0 else 180 + 180 * k
-            card(c, cxp - 250, 330, 500, 650, 1.0, PHASE["compression"])
-            c.save(); rrect(c, cxp - 248, 332, 496, 646, 26); c.clip()
-            c.translate(cxp, 615); c.scale(0.46, 0.46); c.translate(-540, -900)
+            card(c, cxp - cw / 2, cy0, cw, ch, 1.0, PHASE["compression"])
+            c.save(); rrect(c, cxp - cw / 2 + 2, cy0 + 2, cw - 4, ch - 4, 26); c.clip()
+            c.translate(cxp, cy0 + ch * 0.44); c.scale(sc, sc); c.translate(-540, -900)
             es.draw_engine(c, phi, t, stroke="compression")
             c.restore()
-            text_center(c, lab_, cxp, 945, 38, PHASE["compression"])
+            text_center(c, lab_, cxp, cy0 + ch - 35, 38, PHASE["compression"])
         a = ramp(frac, 0.15, 0.25)
+        ax0, ax1, ay = (cards[0][0] + cw / 2 - 10, cards[1][0] - cw / 2 + 10, cy0 + ch * 0.48)
+        if not PORTRAIT:
+            ax0, ax1, ay = 905, 1015, 640
         c.set_source_rgba(*ACCENT, a); c.set_line_width(10); c.set_line_cap(cairo.LINE_CAP_ROUND)
-        c.move_to(905, 640); c.line_to(1015, 640); c.stroke()
-        c.move_to(985, 615); c.line_to(1015, 640); c.line_to(985, 665); c.stroke()
-        text_center(c, "squeezed into 1/10th", W / 2, 1035, 36, SOFT, ramp(frac, 0.6, 0.7), bold=False)
+        c.move_to(ax0, ay); c.line_to(ax1, ay); c.stroke()
+        c.move_to(ax1 - 30, ay - 25); c.line_to(ax1, ay); c.line_to(ax1 - 30, ay + 25); c.stroke()
+        text_center(c, "squeezed into 1/10th", W / 2, cy0 + ch + 60 if PORTRAIT else 1035, 36, SOFT,
+                    ramp(frac, 0.6, 0.7), bold=False)
         x.once("riser", "riser", 0.1)
     caption(c, x.seg["caption"], lt)
 

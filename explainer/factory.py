@@ -31,7 +31,7 @@ WORK = ROOT / "work" / "explainer"
 CONFIG = {
     "remote": "gdrive:ScarfAndBolts",
     "voice": "Puck",
-    "days_between_scripts": 2,      # a new script at most every 2 days
+    "days_between_scripts": 1,      # a new episode every day (free limits: YouTube ~6 uploads/day = 1 episode)
     "render_on": "kaggle",          # kaggle = free Kaggle notebook; github = render inside the build job
     "max_open": 2,                  # episodes in progress at once (script or video waiting for you)
     "youtube": {"enabled": True, "privacy": "public", "schedule_hour_utc": 12,
@@ -283,7 +283,8 @@ def tick():
             log(f"{e['code']}: error: {ex}")
     open_ = [e for e in st["episodes"] if e["status"] in ("building", "rendering", "video_review")]
     last = max((e.get("script_at", "") for e in st["episodes"]), default="")
-    due = not last or now() - datetime.fromisoformat(last) >= timedelta(days=CONFIG["days_between_scripts"])
+    due = not last or now() - datetime.fromisoformat(last) >= timedelta(days=CONFIG["days_between_scripts"],
+                                                                       hours=-2)  # checks run every 3 h
     nxt = next((e for e in st["episodes"] if e["status"] == "todo"), None)
     if nxt and due and len(open_) < CONFIG["max_open"]:
         try:
