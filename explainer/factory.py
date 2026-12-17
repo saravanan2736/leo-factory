@@ -33,7 +33,7 @@ CONFIG = {
     "voice": "Puck",
     "days_between_scripts": 2,      # a new script at most every 2 days
     "max_open": 2,                  # episodes in progress at once (script or video waiting for you)
-    "youtube": {"enabled": True, "privacy": "private", "schedule_hour_utc": 12,
+    "youtube": {"enabled": True, "privacy": "public", "schedule_hour_utc": 12,
                 "category_id": "27", "made_for_kids": False},   # 27 = Education
 }
 README_VIDEO = """NEW VIDEOS: {title}
