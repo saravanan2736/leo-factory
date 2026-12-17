@@ -32,6 +32,7 @@ CONFIG = {
     "remote": "gdrive:ScarfAndBolts",
     "voice": "Puck",
     "days_between_scripts": 2,      # a new script at most every 2 days
+    "render_on": "kaggle",          # kaggle = free Kaggle notebook; github = render inside the build job
     "max_open": 2,                  # episodes in progress at once (script or video waiting for you)
     "youtube": {"enabled": True, "privacy": "public", "schedule_hour_utc": 12,
                 "category_id": "27", "made_for_kids": False},   # 27 = Education
@@ -128,49 +129,88 @@ def write_script(e, note=""):
     log(f"{e['code']}: script written ({len(s['segments'])} scenes) → building the videos")
 
 
-def build(code):
-    """Voice + long video + Shorts, uploaded to Drive for review."""
+def _voice(code):
+    """Narration for an episode: reuse the one in Drive if an earlier build made it, else make it with Gemini."""
     import tts_gemini
-    st = load(); e = get(st, code)
     d = EPISODES / code
-    script = json.loads((d / "script.json").read_text(encoding="utf-8"))
-    w = WORK / code
-    w.mkdir(parents=True, exist_ok=True)
-    voice = w / "voice"
-    # voice: reuse a finished narration from Drive if an earlier build made one
+    voice = WORK / code / "voice"
+    voice.mkdir(parents=True, exist_ok=True)
     drive_down(f"0_work/{code}/voice", voice, check=False)   # not there on a first build
     if not (voice / "timing.json").exists():
-        report = tts_gemini.main(str(d / "script.json"), CONFIG["voice"], str(voice))
+        tts_gemini.main(str(d / "script.json"), CONFIG["voice"], str(voice))
         drive_up(voice, f"0_work/{code}/voice")
     else:
-        report = json.loads((voice / "check.json").read_text(encoding="utf-8"))
         log(f"{code}: reusing the narration from Drive")
-    out = w / "out"
-    shutil.rmtree(out, ignore_errors=True); out.mkdir()
+    return voice
+
+
+def _render_here(code, voice, out):
+    """Fallback when Kaggle can't take the job: render on this machine (slow on GitHub, uses its minutes)."""
+    d = EPISODES / code
+    script = json.loads((d / "script.json").read_text(encoding="utf-8"))
     py = sys.executable
     subprocess.run([py, str(HERE / "engine_long.py"), str(d / "script.json"), str(voice), str(out / "long.mp4")],
                    check=True, cwd=HERE)
     for i, sh in enumerate(script.get("shorts", []), 1):
         subprocess.run([py, str(HERE / "engine_long.py"), str(d / "script.json"), str(voice),
                         str(out / f"short_{i}.mp4"), "--short", ",".join(sh["segments"])], check=True, cwd=HERE)
-    for f in out.glob("*.timeline.json"):
-        f.unlink()
+    shutil.copy(voice / "check.json", out / "check.json")
+
+
+def build(code):
+    """Voice here, then the render goes to a free Kaggle notebook (collected later by tick).
+    If Kaggle can't take it, render here and finish straight away."""
+    voice = _voice(code)
+    st = load(); e = get(st, code)
+    if CONFIG["render_on"] == "kaggle":
+        try:
+            import kaggle_render
+            ref = kaggle_render.start(code, EPISODES / code / "script.json", voice)
+            e.update(status="rendering", notes="", kaggle=ref, render_started=now().isoformat())
+            save(st)
+            log(f"{code}: rendering on Kaggle ({ref}); the next check collects the videos")
+            return
+        except Exception as ex:
+            log(f"{code}: Kaggle failed ({ex}); rendering on GitHub instead")
+    out = WORK / code / "out"
+    shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
+    _render_here(code, voice, out)
+    finish(e, out)
+    save(st)
+
+
+def collect(e):
+    """A Kaggle render finished: fetch the videos and put them up for review."""
+    import kaggle_render
+    out = kaggle_render.download(e["kaggle"], WORK / e["code"] / "out")
+    done = json.loads((out / "done.json").read_text()) if (out / "done.json").exists() else {}
+    if not (out / "long.mp4").exists():
+        raise RuntimeError(f"Kaggle render has no long.mp4: {done}")
+    log(f"{e['code']}: Kaggle render took {done.get('minutes')} min: {done.get('results')}")
+    finish(e, out)
+
+
+def finish(e, out):
+    """Add metadata + script to the rendered videos and upload the folder to Drive 1_review."""
+    code = e["code"]
+    d = EPISODES / code
+    script = json.loads((d / "script.json").read_text(encoding="utf-8"))
+    for f in list(out.iterdir()):
+        if f.suffix in (".log",) or f.name in ("done.json",) or f.name.endswith(".timeline.json"):
+            f.unlink()
     meta = {"long": {"title": script["title"], "description": script.get("description", ""),
                      "tags": script.get("tags", [])},
             "shorts": [{"file": f"short_{i}.mp4", "title": f"{sh['name']} #shorts",
                         "description": f"{sh['name']} | Full video: {script['title']}\n\n" +
                                        " ".join(t for t in script.get("description", "").split() if t.startswith("#")),
                         "tags": script.get("tags", [])}
-                       for i, sh in enumerate(script.get("shorts", []), 1)]}
+                       for i, sh in enumerate(script.get("shorts", []), 1) if (out / f"short_{i}.mp4").exists()]}
     (out / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     shutil.copy(d / "SCRIPT.md", out)
-    (out / "check.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     (out / "README.txt").write_text(README_VIDEO.format(title=script["title"], privacy=CONFIG["youtube"]["privacy"]),
                                     encoding="utf-8")
     drive_up(out, f"1_review/{folder(e, 'Video')}")
-    st = load(); e = get(st, code)
     e.update(status="video_review", notes="", tries=0, built_at=now().isoformat())
-    save(st)
     log(f"{code}: videos ready for review → Drive 1_review/{folder(e, 'Video')}")
 
 
@@ -213,6 +253,20 @@ def tick():
             if e["status"] == "building" and e.get("notes", "").startswith("build:") and e.get("tries", 0) < 2:
                 e["tries"] = e.get("tries", 0) + 1          # a failed build is tried again (twice at most)
                 to_build.append(e["code"])
+            elif e["status"] == "rendering":
+                import kaggle_render
+                state = kaggle_render.status(e["kaggle"])
+                age = now() - datetime.fromisoformat(e["render_started"])
+                log(f"{e['code']}: Kaggle render {state} ({age.total_seconds() / 60:.0f} min)")
+                if state == "complete":
+                    collect(e)
+                elif state == "error" or age > timedelta(hours=10):
+                    e["tries"] = e.get("tries", 0) + 1
+                    if e["tries"] <= 2:                      # start the render again (voice is reused)
+                        e.update(status="building", notes="build: Kaggle render failed, retrying")
+                        to_build.append(e["code"])
+                    else:
+                        e.update(status="building", notes="build: Kaggle render failed 2 times")
             elif e["status"] == "video_review":
                 stage, name = find(e, "Video")
                 if stage == "2_approved":
@@ -227,7 +281,7 @@ def tick():
         except Exception as ex:  # keep going with the others; retried next tick
             e["notes"] = f"{type(ex).__name__}: {str(ex)[:300]}"
             log(f"{e['code']}: error: {ex}")
-    open_ = [e for e in st["episodes"] if e["status"] in ("building", "video_review")]
+    open_ = [e for e in st["episodes"] if e["status"] in ("building", "rendering", "video_review")]
     last = max((e.get("script_at", "") for e in st["episodes"]), default="")
     due = not last or now() - datetime.fromisoformat(last) >= timedelta(days=CONFIG["days_between_scripts"])
     nxt = next((e for e in st["episodes"] if e["status"] == "todo"), None)
@@ -270,6 +324,28 @@ def set_visibility(privacy, codes):
                 f" (upload status {now_.get('uploadStatus')}, rejection {now_.get('rejectionReason')}){msg}")
 
 
+def kaggle_test(code):
+    """Render an existing episode on Kaggle end to end and drop the result in Drive 0_work/<code>/kaggle_test."""
+    import time, kaggle_render
+    voice = _voice(code)
+    ref = kaggle_render.start(code, EPISODES / code / "script.json", voice)
+    t0 = time.time()
+    while True:
+        time.sleep(60)
+        state = kaggle_render.status(ref)
+        log(f"{code}: Kaggle {state} ({(time.time() - t0) / 60:.0f} min)")
+        if state in ("complete", "error"):
+            break
+    out = kaggle_render.download(ref, WORK / code / "kaggle_test")
+    for f in sorted(out.iterdir()):
+        log(f"   {f.name}: {f.stat().st_size / 1e6:.1f} MB")
+    if (out / "long.mp4.log").exists():
+        log("long.mp4.log tail:", (out / "long.mp4.log").read_text(errors="replace")[-800:])
+    drive_up(out, f"0_work/{code}/kaggle_test")
+    if state != "complete":
+        raise RuntimeError("Kaggle render failed")
+
+
 def status():
     for e in load()["episodes"]:
         log(f"{e['code']}  {e['status']:<15} {e['topic'][:45]:<45} {e.get('notes', '')[:60]}")
@@ -286,6 +362,8 @@ if __name__ == "__main__":
             except Exception as ex:
                 st = load(); get(st, code)["notes"] = f"build: {str(ex)[:300]}"; save(st)
                 raise
+    elif cmd == "kaggle_test":
+        kaggle_test(sys.argv[2])
     elif cmd == "visibility":
         set_visibility(sys.argv[2], sys.argv[3].split(","))
     else:

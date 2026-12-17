@@ -15,6 +15,10 @@ on:
         description: "Instead: set YouTube visibility, e.g. 'public EX001,EX002'"
         type: string
         default: ""
+      kaggle_test:
+        description: "Instead: test-render this episode on Kaggle (e.g. EX002), result in Drive 0_work"
+        type: string
+        default: ""
   push:
     branches: [explainer-run]     # test runs
 
@@ -30,11 +34,13 @@ env:
   YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
   YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
   YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+  KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+  KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
 
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120             # normal checks take ~2 min; a kaggle_test waits for the whole render
     outputs:
       build: ${{ steps.tick.outputs.build }}
     steps:
@@ -42,7 +48,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -q requests pyyaml
+      - run: pip install -q requests pyyaml kaggle six
       - name: Set up rclone (Google Drive)
         env:
           RCLONE_CONFIG_TEXT: ${{ secrets.RCLONE_CONFIG }}
@@ -54,8 +60,10 @@ jobs:
         env:
           ONLY_BUILD: ${{ inputs.build }}
           VISIBILITY: ${{ inputs.visibility }}
+          KAGGLE_TEST: ${{ inputs.kaggle_test }}
         run: |
-          if [ -n "$VISIBILITY" ]; then python explainer/factory.py visibility $VISIBILITY
+          if [ -n "$KAGGLE_TEST" ]; then python explainer/factory.py kaggle_test "$KAGGLE_TEST"
+          elif [ -n "$VISIBILITY" ]; then python explainer/factory.py visibility $VISIBILITY
           elif [ -n "$ONLY_BUILD" ]; then echo "build=$ONLY_BUILD" >> "$GITHUB_OUTPUT"
           else python explainer/factory.py tick; fi
       - name: Save status
@@ -82,7 +90,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fonts-noto-core fonts-dejavu-core > /dev/null
-      - run: pip install -q pycairo numpy scipy requests pyyaml
+      - run: pip install -q pycairo numpy scipy requests pyyaml kaggle six
       - name: Set up rclone (Google Drive)
         env:
           RCLONE_CONFIG_TEXT: ${{ secrets.RCLONE_CONFIG }}
