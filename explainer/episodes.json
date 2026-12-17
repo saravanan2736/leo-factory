@@ -38,12 +38,14 @@
       "code": "EX003",
       "topic": "What engine oil really does",
       "angle": "friction, heat, cleaning, sealing; when to change; use oil tip scene",
-      "status": "rendering",
+      "status": "video_review",
       "notes": "",
       "title": "What Engine Oil Really Does | Engine Oil Explained in Tamil",
       "script_at": "2026-12-17T14:04:52.833573+00:00",
       "kaggle": "singlesaro/sab-ex003-render",
-      "render_started": "2026-12-17T15:20:52.432274+00:00"
+      "render_started": "2026-12-17T15:20:52.432274+00:00",
+      "tries": 0,
+      "built_at": "2026-12-17T18:29:49.741697+00:00"
     },
     {
       "code": "EX004",
