@@ -174,8 +174,18 @@ def build(code):
     log(f"{code}: videos ready for review → Drive 1_review/{folder(e, 'Video')}")
 
 
+def _youtube():
+    """The v1 uploader lives in the package ROOT/factory, whose name clashes with this file: load it by path."""
+    import importlib, importlib.util
+    if "leo_factory" not in sys.modules:
+        spec = importlib.util.spec_from_file_location("leo_factory", ROOT / "factory" / "__init__.py",
+                                                      submodule_search_locations=[str(ROOT / "factory")])
+        mod = importlib.util.module_from_spec(spec); sys.modules["leo_factory"] = mod; spec.loader.exec_module(mod)
+    return importlib.import_module("leo_factory.youtube")
+
+
 def publish(e):
-    from factory import youtube
+    youtube = _youtube()
     stage, name = find(e, "Video")
     tmp = WORK / "publish" / e["code"]
     shutil.rmtree(tmp, ignore_errors=True)
