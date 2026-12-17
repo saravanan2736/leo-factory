@@ -4,21 +4,35 @@
       "code": "EX001",
       "topic": "How a 4-stroke bike engine works",
       "angle": "",
-      "status": "video_review",
-      "notes": "ImportError: cannot import name 'youtube' from 'factory' (/home/runner/work/leo-factory/leo-factory/explainer/factory.py)",
+      "status": "published",
+      "notes": "",
       "title": "Bike Engine Full Explanation | How a 4-Stroke Engine Works",
-      "script_at": "2026-12-13T10:00:00+00:00"
+      "script_at": "2026-12-13T10:00:00+00:00",
+      "youtube": {
+        "long": "a86Veayl844",
+        "short_1.mp4": "4k1Wb46PWZw",
+        "short_2.mp4": "-zrVKKanVLk",
+        "short_3.mp4": "SdBy6pefvb0"
+      },
+      "published_at": "2026-12-17T04:59:34.141553+00:00"
     },
     {
       "code": "EX002",
       "topic": "Engine knocking: why it happens and how to stop it",
       "angle": "pinging sound, fuel octane, carbon, ignition timing, overheating; use the knock myth scene",
-      "status": "video_review",
-      "notes": "ImportError: cannot import name 'youtube' from 'factory' (/home/runner/work/leo-factory/leo-factory/explainer/factory.py)",
+      "status": "published",
+      "notes": "",
       "title": "Engine Knocking Reason & Fix | ஏன் Engine-ல தட்டுற சத்தம் வருது?",
       "script_at": "2026-12-16T10:29:55.474869+00:00",
       "tries": 0,
-      "built_at": "2026-12-16T18:43:48.247554+00:00"
+      "built_at": "2026-12-16T18:43:48.247554+00:00",
+      "youtube": {
+        "long": "TzFcfBQvm3M",
+        "short_1.mp4": "nwPY82FDjcc",
+        "short_2.mp4": "GcW7_vJRHIc",
+        "short_3.mp4": "q7QibVrSTUo"
+      },
+      "published_at": "2026-12-17T04:59:54.485260+00:00"
     },
     {
       "code": "EX003",
