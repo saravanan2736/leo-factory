@@ -102,8 +102,10 @@ def _wait_ready(ref, minutes=15):
         out = _kaggle("datasets", "status", ref, check=False).lower()
         if "ready" in out:
             return
-        if "error" in out and "not found" not in out:
-            raise RuntimeError(f"Kaggle dataset {ref}: {out[-300:]}")
+        if "403" in out or "forbidden" in out:   # some tokens can't ask for status: just give it time
+            print("dataset status not allowed for this token; waiting 4 minutes instead")
+            time.sleep(240)
+            return
         time.sleep(15)
     raise RuntimeError(f"Kaggle dataset {ref} not ready after {minutes} min")
 
