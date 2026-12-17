@@ -247,6 +247,29 @@ def tick():
             f.write(line + "\n")
 
 
+def set_visibility(privacy, codes):
+    """Change the YouTube visibility of already-uploaded episodes, then report what YouTube actually shows."""
+    import requests
+    assert privacy in ("public", "unlisted", "private"), privacy
+    yt = _youtube()
+    token = yt.access_token()
+    h = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+    st = load()
+    for code in codes:
+        e = get(st, code)
+        for name, vid in (e.get("youtube") or {}).items():
+            r = requests.put("https://www.googleapis.com/youtube/v3/videos?part=status", headers=h, timeout=60,
+                             json={"id": vid, "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
+                                                         "containsSyntheticMedia": True}})
+            msg = "" if r.status_code == 200 else f" (update HTTP {r.status_code}: {r.text[:200]})"
+            g = requests.get("https://www.googleapis.com/youtube/v3/videos", headers=h, timeout=60,
+                             params={"part": "status", "id": vid}).json()
+            items = g.get("items") or [{}]
+            now_ = items[0].get("status", {})
+            log(f"{code} {name} https://youtu.be/{vid}: now {now_.get('privacyStatus')}"
+                f" (upload status {now_.get('uploadStatus')}, rejection {now_.get('rejectionReason')}){msg}")
+
+
 def status():
     for e in load()["episodes"]:
         log(f"{e['code']}  {e['status']:<15} {e['topic'][:45]:<45} {e.get('notes', '')[:60]}")
@@ -263,5 +286,7 @@ if __name__ == "__main__":
             except Exception as ex:
                 st = load(); get(st, code)["notes"] = f"build: {str(ex)[:300]}"; save(st)
                 raise
+    elif cmd == "visibility":
+        set_visibility(sys.argv[2], sys.argv[3].split(","))
     else:
         status()
