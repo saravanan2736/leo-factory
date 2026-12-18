@@ -284,7 +284,7 @@ def tick():
     open_ = [e for e in st["episodes"] if e["status"] in ("building", "rendering", "video_review")]
     last = max((e.get("script_at", "") for e in st["episodes"]), default="")
     due = not last or now() - datetime.fromisoformat(last) >= timedelta(days=CONFIG["days_between_scripts"],
-                                                                       hours=-2)  # checks run every 3 h
+                                                                       minutes=-30)  # hourly checks; small slack so GitHub start delays do not skip a day
     nxt = next((e for e in st["episodes"] if e["status"] == "todo"), None)
     if nxt and due and len(open_) < CONFIG["max_open"]:
         try:

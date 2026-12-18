@@ -1,10 +1,10 @@
 name: Scarf and Bolts explainer
 
-# Every 3 hours: look at Google Drive (ScarfAndBolts), move each episode one step, write the next script.
-# When you approve a script, the build job makes the voice, the long video and the Shorts. Laptop can be off.
+# Every hour: look at Google Drive (ScarfAndBolts), move each episode one step, write the next script once a day.
+# The build job makes the voice on GitHub; the videos render on Kaggle and are collected on a later check. Laptop can be off.
 on:
   schedule:
-    - cron: "41 */3 * * *"
+    - cron: "41 * * * *"
   workflow_dispatch:
     inputs:
       build:
