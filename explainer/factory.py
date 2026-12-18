@@ -17,6 +17,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -168,7 +169,7 @@ def build(code):
             ref = kaggle_render.start(code, EPISODES / code / "script.json", voice)
             e.update(status="rendering", notes="", kaggle=ref, render_started=now().isoformat())
             save(st)
-            log(f"{code}: rendering on Kaggle ({ref}); the next check collects the videos")
+            log(f"{code}: rendering on Kaggle ({ref}); this job waits for it")
             return
         except Exception as ex:
             log(f"{code}: Kaggle failed ({ex}); rendering on GitHub instead")
@@ -177,6 +178,37 @@ def build(code):
     _render_here(code, voice, out)
     finish(e, out)
     save(st)
+
+
+def wait_and_collect(codes, minutes):
+    """Stay in the build job until Kaggle finishes, then put the videos in Drive straight away.
+    GitHub's scheduled checks are sometimes skipped for hours, so don't rely on them for this.
+    Anything still rendering when time runs out is left for the next check."""
+    import time, kaggle_render
+    end = time.time() + minutes * 60
+    while True:
+        st = load()
+        waiting = [get(st, c) for c in codes if get(st, c)["status"] == "rendering"]
+        if not waiting or time.time() > end:
+            break
+        time.sleep(120)
+        for e in waiting:
+            try:
+                state = kaggle_render.status(e["kaggle"])
+                age = now() - datetime.fromisoformat(e["render_started"])
+                log(f"{e['code']}: Kaggle {state} ({age.total_seconds() / 60:.0f} min)")
+                if state == "complete":
+                    collect(e)
+                elif state == "error":
+                    e["notes"] = "Kaggle render error; the next check retries"
+                    codes = [c for c in codes if c != e["code"]]
+            except Exception as ex:  # leave it to the next check
+                e["notes"] = f"{type(ex).__name__}: {str(ex)[:300]}"
+                log(f"{e['code']}: error while waiting: {ex}")
+                codes = [c for c in codes if c != e["code"]]
+        save(st)
+    for e in waiting:
+        log(f"{e['code']}: still rendering; the next check collects it")
 
 
 def collect(e):
@@ -363,6 +395,9 @@ if __name__ == "__main__":
             except Exception as ex:
                 st = load(); get(st, code)["notes"] = f"build: {str(ex)[:300]}"; save(st)
                 raise
+        started = os.environ.get("JOB_STARTED")  # epoch seconds; the job is killed at 330 min
+        used = (time.time() - float(started)) / 60 if started else 0
+        wait_and_collect(sys.argv[2].split(","), minutes=max(0, 300 - used))
     elif cmd == "kaggle_test":
         kaggle_test(sys.argv[2])
     elif cmd == "visibility":
