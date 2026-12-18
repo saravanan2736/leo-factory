@@ -24,7 +24,7 @@ compare   Two pictures side by side with labels and a VS badge. Fields: caption,
           labels), images (exactly 2: left thing, right thing).
 question  Darkened picture with a big "?" and a question. Use for curiosity: ask, then answer in the next segments.
           Fields: caption (the question, max 34 chars), sub (optional), images (1).
-outro     Last segment: subscribe card. Fields: caption, next (4 UPPERCASE next-topic ideas), images (1).
+outro     Last segment: subscribe card. Fields: caption, next (4 UPPERCASE next-topic ideas, each at most 14 characters, e.g. "BLACK BOX"), images (1).
 """
 
 RULES = """

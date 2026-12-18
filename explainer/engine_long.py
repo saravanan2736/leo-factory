@@ -1414,7 +1414,7 @@ def scene_outro(c, x):
         rrect(c, -230, -55, 460, 110, 55); c.set_source_rgba(0.9, 0.1, 0.1, min(1, k)); c.fill()
         text_center(c, "SUBSCRIBE", 0, 0, 52, WHITE, min(1, k))
         c.restore()
-    text_center(c, "Which machine next? Tell us in the comments", W / 2, 760, 42, WHITE, clamp01(lt - 1.2))
+    text_center(c, "What should we explain next? Tell us in the comments", W / 2, 760, 42, WHITE, clamp01(lt - 1.2))
     for i, s in enumerate((x.seg.get("next") or ["CLUTCH", "GEARBOX", "ABS BRAKES", "CARBURETTOR"])[:4]):
         k2 = pop(lt - 1.6 - i * 0.25)
         if k2 <= 0:
@@ -1423,7 +1423,7 @@ def scene_outro(c, x):
         xx = 420 + i * 360
         rrect(c, xx - 160, 830, 320, 90, 45); c.set_source_rgba(*ACCENT, 0.18 * min(1, k2)); c.fill_preserve()
         c.set_source_rgba(*ACCENT, min(1, k2)); c.set_line_width(3); c.stroke()
-        text_center(c, s, xx, 875, 34, WHITE, min(1, k2))
+        text_center(c, s, xx, 875, min(34, int(440 / max(1, len(s)))), WHITE, min(1, k2))   # shrink long topics to fit the chip
 
 
 # ------------------------------------------------------------------ timeline
