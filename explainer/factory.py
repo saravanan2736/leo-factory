@@ -119,8 +119,12 @@ def find(e, kind):
 
 # ------------------------------------------------------------------ steps
 def write_script(e, note=""):
-    import writer
-    log(f"{e['code']}: writing script for '{e['topic']}'")
+    """engine episodes use the hand-drawn engine scenes; "pics" episodes (any topic) use AI pictures."""
+    if e.get("format") == "pics":
+        import pics_writer as writer
+    else:
+        import writer
+    log(f"{e['code']}: writing {e.get('format', 'engine')} script for '{e['topic']}'")
     s = writer.write(e["topic"], e.get("angle", ""), note)
     d = EPISODES / e["code"]
     d.mkdir(parents=True, exist_ok=True)
@@ -379,6 +383,35 @@ def kaggle_test(code):
         raise RuntimeError("Kaggle render failed")
 
 
+def pics_test(topic, angle=""):
+    """Whole picture-episode pipeline on one topic → Drive 0_work/pics_test (the episode list is not touched)."""
+    import time, kaggle_render, pics_writer, tts_gemini
+    code = "PT" + now().strftime("%m%d%H%M")
+    d = WORK / code / "script"; d.mkdir(parents=True, exist_ok=True)
+    s = pics_writer.write(topic, angle)
+    (d / "script.json").write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
+    (d / "SCRIPT.md").write_text(pics_writer.to_markdown(s), encoding="utf-8")
+    drive_up(d, f"0_work/pics_test/{code}")
+    log(f"{code}: script written: {s['title']} ({len(s['segments'])} scenes)")
+    voice = WORK / code / "voice"; voice.mkdir(parents=True, exist_ok=True)
+    tts_gemini.main(str(d / "script.json"), CONFIG["voice"], str(voice))
+    drive_up(voice, f"0_work/pics_test/{code}/voice")
+    ref = kaggle_render.start(code, d / "script.json", voice)
+    t0 = time.time()
+    while True:
+        time.sleep(90)
+        state = kaggle_render.status(ref)
+        log(f"{code}: Kaggle {state} ({(time.time() - t0) / 60:.0f} min)")
+        if state in ("complete", "error"):
+            break
+    out = kaggle_render.download(ref, WORK / code / "out")
+    for f in sorted(out.iterdir()):
+        log(f"   {f.name}: {f.stat().st_size / 1e6:.1f} MB")
+        if f.suffix == ".log":
+            log(f.read_text(errors="replace")[-600:])
+    drive_up(out, f"0_work/pics_test/{code}")
+
+
 def status():
     for e in load()["episodes"]:
         log(f"{e['code']}  {e['status']:<15} {e['topic'][:45]:<45} {e.get('notes', '')[:60]}")
@@ -398,6 +431,8 @@ if __name__ == "__main__":
         started = os.environ.get("JOB_STARTED")  # epoch seconds; the job is killed at 330 min
         used = (time.time() - float(started)) / 60 if started else 0
         wait_and_collect(sys.argv[2].split(","), minutes=max(0, 300 - used))
+    elif cmd == "pics_test":
+        pics_test(*sys.argv[2:4])
     elif cmd == "kaggle_test":
         kaggle_test(sys.argv[2])
     elif cmd == "visibility":

@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CODE = ["engine_long.py", "engine_short.py", "audio.py"]
+CODE = ["engine_long.py", "engine_short.py", "audio.py", "pics.py", "images.py"]
 
 # Runs on Kaggle. Finds the input dataset, installs cairo, renders everything in parallel into /kaggle/working.
 KERNEL = r'''
@@ -34,6 +34,12 @@ for f in inp.iterdir():
     shutil.copy(f, work / f.name)
 out = Path("/kaggle/working"); out.mkdir(exist_ok=True)
 script = json.loads((work / "script.json").read_text(encoding="utf-8"))
+pics = script.get("format") == "pics"
+if pics:   # AI pictures first, on the GPU
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers", "transformers", "accelerate"],
+                   check=True)
+    r = subprocess.run([sys.executable, "images.py", "script.json", str(work / "img")], cwd=work)
+    print(f"pictures: exit {r.returncode}, {(time.time() - t0) / 60:.1f} min", flush=True)
 jobs = [("long.mp4", [])] + [(f"short_{i}.mp4", ["--short", ",".join(s["segments"])])
                              for i, s in enumerate(script.get("shorts", []), 1)]
 cpus = os.cpu_count() or 4
@@ -44,7 +50,9 @@ while pending or running:
     while pending and len(running) < cpus:
         name, extra = pending.pop(0)
         log = open(out / (name + ".log"), "w")
-        p = subprocess.Popen([sys.executable, "engine_long.py", "script.json", str(work), str(work / name)] + extra,
+        cmd = (["pics.py", "script.json", str(work), str(work / "img")] if pics else
+               ["engine_long.py", "script.json", str(work)]) + [str(work / name)] + extra
+        p = subprocess.Popen([sys.executable] + cmd,
                              cwd=work, stdout=log, stderr=subprocess.STDOUT)
         running.append((name, p, log))
     time.sleep(10)
@@ -111,15 +119,19 @@ def _wait_ready(ref, minutes=15):
 
 
 def start(code, script_path, voice_dir):
-    """Upload inputs and start the render notebook. Returns the notebook ref (user/slug)."""
+    """Upload inputs and start the render notebook. Returns the notebook ref (user/slug).
+    Picture episodes (script "format": "pics") get a GPU for the AI pictures."""
     data_ref, kernel_ref = slugs(code)
+    gpu = json.loads(Path(script_path).read_text(encoding="utf-8")).get("format") == "pics"
     files = [HERE / f for f in CODE] + [script_path] + [p for p in Path(voice_dir).iterdir() if p.is_file()]
     _upload_dataset(data_ref, files)
     _wait_ready(data_ref)
     time.sleep(30)  # a new dataset version takes a moment to become attachable
     meta = {"id": kernel_ref, "title": kernel_ref.split("/")[1], "code_file": "render.py", "language": "python",
-            "kernel_type": "script", "is_private": True, "enable_gpu": False, "enable_tpu": False,
+            "kernel_type": "script", "is_private": True, "enable_gpu": gpu, "enable_tpu": False,
             "enable_internet": True, "dataset_sources": [data_ref], "competition_sources": [], "kernel_sources": []}
+    if gpu:
+        meta["machine_shape"] = "NvidiaTeslaT4"
     with tempfile.TemporaryDirectory() as d:
         Path(d, "render.py").write_text(KERNEL, encoding="utf-8")
         Path(d, "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")

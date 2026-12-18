@@ -20,6 +20,10 @@ on:
         description: "Instead: test-render this episode on Kaggle (e.g. EX002), result in Drive 0_work"
         type: string
         default: ""
+      pics_test:
+        description: "Instead: make a whole picture episode on this topic, result in Drive 0_work/pics_test"
+        type: string
+        default: ""
   push:
     branches: [explainer-run]     # test runs
 
@@ -41,7 +45,7 @@ env:
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 120             # normal checks take ~2 min; a kaggle_test waits for the whole render
+    timeout-minutes: 330             # normal checks take ~2 min; the test commands wait for a whole render
     outputs:
       build: ${{ steps.tick.outputs.build }}
     steps:
@@ -62,8 +66,12 @@ jobs:
           ONLY_BUILD: ${{ inputs.build }}
           VISIBILITY: ${{ inputs.visibility }}
           KAGGLE_TEST: ${{ inputs.kaggle_test }}
+          PICS_TEST: ${{ inputs.pics_test }}
         run: |
-          if [ -n "$KAGGLE_TEST" ]; then python explainer/factory.py kaggle_test "$KAGGLE_TEST"
+          if [ -n "$PICS_TEST" ]; then
+            sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q numpy scipy
+            python explainer/factory.py pics_test "$PICS_TEST"
+          elif [ -n "$KAGGLE_TEST" ]; then python explainer/factory.py kaggle_test "$KAGGLE_TEST"
           elif [ -n "$VISIBILITY" ]; then python explainer/factory.py visibility $VISIBILITY
           elif [ -n "$ONLY_BUILD" ]; then echo "build=$ONLY_BUILD" >> "$GITHUB_OUTPUT"
           else python explainer/factory.py tick; fi
