@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CODE = ["engine_long.py", "engine_short.py", "audio.py", "pics.py", "images.py"]
+CODE = ["engine_long.py", "engine_short.py", "audio.py", "pics.py", "images.py", "pc.py"]
 
 # Runs on Kaggle. Finds the input dataset, installs cairo, renders everything in parallel into /kaggle/working.
 KERNEL = r'''
@@ -50,8 +50,9 @@ while pending or running:
     while pending and len(running) < cpus:
         name, extra = pending.pop(0)
         log = open(out / (name + ".log"), "w")
+        renderer = {"pc": "pc.py"}.get(script.get("format"), "engine_long.py")
         cmd = (["pics.py", "script.json", str(work), str(work / "img")] if pics else
-               ["engine_long.py", "script.json", str(work)]) + [str(work / name)] + extra
+               [renderer, "script.json", str(work)]) + [str(work / name)] + extra
         p = subprocess.Popen([sys.executable] + cmd,
                              cwd=work, stdout=log, stderr=subprocess.STDOUT)
         running.append((name, p, log))

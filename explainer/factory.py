@@ -123,6 +123,8 @@ def write_script(e, note=""):
     """engine episodes use the hand-drawn engine scenes; "pics" episodes (any topic) use AI pictures."""
     if e.get("format") == "pics":
         import pics_writer as writer
+    elif e.get("format") == "pc":
+        import pc_writer as writer
     else:
         import writer
     log(f"{e['code']}: writing {e.get('format', 'engine')} script for '{e['topic']}'")
@@ -155,10 +157,11 @@ def _render_here(code, voice, out):
     d = EPISODES / code
     script = json.loads((d / "script.json").read_text(encoding="utf-8"))
     py = sys.executable
-    subprocess.run([py, str(HERE / "engine_long.py"), str(d / "script.json"), str(voice), str(out / "long.mp4")],
+    rend = str(HERE / ("pc.py" if script.get("format") == "pc" else "engine_long.py"))
+    subprocess.run([py, rend, str(d / "script.json"), str(voice), str(out / "long.mp4")],
                    check=True, cwd=HERE)
     for i, sh in enumerate(script.get("shorts", []), 1):
-        subprocess.run([py, str(HERE / "engine_long.py"), str(d / "script.json"), str(voice),
+        subprocess.run([py, rend, str(d / "script.json"), str(voice),
                         str(out / f"short_{i}.mp4"), "--short", ",".join(sh["segments"])], check=True, cwd=HERE)
     shutil.copy(voice / "check.json", out / "check.json")
 
