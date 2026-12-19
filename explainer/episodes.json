@@ -124,7 +124,7 @@
       "code": "EX006",
       "topic": "How does a CPU work?",
       "angle": "cores, clock beat, instructions, cache; billions of tiny switches; relatable: phone and laptop",
-      "status": "video_review",
+      "status": "published",
       "notes": "",
       "format": "pc",
       "title": "CPU எப்படி வேலை செய்யுது? Inside the Silicon Brain",
@@ -132,7 +132,22 @@
       "kaggle": "singlesaro/sab-ex006-render",
       "render_started": "2026-12-19T17:39:52.088895+00:00",
       "tries": 0,
-      "built_at": "2026-12-19T18:12:50.433865+00:00"
+      "built_at": "2026-12-19T18:12:50.433865+00:00",
+      "youtube": {
+        "long": "YGaukpSFGXE",
+        "short_1.mp4": "G8FoOeZijY4",
+        "short_2.mp4": "5UA7nH5PcpE",
+        "short_3.mp4": "uttGUGssSBs"
+      },
+      "published_at": "2026-12-19T18:21:59.368595+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX007",
