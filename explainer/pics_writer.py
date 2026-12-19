@@ -68,9 +68,40 @@ Also give:
 
 Reply with only the JSON object: {"title", "short_title", "topic", "description", "tags", "shorts", "segments": [...]}.
 Each segment: {"id", "scene", "caption", "text", "images": [...], ...layout fields}.
+"scene" is the layout NAME, exactly one word from: hook, image, points, stat, compare, question, outro.
 """
 
 VALID = {"hook", "image", "points", "stat", "compare", "question", "outro"}
+
+
+def repair(s):
+    """Weaker fallback models sometimes put the layout under another key, or a description in "scene".
+    Take the layout name from any likely field, else work it out from the fields the segment has."""
+    segs = s.get("segments") or []
+    for i, x in enumerate(segs):
+        if not isinstance(x, dict) or x.get("scene") in VALID:
+            continue
+        for k in ("layout", "type", "kind", "scene_type", "template", "scene"):
+            v = str(x.get(k, "")).strip().lower()
+            if v in VALID:
+                x["scene"] = v
+                break
+        else:
+            if i == 0:
+                x["scene"] = "hook"
+            elif i == len(segs) - 1 and x.get("next"):
+                x["scene"] = "outro"
+            elif x.get("stat"):
+                x["scene"] = "stat"
+            elif x.get("points"):
+                x["scene"] = "points"
+            elif x.get("labels") and len(x.get("images") or []) == 2:
+                x["scene"] = "compare"
+            elif str(x.get("caption", "")).strip().endswith("?"):
+                x["scene"] = "question"
+            else:
+                x["scene"] = "image"
+    return s
 
 
 def problems(s):
@@ -169,7 +200,7 @@ def write(topic, angle="", note="", tries=4):
         except json.JSONDecodeError as e:
             feedback = f"\n\nYour last reply was not valid JSON ({e}). Reply with only the JSON object."
             continue
-        bad = problems(s)
+        bad = problems(repair(s))
         if not bad:
             bad = review(s)
             if bad and attempt == tries - 1:
