@@ -79,7 +79,7 @@
       "topic": "How does a 400-tonne passenger plane fly?",
       "angle": "wing shape and lift, the 4 forces, take-off speed, why wings bend; relatable: Chennai airport take-off",
       "status": "todo",
-      "notes": "",
+      "notes": "script: script still has problems: seg_01_hook: unknown scene None; seg_02_takeoff: unknown scene None; seg_03_forces: unknown scene None; seg_04_thrust_drag: unknown scene None; seg_05_weight_stat: unknown scene None; seg_06_lift_q: unknown scene None; seg_07_wing_shape: unknown scene None; seg_08_bernoull",
       "format": "pics"
     },
     {
