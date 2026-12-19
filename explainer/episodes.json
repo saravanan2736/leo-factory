@@ -114,7 +114,7 @@
       "notes": "AI-picture style rejected; topics are code-drawn only now",
       "format": "pics",
       "title": "400 Tonne Plane எப்படி பறக்குது? Science Behind Flight!",
-      "script_at": "2026-12-19T13:55:58.747371+00:00",
+      "script_at": "2026-12-19T00:00:00+00:00",
       "kaggle": "singlesaro/sab-ex005-render",
       "render_started": "2026-12-19T14:34:53.397815+00:00",
       "tries": 0,
@@ -122,167 +122,295 @@
     },
     {
       "code": "EX006",
+      "topic": "How does a CPU work?",
+      "angle": "cores, clock beat, instructions, cache; billions of tiny switches; relatable: phone and laptop",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX007",
       "topic": "Compression ratio explained",
       "angle": "what it is, why higher gives more power, why it needs better fuel; use compression stat",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX007",
+      "code": "EX008",
+      "topic": "RAM vs storage: why your computer needs both",
+      "angle": "RAM is the work table, SSD is the cupboard; why RAM forgets at power off; what happens when RAM is full",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX009",
       "topic": "What happens when you twist the throttle",
       "angle": "throttle valve, air and fuel, RPM, carburettor vs fuel injection in words",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX008",
+      "code": "EX010",
+      "topic": "SSD vs hard disk: why SSDs are so fast",
+      "angle": "spinning platter and moving arm vs electrons in chips; access time numbers; why old laptops feel slow",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX011",
       "topic": "Engine braking explained",
       "angle": "closing the throttle, compression slowing the bike, downshifting; when to use it",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX009",
+      "code": "EX012",
+      "topic": "What does a GPU do?",
+      "angle": "drawing millions of pixels 60 times a second; few big CPU cores vs thousands of small GPU cores; games, video, AI",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX013",
       "topic": "Spark plug: how it works and when to change it",
       "angle": "spark timing, electrode gap, fouled plug signs",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX010",
+      "code": "EX014",
+      "topic": "Binary: how computers count with only 0 and 1",
+      "angle": "switches on/off, bits and bytes, place values, letters as numbers",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX015",
       "topic": "Why your bike needs a warm-up",
       "angle": "cold oil, clearances, choke; myth vs fact about long idling",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX011",
+      "code": "EX016",
+      "topic": "What does GHz really mean?",
+      "angle": "the clock beat, billions of ticks per second, why more GHz is not always faster",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX017",
       "topic": "Why engines overheat",
       "angle": "cooling fins, coolant, oil, lean mixture, traffic; warning signs",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX012",
+      "code": "EX018",
+      "topic": "Why computers get hot",
+      "angle": "every switch makes heat, heatsink and fan, thermal throttling, dust and summer heat in Tamil Nadu",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX019",
       "topic": "Mileage tips from inside the engine",
       "angle": "air filter, tyre pressure in words, smooth throttle, right gear, service",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX013",
+      "code": "EX020",
+      "topic": "How a computer power supply works",
+      "angle": "230 V AC from the wall to steady 12 V, 5 V, 3.3 V DC; why cheap PSUs are dangerous; power cuts",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX021",
       "topic": "Camshaft and valve timing explained",
       "angle": "cam lobes, timing chain, half speed, valve clearance sound",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX014",
+      "code": "EX022",
+      "topic": "What happens when you press the power button",
+      "angle": "PSU wakes, BIOS checks, loads from SSD into RAM, CPU starts the OS, screen shows the logo",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX023",
       "topic": "Engine CC explained: 100cc vs 150cc vs 200cc",
       "angle": "displacement = bore x stroke x cylinders; bigger cc = more air-fuel per stroke = more power, less mileage; use part cylinder/piston and a stat",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX015",
+      "code": "EX024",
+      "topic": "Cores and threads: do more cores make a PC faster?",
+      "angle": "what a core is, sharing work, when more cores help and when they don't",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX025",
       "topic": "RPM and redline: how fast your engine really spins",
       "angle": "what RPM means, crank turns per minute, power strokes per second, why the redline exists; use throttle and stat scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX016",
+      "code": "EX026",
+      "topic": "Cache memory: the CPU's secret speed trick",
+      "angle": "L1 L2 L3 cache, how long fetching data takes from cache vs RAM vs SSD",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX027",
       "topic": "Torque vs horsepower in bike engines",
       "angle": "torque = twisting force at the crank, power = torque x RPM, what each feels like on the road; use crank and throttle scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX017",
+      "code": "EX028",
+      "topic": "How a key press reaches your screen",
+      "angle": "keyboard → USB → CPU → app → GPU → screen in milliseconds",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX029",
       "topic": "Piston rings: why some engines burn oil",
       "angle": "compression ring vs oil ring, worn rings, blue smoke, oil level dropping; use part piston and myth/tip scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX018",
+      "code": "EX030",
+      "topic": "Motherboard tour: what every part does",
+      "angle": "CPU socket, RAM slots, GPU slot, M.2 SSD, chipset, VRM, power connector, BIOS chip",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX031",
       "topic": "What your exhaust smoke colour means",
       "angle": "white (water/coolant or cold start), blue (burning oil), black (too much fuel); use exhaust stroke and tip scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX019",
+      "code": "EX032",
+      "topic": "Why does a computer hang?",
+      "angle": "CPU at 100%, RAM full, slow storage, overheating; simple fixes",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX033",
       "topic": "Valve clearance and tappet noise",
       "angle": "valves need a small gap, ticking sound, too tight vs too loose, adjusted at service; use part valves and camshaft scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX020",
+      "code": "EX034",
+      "topic": "KB, MB, GB, TB: how big is your data?",
+      "angle": "bytes to terabytes, how many photos/songs/movies fit, why a 1 TB drive shows less",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX035",
       "topic": "Why bikes backfire and pop from the exhaust",
       "angle": "unburnt fuel burning in the hot exhaust, rich mixture, air leaks, deceleration; use exhaust stroke and myth scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX021",
+      "code": "EX036",
+      "topic": "How Wi-Fi brings the internet to your laptop",
+      "angle": "router, radio waves, packets, internet servers; why walls make it slow",
+      "status": "todo",
+      "notes": "",
+      "format": "pc"
+    },
+    {
+      "code": "EX037",
       "topic": "Engine seizure: what happens and how to avoid it",
       "angle": "no oil or overheating, piston expands and sticks in the cylinder, warning signs; use part piston, cooling and tip scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX022",
+      "code": "EX038",
       "topic": "Bad petrol: how adulterated fuel hurts your engine",
       "angle": "knocking, deposits, poor mileage, filter clogging; use stat octane, myth and tip scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX023",
+      "code": "EX039",
       "topic": "Running-in a new bike engine: what really matters",
       "angle": "parts bed in, vary RPM, avoid full throttle and lugging, first oil change; myth vs fact",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX024",
+      "code": "EX040",
       "topic": "Where engine vibration comes from",
       "angle": "piston going up and down, one power stroke in four, flywheel smoothing, why single-cylinders vibrate more; use flywheel and strokes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX025",
+      "code": "EX041",
       "topic": "Best RPM for mileage and engine life",
       "angle": "lugging vs over-revving, the sweet spot, smooth throttle, right gear; use throttle and tip scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX026",
+      "code": "EX042",
       "topic": "How power travels from the piston to the rear wheel",
       "angle": "piston, connecting rod, crankshaft, clutch, gearbox, chain, wheel; use part crank and crank scene",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX027",
+      "code": "EX043",
       "topic": "Engine oil grades: what 10W-30 actually means",
       "angle": "viscosity, the W number for cold starts, the second number when hot, using the grade in the manual; use oil tip scene",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX028",
+      "code": "EX044",
       "topic": "Compression test: checking an engine's health",
       "angle": "what compression is, how a mechanic measures it, low compression causes (rings, valves); use compression stroke and stat",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX029",
+      "code": "EX045",
       "topic": "Why the spark has to fire at exactly the right moment",
       "angle": "spark just before top dead centre, flame needs time to spread, too early = knock, too late = lost power; use power stroke and part plug",
       "status": "todo",
