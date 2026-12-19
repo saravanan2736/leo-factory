@@ -124,9 +124,11 @@
       "code": "EX006",
       "topic": "How does a CPU work?",
       "angle": "cores, clock beat, instructions, cache; billions of tiny switches; relatable: phone and laptop",
-      "status": "todo",
+      "status": "building",
       "notes": "",
-      "format": "pc"
+      "format": "pc",
+      "title": "CPU எப்படி வேலை செய்யுது? Inside the Silicon Brain",
+      "script_at": "2026-12-19T17:15:23.204646+00:00"
     },
     {
       "code": "EX007",
