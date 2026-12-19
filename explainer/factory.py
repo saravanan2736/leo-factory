@@ -32,9 +32,9 @@ WORK = ROOT / "work" / "explainer"
 CONFIG = {
     "remote": "gdrive:ScarfAndBolts",
     "voice": "Puck",
-    "days_between_scripts": 1,      # a new episode every day (free limits: YouTube ~6 uploads/day = 1 episode)
+    "hours_between_scripts": 6,     # a new episode every 6 hours (YouTube allows ~6 uploads/day; extra approved videos upload the next day)
     "render_on": "kaggle",          # kaggle = free Kaggle notebook; github = render inside the build job
-    "max_open": 2,                  # episodes in progress at once (script or video waiting for you)
+    "max_open": 6,                  # episodes in progress at once (script or video waiting for you)
     "youtube": {"enabled": True, "privacy": "public", "schedule_hour_utc": 12,
                 "category_id": "27", "made_for_kids": False},   # 27 = Education
 }
@@ -319,7 +319,7 @@ def tick():
             log(f"{e['code']}: error: {ex}")
     open_ = [e for e in st["episodes"] if e["status"] in ("building", "rendering", "video_review")]
     last = max((e.get("script_at", "") for e in st["episodes"]), default="")
-    due = not last or now() - datetime.fromisoformat(last) >= timedelta(days=CONFIG["days_between_scripts"],
+    due = not last or now() - datetime.fromisoformat(last) >= timedelta(hours=CONFIG["hours_between_scripts"],
                                                                        minutes=-30)  # hourly checks; small slack so GitHub start delays do not skip a day
     nxt = next((e for e in st["episodes"] if e["status"] == "todo"), None)
     if nxt and due and len(open_) < CONFIG["max_open"]:
