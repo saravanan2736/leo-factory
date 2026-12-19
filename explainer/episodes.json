@@ -14,7 +14,15 @@
         "short_2.mp4": "-zrVKKanVLk",
         "short_3.mp4": "SdBy6pefvb0"
       },
-      "published_at": "2026-12-17T04:59:34.141553+00:00"
+      "published_at": "2026-12-17T04:59:34.141553+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX002",
@@ -32,7 +40,15 @@
         "short_2.mp4": "GcW7_vJRHIc",
         "short_3.mp4": "q7QibVrSTUo"
       },
-      "published_at": "2026-12-17T04:59:54.485260+00:00"
+      "published_at": "2026-12-17T04:59:54.485260+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX003",
@@ -52,7 +68,15 @@
         "short_2.mp4": "6ojuamBtBng",
         "short_3.mp4": "Q8t7kg7NxkM"
       },
-      "published_at": "2026-12-18T10:02:54.816357+00:00"
+      "published_at": "2026-12-18T10:02:54.816357+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX004",
@@ -72,7 +96,15 @@
         "short_2.mp4": "MvcXEDmTsiY",
         "short_3.mp4": "84eFB97XDS4"
       },
-      "published_at": "2026-12-18T21:20:52.051552+00:00"
+      "published_at": "2026-12-18T21:20:52.051552+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX005",

@@ -37,6 +37,7 @@ CONFIG = {
     "max_open": 6,                  # episodes in progress at once (script or video waiting for you)
     "youtube": {"enabled": True, "privacy": "public", "schedule_hour_utc": 12,
                 "category_id": "27", "made_for_kids": False},   # 27 = Education
+    "instagram": {"enabled": True, "hours_between_reels": 4},   # approved Shorts go out as Reels, one at a time
 }
 README_VIDEO = """NEW VIDEOS: {title}
 
@@ -276,7 +277,49 @@ def publish(e):
             done[sh["file"]] = youtube.upload(tmp / sh["file"], sh, cfg)
     drive_move(f"{stage}/{name}", f"4_published/{name}")
     e.update(status="published", notes="", published_at=now().isoformat())
+    e.setdefault("instagram", {"todo": [sh["file"] for sh in meta["shorts"]], "done": {}})
     log(f"{e['code']}: published {done}")
+
+
+def post_reel(st, code=None):
+    """Post the next approved Short as an Instagram Reel (oldest episode first), at most one every few hours."""
+    import instagram
+    cfg = CONFIG["instagram"]
+    if not code:
+        if not (cfg["enabled"] and os.environ.get("IG_TOKEN")):
+            return
+        last = st.get("instagram_last")
+        if last and now() - datetime.fromisoformat(last) < timedelta(hours=cfg["hours_between_reels"], minutes=-20):
+            return
+    e = next((x for x in st["episodes"] if (not code or x["code"] == code) and x.get("instagram", {}).get("todo")), None)
+    if not e:
+        log("instagram: nothing waiting")
+        return
+    ig, f = e["instagram"], e["instagram"]["todo"][0]
+    name = folder(e, "Video")
+    tmp = WORK / "instagram" / e["code"]
+    shutil.rmtree(tmp, ignore_errors=True)
+    rclone("copy", dpath(f"4_published/{name}"), tmp, "--include", f, "--include", "metadata.json")
+    meta = json.loads((tmp / "metadata.json").read_text(encoding="utf-8"))
+    short = next(s for s in meta["shorts"] if s["file"] == f)
+    client = instagram.IG(drive_read, drive_up)
+    url, cleanup = instagram.public_link(tmp / f, f"ig-{e['code'].lower()}-{f.split('.')[0].replace('_', '')}")
+    try:
+        mid = client.post_reel(url, instagram.caption_for(short))
+        ig["done"][f] = mid
+        ig["todo"].pop(0)
+        ig.pop("error", None)
+        log(f"{e['code']}: {f} posted to Instagram ({mid})")
+    except Exception as ex:
+        ig["fails"] = ig.get("fails", 0) + 1
+        ig["error"] = str(ex)[:300]
+        if ig["fails"] >= 3:                       # don't get stuck on one video
+            ig.setdefault("failed", []).append(ig["todo"].pop(0))
+            ig["fails"] = 0
+        raise
+    finally:
+        cleanup()
+        st["instagram_last"] = now().isoformat()
 
 
 def tick():
@@ -317,6 +360,10 @@ def tick():
         except Exception as ex:  # keep going with the others; retried next tick
             e["notes"] = f"{type(ex).__name__}: {str(ex)[:300]}"
             log(f"{e['code']}: error: {ex}")
+    try:
+        post_reel(st)
+    except Exception as ex:
+        log(f"instagram: error: {ex}")
     open_ = [e for e in st["episodes"] if e["status"] in ("building", "rendering", "video_review")]
     last = max((e.get("script_at", "") for e in st["episodes"]), default="")
     due = not last or now() - datetime.fromisoformat(last) >= timedelta(hours=CONFIG["hours_between_scripts"],
@@ -435,6 +482,15 @@ if __name__ == "__main__":
         pics_test(*sys.argv[2:4])
     elif cmd == "kaggle_test":
         kaggle_test(sys.argv[2])
+    elif cmd == "ig_test":   # check the Instagram token; with an episode code, post its next Reel right now
+        import instagram
+        print(instagram.IG(drive_read, drive_up).me())
+        if len(sys.argv) > 2 and sys.argv[2] != "me":
+            st = load()
+            try:
+                post_reel(st, sys.argv[2])
+            finally:
+                save(st)
     elif cmd == "visibility":
         set_visibility(sys.argv[2], sys.argv[3].split(","))
     else:

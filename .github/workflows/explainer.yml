@@ -24,6 +24,10 @@ on:
         description: "Instead: make a whole picture episode on this topic, result in Drive 0_work/pics_test"
         type: string
         default: ""
+      ig_test:
+        description: "Instead: Instagram check. 'me' = check the token; an episode code (e.g. EX001) = post its next Reel now"
+        type: string
+        default: ""
   push:
     branches: [explainer-run]     # test runs
 
@@ -67,10 +71,14 @@ jobs:
           VISIBILITY: ${{ inputs.visibility }}
           KAGGLE_TEST: ${{ inputs.kaggle_test }}
           PICS_TEST: ${{ inputs.pics_test }}
+          IG_TEST: ${{ inputs.ig_test }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ github.token }}   # temporary public release links for Instagram
         run: |
           if [ -n "$PICS_TEST" ]; then
             sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q numpy scipy
             python explainer/factory.py pics_test "$PICS_TEST"
+          elif [ -n "$IG_TEST" ]; then python explainer/factory.py ig_test $IG_TEST
           elif [ -n "$KAGGLE_TEST" ]; then python explainer/factory.py kaggle_test "$KAGGLE_TEST"
           elif [ -n "$VISIBILITY" ]; then python explainer/factory.py visibility $VISIBILITY
           elif [ -n "$ONLY_BUILD" ]; then echo "build=$ONLY_BUILD" >> "$GITHUB_OUTPUT"
