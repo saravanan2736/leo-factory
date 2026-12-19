@@ -110,15 +110,15 @@
       "code": "EX005",
       "topic": "How does a 400-tonne passenger plane fly?",
       "angle": "wing shape and lift, the 4 forces, take-off speed, why wings bend; relatable: Chennai airport take-off",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "format": "pics",
       "title": "400 Tonne Plane எப்படி பறக்குது? Science Behind Flight!",
       "script_at": "2026-12-19T13:55:58.747371+00:00",
       "kaggle": "singlesaro/sab-ex005-render",
-      "render_started": "2026-12-19T04:06:45.093627+00:00",
+      "render_started": "2026-12-19T14:34:53.397815+00:00",
       "tries": 0,
-      "built_at": "2026-12-19T04:51:48.056607+00:00"
+      "built_at": "2026-12-19T15:51:47.332831+00:00"
     },
     {
       "code": "EX006",
