@@ -1,87 +1,79 @@
-# How 400 Ton Planes Actually Fly? | தமிழ் Science Explainer
+# 400 Tonne Plane எப்படி பறக்குது? Science Behind Flight!
 
-400 டன் எடையுள்ள ராட்சச விமானம் எப்படி காத்துல சாதாரணமாக மிதக்குது? Airfoil wing design, Bernoulli தத்துவம், take-off வேகம் மற்றும் wings ஏன் வளைகிறது என்பதன் அறிவியல் ரகசியங்கள் இங்கே!
+Ever wondered how a massive 400-tonne Boeing or Airbus stays floating in thin air? We break down the real physics of lift, Bernoulli's principle, engine thrust, and flexible wings using simple science!
 
-#Aviation #Aerodynamics #ScienceTamil #HowPlanesFly #ScarfAndBolts #Engineering
+#Aviation #HowPlanesFly #ScienceTamil #Physics #Aerodynamics #ScarfAndBolts #ChennaiAirport
 
-**Shorts:** How 400 Tonnes Floats In Air; The Secret Shape Of Airplane Wings; Why Do Plane Wings Bend?
+**Shorts:** How 400 Tonnes Float in Air; The Secret of Wing Lift; Why Airplane Wings Bend
 
-## 1. HOW DO PLANES FLY?  ·  scene: hook
+## 1. HOW DOES IT FLY?  ·  scene: hook
 
-Chennai airport runway-ல நிக்குற ஒரு பெரிய Boeing 777 flight-ஐ பாருங்க. 400 டன் இரும்பு, 300 பயணிகள், டன் கணக்குல luggage. ஆனா சில நொடிகள்ல இந்த ராட்சச மலை காத்துல மிதக்க ஆரம்பிக்குது. இது மேஜிக்கா இல்ல pure science-ஆ?
+சுமார் 400 tonne எடை கொண்ட ஒரு பிரம்மாண்டமான passenger plane காத்துல எப்படி மிதக்குது? Chennai airport runway-ல நிக்கும்போது தரையே அதிருது. ஆனா அடுத்த 40 seconds-ல இது வானத்துல சுலபமா பறக்குது. இதுக்கு பின்னாடி இருக்கிற science என்ன?
 
-## 2. ENORMOUS WEIGHT  ·  scene: stat
+## 2. IMPOSSIBLE WEIGHT  ·  scene: stat
 
-400 டன் எடைனா எவ்வளவு தெரியுமா? கிட்டத்தட்ட 80 பெரிய காட்டு யானைகள் இல்லனா 300 கார்கள் ஒண்ணா சேர்ந்த எடை. இவ்வளவு பயங்கரமான வெயிட் எப்படி தரைல விழாம காத்துல நிக்குதுன்னு யோசிச்சு பாத்துருக்கீங்களா?
+400 tonnes-னா சும்மா இல்ல. ஏறக்குறைய 80 பெரிய காட்டு யானைகள் அல்லது 250 கார்களை ஒண்ணா தூக்கி வானத்துல வீசுற மாதிரி. இவ்வளவு எடையை ஒரு support-உம் இல்லாம வெறும் காத்துல தாங்கிப் பிடிக்கிறது 4 invisible forces மட்டும்தான்.
 
-## 3. HOW DOES IT DEFY GRAVITY?  ·  scene: question
+## 3. 4 FORCES OF FLIGHT  ·  scene: points
 
-வெறும் powerful engines மட்டுமே இந்த மாபெரும் எடையை வானத்துல தூக்கி வெச்சிருக்க முடியுமா?
+வானத்துல பறக்குற எந்த plane-க்கும் நடுவுல 4 forces பயங்கரமா சண்டை போடும். Engines கொடுக்கிற Thrust முன்னாடி தள்ளும், காற்று ஏற்படுத்திற Drag பின்னாடி இழுக்கும். பூமி கொடுக்கிற Weight கீழே இழுக்கும்போது, wings உருவாக்குற Lift அதை மேல தூக்குது.
 
-## 4. FOUR FORCES OF FLIGHT  ·  scene: points
+## 4. RAW ENGINE POWER  ·  scene: image
 
-விமானம் பறக்குறதுக்கு 4 முக்கியமான forces ஒண்ணா வேலை செய்யணும். முதலாவது plane-ஐ முன்னாடி தள்ளுற Thrust. ரெண்டாவது காத்தோட எதிர்ப்பு Drag. மூணாவது பூமியோட ஈர்ப்பு Weight. நாலாவது எல்லாவற்றையும் விட முக்கியமான Lift!
+முதல்ல விமானத்தை முன்னாடி தள்ளுறது அதோட jet engines. GE90 மாதிரியான நவீன jet engines ஒவ்வொன்னும் ஒரு bullet train-க்கு சமமான ஆற்றலை உருவாக்குது. முன்னாடி இழுக்கிற காற்றை பயங்கர வேகத்துல பின்னாடி தள்ளி ராக்கெட் மாதிரி முன்னேறுது.
 
-## 5. MASSIVE ENGINE THRUST  ·  scene: image
+## 5. TAKEOFF VELOCITY  ·  scene: stat
 
-Chennai runway-ல pilot throttle-ஐ push பண்ணும்போது, giant jet engines ஆயிரக்கணக்கான டன் காத்தை உறிஞ்சி பின்னாடி தள்ளுது. Newton-ஓட third law படி, காத்து பின்னாடி போகும்போது plane பயங்கர speed-ல முன்னாடி பாயுது.
+ஆனா engine மட்டும் விமானத்தை பறக்க வைக்க முடியாது. Runway-ல ஓடும்போது plane கிட்டத்தட்ட 290 km/h வேகத்தை தொடணும். இந்த வேகத்துல wings மேல லட்சக்கணக்கான காற்று துகள்கள் மோதும்போதுதான் Lift பிறக்குது.
 
-## 6. TAKEOFF SPEED  ·  scene: stat
+## 6. HOW DO WINGS CREATE LIFT?  ·  scene: question
 
-Runway-ல plane ஏறக்குறைய 280 km/h speed-ஐ தொடும்போதுதான் take-off நடக்குது. இது நம்ம வந்தே பாரத் train-ஓட top speed-ஐ விட அதிகம். இந்த அதீத வேகம் வந்தாதான் அடுத்த கட்ட மேஜிக் தொடங்கும்.
+ஆனா காற்று எப்படி அவ்வளவு பெரிய எடையை மேல தூக்குது? காற்று சும்மா இறக்கைக்கு அடியில வந்து முட்டுறதால மட்டும் plane மேல போயிடுமா? இல்ல, இதுக்கு பின்னாடி ஒரு அற்புதமான wing shape ரகசியம் ஒளிஞ்சிருக்கு.
 
-## 7. THE MAGIC WING SHAPE  ·  scene: image
+## 7. THE AIRFOIL SECRETS  ·  scene: image
 
-ஆனா வெறும் வேகத்தால மட்டும் flight மேல எழும்பிட முடியாது. அங்கேதான் wings-ஓட விசித்திரமான shape வேலை செய்யுது. aeroplane wing-ஐ குறுக்க வெட்டி பாத்தா, அதுக்கு Airfoil-ன்னு ஒரு தனித்துவமான வளைந்த வடிவம் இருக்கும்.
+Airplane wing-ஐ குறுக்க வெட்டி பார்த்தா அதோட shape தட்டையா இருக்காது. மேல்பகுதி வளைஞ்சும், கீழ்பகுதி நேராவும் இருக்கும். இந்த shape-க்கு பேருதான் Airfoil. காற்று இந்த wing-ஐ கடக்கும்போது ஒரு மேஜிக் நடக்குது.
 
-## 8. FLAT BOARD VS AIRFOIL  ·  scene: compare
+## 8. PRESSURE DIFFERENCE  ·  scene: image
 
-ஒரு தட்டையான பலகையை காத்துல வெச்சா காத்து ரெண்டு பக்கமும் சமமா போகும். ஆனா Airfoil shape-ல மேல் பகுதி வளைஞ்சும் கீழ் பகுதி தட்டையாவும் இருக்கும். இதனால காத்து மேல வேகமாவும் கீழ மெதுவாவும் போகுது.
+Wing-ஓட வளைந்த மேல்பகுதியில காற்று மிக வேகமா பாயுது. Bernoulli principle படி காற்று வேகம் கூடுனா அங்கே pressure குறையும். இறக்கைக்கு மேல low pressure-உம் அடியில high pressure-உம் உருவாகி plane-ஐ அப்படியே மேல உறிஞ்சி எடுக்குது.
 
-## 9. CREATING THE LIFT  ·  scene: image
+## 9. ANGLE OF ATTACK  ·  scene: points
 
-Bernoulli's principle படி, வேகமா போற காத்துல pressure குறையும். இதனால இறக்கைக்கு மேல low pressure-ம், கீழ high pressure-ம் உருவாகுது. இந்த pressure வித்தியாசம் இறக்கையை மேல்நோக்கி தள்ளுது. இதுதான் Lift force!
+ஆனா Bernoulli principle மட்டுமே முழு Lift-ஐயும் தர்றது இல்ல. விமானம் takeoff ஆகும்போது மூக்கை லேசா மேல தூக்கும். இதான் Angle of attack. இப்படி wing சாய்வா நிக்கும்போது லட்சக்கணக்கான டன் காற்றை அடிநோக்கி பலமா தள்ளுது.
 
-## 10. IS AIRFOIL SHAPE ENOUGH?  ·  scene: question
+## 10. BERNOULLI VS NEWTON  ·  scene: compare
 
-ஆனா வெறும் Airfoil shape மட்டுமே 400 டன் வெயிட்ட தூக்கிடுமா? இன்னொரு முக்கியமான ரகசியம் என்ன தெரியுமா?
+Newton-ஓட 3rd Law படி ஒரு செயலுக்கு சமமான எதிர்செயல் உண்டு. இறக்கை காற்றை எவ்வளவு பலமா கீழே தள்ளுதோ, அதே அளவுக்கு காற்று இறக்கையை மேல தூக்கி பிடிக்குது. Bernoulli குறைவான அழுத்தத்தை தருது, Newton நேரடி உந்துதலை தருது.
 
-## 11. ANGLE OF ATTACK  ·  scene: image
+## 11. WHY DO WINGS BEND?  ·  scene: question
 
-அதுதான் Angle of Attack. Pilot flight-ஓட மூக்கை லேசா மேல்நோக்கி தூக்கும்போது, இறக்கை காத்தை கீழ்நோக்கி அடிக்குது. Newton-ஓட third law படி, காத்து கீழ தள்ளப்படும்போது, மொத்த விமானமும் பலமான விசையோடு மேல தூக்கப்படுது!
+நீங்க flight window வழியா பார்க்கும்போது கவனிச்சிருக்கீங்களா? takeoff ஆகும்போது அந்த composite இறக்கை வில்லு மாதிரி மேல வளையும். ஏன் இந்த இறக்கை உடஞ்சு போகாம இப்படி ரப்பர் மாதிரி வளைஞ்சு ஆடுது?
 
-## 12. WING EXTENSIONS  ·  scene: points
+## 12. FLEXIBLE ENGINEERING  ·  scene: image
 
-Take-off மற்றும் landing நேரத்துல வேகம் கம்மியா இருக்கும். அப்போ அதிக lift தேவைப்படும். அதுக்காக pilot இறக்கைக்கு பின்னாடி இருக்குற Flaps மற்றும் முன்னாடி இருக்குற Slats-ஐ விரிச்சு, wing-ஓட பரப்பளவை பெருசாக்குவார்.
+உண்மையில அந்த wings வளைஞ்சாத்தான் விமானம் பாதுகாப்பானது. Boeing 787 இறக்கை பறக்கும்போது சுமார் 3 முதல் 3.5 meters வரை வளையும். Factory ground test-ல மட்டும்தான் 8 meters வரை வளைச்சு சோதிப்பாங்க. இந்த நெகிழ்வுத்தன்மைதான் turbulence அலைகளை ஒரு shock absorber மாதிரி தாங்குது.
 
-## 13. WHY DO WINGS BEND?  ·  scene: image
+## 13. WINGTIP VORTEX  ·  scene: image
 
-நீங்க flight window வழியா இறக்கையை கவனிச்சு பாத்துருக்கீங்களா? பறக்கும்போது இறக்கைகள் மேல்நோக்கி வில்லு மாதிரி வளையும். சிலர் இதை பாத்து இறக்கை உடைய போகுதுன்னு பயப்படுவாங்க. ஆனா உண்மை என்ன தெரியுமா?
+இறக்கையோட நுனில ஒரு சின்ன சுருட்டை மாதிரி மேல நிக்குதே, அதுக்கு பேரு Winglet. இறக்கைக்கு அடியில இருக்கிற high pressure காற்று நுனி வழியா மேல சுழன்று vortex உருவாக்க பார்க்கும். இந்த winglet அதை தடுத்து fuel செலவை 5 percent குறைக்குது.
 
-## 14. RIGID VS FLEXIBLE  ·  scene: compare
+## 14. OPTIMAL ALTITUDE  ·  scene: stat
 
-இரும்பு மாதிரி rigid-ஆ இருந்தா காத்தோட அதிர்வுல இறக்கை உடனே உடைஞ்சுடும். ஆனா நவீன விமானங்கள் flexible carbon composite மற்றும் aluminum alloy-ஆல செய்யப்படுது. இது பறவை சிறகு போல நெகிழும் தன்மை கொண்டது.
+விமானம் ஏன் சென்னைல இருந்து கிளம்பி 36,000 feet உயரத்துக்கு போகுது தெரியுமா? அங்கே காத்து ரொம்ப மெலிசா இருக்கும். காத்து குறைவா இருக்கிறதால உராய்வு Drag குறைஞ்சு, குறைந்த fuel-ல மணிக்கு 900 km வேகத்துல சீறி பாய முடியும்.
 
-## 15. BUILT FOR TURBULENCE  ·  scene: image
+## 15. LANDING SLOWDOWN  ·  scene: points
 
-இந்த flexibility காத்துல வர்ற turbulence அதிர்வுகளை தனக்குள்ள வாங்கிக்குது. ஒரு Boeing plane wing-ஐ சோதனை கூடத்துல 25 அடி வரை மேல வளைச்சாலும் அது உடையாது. அந்த அளவுக்கு இது ஸ்ட்ராங்காக டிசைன் செய்யப்பட்டுள்ளது.
+ஆனா இறங்கும்போது வேகம் 250 km/h-க்கு குறையுது. அப்போ Lift குறையாம இருக்க இறக்கையோட பின்னாடி Flaps-உம் முன்னாடி Slats-உம் விரியும். இது இறக்கையோட பரப்பளவை 20 percent அதிகமாக்கி குறைஞ்ச வேகத்துலயும் விமானத்தை தாங்கி நிப்பாட்டுது.
 
-## 16. CRUISING AT 35,000 FEET  ·  scene: points
+## 16. SMOOTH TOUCHDOWN  ·  scene: image
 
-35,000 அடி உயரத்துல Cruising Altitude போனதும், 4 forces-ம் சம நிலைக்கு வந்துடும். Thrust Drag-க்கு சமமாகும், Lift Weight-க்கு சமமாகும். இப்போ flight எந்த அதிர்வும் இல்லாம மென்மையா மிதந்து போயிட்டு இருக்கும்.
+Tires தரைல பட்ட உடனே Spoilers விரிஞ்சு மேல வர்ற Lift-ஐ உடனே காலி பண்ணும். Engine-கள் reverse thrust போட்டு காற்றை முன்னாடி தள்ள, பிரம்மாண்டமான carbon brakes அந்த 400 tonne எடையை சில நொடிகளிலேயே முழுசா நிறுத்துது.
 
 ## 17. WHAT IF ENGINES FAIL?  ·  scene: question
 
-நடுவானத்துல ரெண்டு engines-ம் திடீர்னு ஆஃப் ஆயிட்டா 400 டன் flight கல் மாதிரி நேரா கீழ விழுந்துடுமா?
+இவ்வளவு பெரிய science-க்கு நடுவுல நடுவானத்துல ரெண்டு engine-உம் ஒரே நேரத்துல off ஆயிட்டா என்ன ஆகும்? விமானம் நேரா கல் மாதிரி கீழே விழுந்துடுமா? இல்ல நிதானமா glide ஆகி தரை இறங்க முடியுமா?
 
-## 18. GLIDING TO SAFETY  ·  scene: image
+## 18. JOIN SCARF AND BOLTS  ·  scene: outro
 
-கண்டிப்பா விழாது! Flight-ஆல engine இல்லாமலே காத்துல Glide பண்ண முடியும். ஒவ்வொரு 1 km உயர இழப்புக்கும் plane 15 km தூரம் முன்னாடி போகும். Pilot-க்கு பக்கத்துல இருக்குற runway-ஐ கண்டுபிடிச்சு பத்திரமா தரை இறங்க போதுமான நேரம் கிடைக்கும்.
-
-## 19. THE SCIENCE OF FLIGHT  ·  scene: image
-
-அப்போ சுருக்கமா சொன்னா, Jet engine குடுக்குற வேகம், இறக்கையோட Airfoil shape, காத்தை கீழ தள்ளுற lift, வளையும் தன்மை கொண்ட wings. இந்த நான்கும் ஒண்ணா சேரும்போதுதான் 400 டன் இரும்பு வானத்துல ராஜாவா பறக்குது!
-
-## 20. SHARE YOUR THOUGHTS  ·  scene: outro
-
-நீங்க flight-ல போகும்போது take-off பண்ண அந்த சில நொடிகள் push-ஐ உணர்ந்து இருக்கீங்களா? உங்க அனுபவத்தை comments-ல சொல்லுங்க! அடுத்த வீடியோல சந்திப்போம், மறக்காம Scarf and Bolts சேனலுக்கு Subscribe பண்ணிடுங்க!
+உண்மையில ஒரு airliner engine இல்லாமலே 100 kilometers-க்கு மேல glide பண்ண முடியும். அடுத்த video-ல அதை பத்தி பேசலாம். நீங்க flight-ல போகும்போது wing வளைஞ்சதை பாத்திருக்கீங்களா? comment பண்ணுங்க. Scarf and Bolts-க்கு subscribe பண்ண மறக்காதீங்க.
