@@ -83,7 +83,7 @@ def caption_for(short):
     """Instagram caption from a Short's YouTube metadata."""
     title = re.sub(r"\s*#shorts\b", "", short.get("title", ""), flags=re.I).strip()
     tags = re.findall(r"#\w+", short.get("description", ""))
-    tags = [t for t in dict.fromkeys(tags + ["#ScarfAndBolts", "#Tamil", "#TamilReels"]) if t.lower() != "#shorts"]
+    tags = [t for t in dict.fromkeys(tags + ["#ScarfAndBolts", "#Tamil", "#TamilReels"]) if t.lower() not in ("#shorts", "#ytshorts")]
     return (f"{title}\n\nFull video on our YouTube channel: Scarf and Bolts\n"
             f"Follow for more 'how it works' videos in Tamil!\n\n" + " ".join(tags[:20]))
 

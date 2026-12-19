@@ -13,6 +13,7 @@ Runs on GitHub Actions; the laptop can be off. You only check the finished video
     python explainer/factory.py status
 """
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -230,6 +231,48 @@ def collect(e):
     finish(e, out)
 
 
+CHANNEL_TAGS = {   # added to every video's own hashtags (YouTube ignores ALL hashtags if there are more than 15)
+    "common": ["#ScarfAndBolts", "#Tamil", "#HowItWorks", "#TamilExplainer", "#LearnInTamil"],
+    "pc": ["#TamilTech", "#Computer", "#TechTamil", "#PCHardware"],
+    "engine": ["#BikeEngine", "#TamilAutomobile", "#Bike", "#Mechanic"],
+}
+CHANNEL_KEYWORDS = {
+    "common": ["scarf and bolts", "tamil explainer", "how it works tamil", "தமிழ்", "தமிழ் விளக்கம்"],
+    "pc": ["computer tamil", "tech tamil", "computer basics tamil", "pc hardware tamil"],
+    "engine": ["bike engine tamil", "bike mechanic tamil", "two wheeler tamil", "engine explained tamil"],
+}
+
+
+def hashtags(script, short=False):
+    """The video's own hashtags first (the first 3 show above the title), then the channel's; max 15."""
+    fmt = "pc" if script.get("format") == "pc" else "engine"
+    own = [t for t in script.get("description", "").split() if t.startswith("#")]
+    extra = ["#shorts", "#ytshorts"] if short else []
+    out = []
+    for t in own[:6] + extra + CHANNEL_TAGS[fmt] + CHANNEL_TAGS["common"] + own[6:]:
+        if t.lower() not in (x.lower() for x in out):
+            out.append(t)
+    return out[:15]
+
+
+def description(script, short_name=None):
+    text = re.sub(r"(\s*#\w+)+\s*$", "", script.get("description", "")).strip()
+    if short_name:
+        text = f"{short_name} | Full video on the channel: {script['title']}"
+    return text + "\n\n" + " ".join(hashtags(script, bool(short_name)))
+
+
+def keywords(script):
+    """YouTube tags: the script's own, then the channel's, within YouTube's 500-character limit."""
+    fmt = "pc" if script.get("format") == "pc" else "engine"
+    out, size = [], 0
+    for t in script.get("tags", []) + CHANNEL_KEYWORDS[fmt] + CHANNEL_KEYWORDS["common"]:
+        if t.lower() in (x.lower() for x in out) or size + len(t) + 3 > 480:
+            continue
+        out.append(t); size += len(t) + 3
+    return out
+
+
 def finish(e, out):
     """Add metadata + script to the rendered videos and upload the folder to Drive 1_review."""
     code = e["code"]
@@ -238,12 +281,9 @@ def finish(e, out):
     for f in list(out.iterdir()):
         if f.suffix in (".log",) or f.name in ("done.json",) or f.name.endswith(".timeline.json"):
             f.unlink()
-    meta = {"long": {"title": script["title"], "description": script.get("description", ""),
-                     "tags": script.get("tags", [])},
+    meta = {"long": {"title": script["title"], "description": description(script), "tags": keywords(script)},
             "shorts": [{"file": f"short_{i}.mp4", "title": f"{sh['name']} #shorts",
-                        "description": f"{sh['name']} | Full video: {script['title']}\n\n" +
-                                       " ".join(t for t in script.get("description", "").split() if t.startswith("#")),
-                        "tags": script.get("tags", [])}
+                        "description": description(script, sh["name"]), "tags": keywords(script)}
                        for i, sh in enumerate(script.get("shorts", []), 1) if (out / f"short_{i}.mp4").exists()]}
     (out / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     shutil.copy(d / "SCRIPT.md", out)
