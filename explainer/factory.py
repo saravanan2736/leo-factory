@@ -52,6 +52,12 @@ def now():
     return datetime.now(timezone.utc)
 
 
+def quota_reset():
+    """Gemini's free daily limits reset at midnight Pacific time (07:00 or 08:00 UTC); 08:20 UTC is safely after."""
+    t = now().replace(hour=8, minute=20, second=0, microsecond=0)
+    return t if t > now() else t + timedelta(days=1)
+
+
 def log(*a):
     print(*a, flush=True)
 
@@ -373,6 +379,9 @@ def tick():
     for e in st["episodes"]:
         try:
             if e["status"] == "building" and e.get("notes", "").startswith("build:") and e.get("tries", 0) < 2:
+                if e.get("retry_after") and now() < datetime.fromisoformat(e["retry_after"]):
+                    continue                                 # waiting for Gemini's daily quota to reset
+                e.pop("retry_after", None)
                 e["tries"] = e.get("tries", 0) + 1          # a failed build is tried again (twice at most)
                 to_build.append(e["code"])
             elif e["status"] == "rendering":
@@ -412,7 +421,8 @@ def tick():
     due = not last or now() - datetime.fromisoformat(last) >= timedelta(hours=CONFIG["hours_between_scripts"],
                                                                        minutes=-30)  # hourly checks; small slack so GitHub start delays do not skip a day
     nxt = next((e for e in st["episodes"] if e["status"] == "todo"), None)
-    if nxt and due and len(open_) < CONFIG["max_open"]:
+    quota_wait = any(e.get("retry_after") or e["code"] in to_build for e in open_ if e["status"] == "building")
+    if nxt and due and len(open_) < CONFIG["max_open"] and not quota_wait:   # one voice at a time when quota is short
         try:
             write_script(nxt)
             to_build.append(nxt["code"])
@@ -516,7 +526,13 @@ if __name__ == "__main__":
             try:
                 build(code)
             except Exception as ex:
-                st = load(); get(st, code)["notes"] = f"build: {str(ex)[:300]}"; save(st)
+                st = load(); e = get(st, code)
+                e["notes"] = f"build: {str(ex)[:300]}"
+                if "quota" in str(ex).lower():   # Gemini's free daily limit: try again after it resets
+                    e["retry_after"] = quota_reset().isoformat()
+                    e["tries"] = max(0, e.get("tries", 0) - 1)   # not the episode's fault
+                    log(f"{code}: Gemini voice quota used up; trying again after {e['retry_after']}")
+                save(st)
                 raise
         started = os.environ.get("JOB_STARTED")  # epoch seconds; the job is killed at 330 min
         used = (time.time() - float(started)) / 60 if started else 0

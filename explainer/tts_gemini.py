@@ -93,15 +93,22 @@ def speak(text, voice, tts_models):
     body = {"contents": [{"parts": [{"text": text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
-    err = ""
+    err, quota = "", True
     for m in tts_models:
+        if m in EXHAUSTED:
+            continue
         try:
             part = _post(m, body, tries=2)["candidates"][0]["content"]["parts"][0]["inlineData"]
             mime = part.get("mimeType", "")
             rate = int(mime.split("rate=")[1].split(";")[0]) if "rate=" in mime else 24000
             return base64.b64decode(part["data"]), rate
-        except (RuntimeError, KeyError, IndexError) as e:
+        except QuotaError as e:
+            EXHAUSTED.add(m)
             err = str(e)
+        except (RuntimeError, KeyError, IndexError) as e:
+            err, quota = str(e), False
+    if quota:   # every voice model is out of free quota: it comes back after the daily reset
+        raise QuotaError("TTS failed: voice quota used up for today: " + err)
     raise RuntimeError("TTS failed: " + err)
 
 
@@ -241,6 +248,9 @@ def main(script_path, voice, out_dir, min_match=0.8, max_chunk=1400):
             cut(full, out / f"{seg['id']}.wav", bounds[i], bounds[i + 1])
         time.sleep(8)
 
+    # Re-takes cost voice quota (the free daily limit is small), so they are capped per episode, and when the
+    # quota runs out the best take so far is kept instead of failing the whole episode.
+    retakes = max(4, len(segs) // 3)
     timing, report = [], []
     for seg in segs:
         wav = out / f"{seg['id']}.wav"
@@ -250,6 +260,7 @@ def main(script_path, voice, out_dir, min_match=0.8, max_chunk=1400):
             pcm, rate = speak(seg["text"], voice, tts)
             write_wav(out / "_part.wav", pcm, rate)
             cut(out / "_part.wav", wav, 0, None)
+        best = None   # (score, heard, audio bytes) of the best take so far
         for take in range(3):
             try:
                 heard = transcribe(wav, text_model)
@@ -259,12 +270,26 @@ def main(script_path, voice, out_dir, min_match=0.8, max_chunk=1400):
                 break
             score = similarity(seg["text"], heard)
             print(f"[{seg['id']}] {score:.2f}  heard: {heard}")
+            if best is None or score > best[0]:
+                best = (score, heard, wav.read_bytes())
             if score >= min_match:
                 break
+            if retakes <= 0 or take == 2:
+                print("   keeping the best take (no re-takes left)")
+                break
             print(f"   words missing or extra, re-making this part alone (take {take + 2})")
-            pcm, rate = speak(seg["text"], voice, tts)
+            try:
+                pcm, rate = speak(seg["text"], voice, tts)
+            except QuotaError as e:
+                print(f"   {e}; keeping the best take")
+                retakes = 0
+                break
+            retakes -= 1
             write_wav(out / "_part.wav", pcm, rate)
             cut(out / "_part.wav", wav, 0, None)
+        if best is not None and score is not None and best[0] > score:
+            wav.write_bytes(best[2])
+            score, heard = best[0], best[1]
         timing.append({"id": seg["id"], "file": wav.name, "seconds": round(duration(wav), 3)})
         report.append({"id": seg["id"], "match": None if score is None else round(score, 3), "heard": heard})
         time.sleep(3)
