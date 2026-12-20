@@ -153,22 +153,39 @@
       "code": "EX007",
       "topic": "Compression ratio explained",
       "angle": "what it is, why higher gives more power, why it needs better fuel; use compression stat",
-      "status": "video_review",
+      "status": "published",
       "notes": "",
       "title": "Compression Ratio என்றால் என்ன? | Power Secret",
       "script_at": "2026-12-20T00:58:37.969479+00:00",
       "tries": 0,
       "kaggle": "singlesaro/sab-ex007-render",
       "render_started": "2026-12-20T14:28:52.282989+00:00",
-      "built_at": "2026-12-20T15:07:47.373712+00:00"
+      "built_at": "2026-12-20T15:07:47.373712+00:00",
+      "youtube": {
+        "long": "vwp_47XyYY4",
+        "short_1.mp4": "--a4HVi381E",
+        "short_2.mp4": "J26uWv52JE0",
+        "short_3.mp4": "QTrolDyKSN8"
+      },
+      "published_at": "2026-12-20T17:42:52.617547+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX008",
       "topic": "RAM vs storage: why your computer needs both",
       "angle": "RAM is the work table, SSD is the cupboard; why RAM forgets at power off; what happens when RAM is full",
-      "status": "todo",
+      "status": "building",
       "notes": "",
-      "format": "pc"
+      "format": "pc",
+      "title": "RAM vs SSD: ரெண்டும் ஏன் வேணும்? உண்மை என்ன?",
+      "script_at": "2026-12-20T17:46:37.693127+00:00"
     },
     {
       "code": "EX009",
