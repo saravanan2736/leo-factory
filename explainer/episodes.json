@@ -157,8 +157,7 @@
       "notes": "build: TTS failed: voice quota used up for today",
       "title": "Compression Ratio என்றால் என்ன? | Power Secret",
       "script_at": "2026-12-20T00:58:37.969479+00:00",
-      "tries": 0,
-      "retry_after": "2026-12-20T08:20:00+00:00"
+      "tries": 1
     },
     {
       "code": "EX008",
