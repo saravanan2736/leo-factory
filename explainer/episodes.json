@@ -153,11 +153,14 @@
       "code": "EX007",
       "topic": "Compression ratio explained",
       "angle": "what it is, why higher gives more power, why it needs better fuel; use compression stat",
-      "status": "building",
-      "notes": "build: TTS failed: voice quota used up for today",
+      "status": "video_review",
+      "notes": "",
       "title": "Compression Ratio என்றால் என்ன? | Power Secret",
       "script_at": "2026-12-20T00:58:37.969479+00:00",
-      "tries": 1
+      "tries": 0,
+      "kaggle": "singlesaro/sab-ex007-render",
+      "render_started": "2026-12-20T14:28:52.282989+00:00",
+      "built_at": "2026-12-20T15:07:47.373712+00:00"
     },
     {
       "code": "EX008",
