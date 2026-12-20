@@ -189,10 +189,11 @@
     },
     {
       "code": "EX009",
-      "topic": "What happens when you twist the throttle",
-      "angle": "throttle valve, air and fuel, RPM, carburettor vs fuel injection in words",
+      "topic": "How does GPS know exactly where you are?",
+      "angle": "satellites in orbit send time signals, phone measures delay from 4 of them; use orbit, flow, stat (speed of light)",
       "status": "todo",
-      "notes": ""
+      "notes": "",
+      "format": "world"
     },
     {
       "code": "EX010",
@@ -204,13 +205,37 @@
     },
     {
       "code": "EX011",
-      "topic": "Engine braking explained",
-      "angle": "closing the throttle, compression slowing the bike, downshifting; when to use it",
+      "topic": "How does UPI send money in 2 seconds?",
+      "angle": "phone app -> your bank -> NPCI -> their bank -> friend; PIN, security; use flow, steps, stat",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX012",
+      "topic": "How does a plane fly?",
+      "angle": "4 forces lift weight thrust drag, wing pushes air down; use forces, compare, stat",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX013",
+      "topic": "What happens when you twist the throttle",
+      "angle": "throttle valve, air and fuel, RPM, carburettor vs fuel injection in words",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX012",
+      "code": "EX014",
+      "topic": "Why is the sky blue and sunsets orange?",
+      "angle": "sunlight has all colours, air scatters blue more; use wave, layers, compare",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX015",
       "topic": "What does a GPU do?",
       "angle": "drawing millions of pixels 60 times a second; few big CPU cores vs thousands of small GPU cores; games, video, AI",
       "status": "todo",
@@ -218,14 +243,38 @@
       "format": "pc"
     },
     {
-      "code": "EX013",
-      "topic": "Spark plug: how it works and when to change it",
-      "angle": "spark timing, electrode gap, fouled plug signs",
+      "code": "EX016",
+      "topic": "How does a fridge make things cold?",
+      "angle": "gas loop: compressor, condenser, expansion, evaporator takes heat out; use cycle, particles",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX017",
+      "topic": "How do rockets reach space?",
+      "angle": "thrust vs gravity, stages, orbital speed about 28,000 km/h; use forces, stat, timeline",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX018",
+      "topic": "Engine braking explained",
+      "angle": "closing the throttle, compression slowing the bike, downshifting; when to use it",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX014",
+      "code": "EX019",
+      "topic": "What is inside the Earth?",
+      "angle": "crust, mantle, outer core, inner core, depths and temperatures; use layers, stat",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX020",
       "topic": "Binary: how computers count with only 0 and 1",
       "angle": "switches on/off, bits and bytes, place values, letters as numbers",
       "status": "todo",
@@ -233,14 +282,38 @@
       "format": "pc"
     },
     {
-      "code": "EX015",
-      "topic": "Why your bike needs a warm-up",
-      "angle": "cold oil, clearances, choke; myth vs fact about long idling",
+      "code": "EX021",
+      "topic": "How does an AC cool your room?",
+      "angle": "same loop as a fridge, heat moved outside, why outdoor unit is hot; use cycle, compare",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX022",
+      "topic": "How does a microwave oven heat food?",
+      "angle": "microwaves shake water molecules; why the plate turns, why no metal; use wave, particles",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX023",
+      "topic": "Spark plug: how it works and when to change it",
+      "angle": "spark timing, electrode gap, fouled plug signs",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX016",
+      "code": "EX024",
+      "topic": "How does a pressure cooker cook faster?",
+      "angle": "higher pressure raises water's boiling point to about 120 C; use particles pressure, gauge",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX025",
       "topic": "What does GHz really mean?",
       "angle": "the clock beat, billions of ticks per second, why more GHz is not always faster",
       "status": "todo",
@@ -248,14 +321,38 @@
       "format": "pc"
     },
     {
-      "code": "EX017",
-      "topic": "Why engines overheat",
-      "angle": "cooling fins, coolant, oil, lean mixture, traffic; warning signs",
+      "code": "EX026",
+      "topic": "Why does the moon change shape?",
+      "angle": "moon phases: sunlight on half the moon, our angle changes over about 29.5 days; use orbit, cycle",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX027",
+      "topic": "How does electricity reach your house?",
+      "angle": "power plant, step-up transformer, high-voltage lines, substation, pole transformer, home; use flow, wave AC",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX028",
+      "topic": "Why your bike needs a warm-up",
+      "angle": "cold oil, clearances, choke; myth vs fact about long idling",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX018",
+      "code": "EX029",
+      "topic": "How do solar panels make electricity?",
+      "angle": "light knocks electrons in silicon, DC to inverter to AC; use circuit, flow, compare",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX030",
       "topic": "Why computers get hot",
       "angle": "every switch makes heat, heatsink and fan, thermal throttling, dust and summer heat in Tamil Nadu",
       "status": "todo",
@@ -263,14 +360,38 @@
       "format": "pc"
     },
     {
-      "code": "EX019",
-      "topic": "Mileage tips from inside the engine",
-      "angle": "air filter, tyre pressure in words, smooth throttle, right gear, service",
+      "code": "EX031",
+      "topic": "How do mobile towers connect your call?",
+      "angle": "phone -> tower -> core network -> other tower -> friend's phone, radio waves; use flow, wave",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX032",
+      "topic": "How does your heart pump blood?",
+      "angle": "4 chambers, valves, lungs loop and body loop, beats per minute; use cycle, gauge, stat",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX033",
+      "topic": "Why engines overheat",
+      "angle": "cooling fins, coolant, oil, lean mixture, traffic; warning signs",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX020",
+      "code": "EX034",
+      "topic": "How do electric cars work?",
+      "angle": "battery, inverter, motor, no gears, regenerative braking; use compare petrol vs EV, circuit, flow",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX035",
       "topic": "How a computer power supply works",
       "angle": "230 V AC from the wall to steady 12 V, 5 V, 3.3 V DC; why cheap PSUs are dangerous; power cuts",
       "status": "todo",
@@ -278,14 +399,38 @@
       "format": "pc"
     },
     {
-      "code": "EX021",
-      "topic": "Camshaft and valve timing explained",
-      "angle": "cam lobes, timing chain, half speed, valve clearance sound",
+      "code": "EX036",
+      "topic": "How does lightning happen?",
+      "angle": "ice particles rub in storm clouds, charge separates, giant spark, thunder; use flow, stat, myth",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX037",
+      "topic": "Why do we have seasons?",
+      "angle": "Earth's tilt of about 23.5 degrees, not distance from the sun; use orbit, myth, compare",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX038",
+      "topic": "Mileage tips from inside the engine",
+      "angle": "air filter, tyre pressure in words, smooth throttle, right gear, service",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX022",
+      "code": "EX039",
+      "topic": "How do ships made of steel float?",
+      "angle": "buoyancy: pushes away water heavier than the ship; use forces, compare",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX040",
       "topic": "What happens when you press the power button",
       "angle": "PSU wakes, BIOS checks, loads from SSD into RAM, CPU starts the OS, screen shows the logo",
       "status": "todo",
@@ -293,14 +438,38 @@
       "format": "pc"
     },
     {
-      "code": "EX023",
-      "topic": "Engine CC explained: 100cc vs 150cc vs 200cc",
-      "angle": "displacement = bore x stroke x cylinders; bigger cc = more air-fuel per stroke = more power, less mileage; use part cylinder/piston and a stat",
+      "code": "EX041",
+      "topic": "How do batteries store electricity?",
+      "angle": "chemical energy, anode, cathode, electrons through the circuit, why they wear out; use circuit, part, steps",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX042",
+      "topic": "How does rain form?",
+      "angle": "the water cycle: evaporation, clouds, droplets join, monsoon; use cycle, particles states",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX043",
+      "topic": "Camshaft and valve timing explained",
+      "angle": "cam lobes, timing chain, half speed, valve clearance sound",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX024",
+      "code": "EX044",
+      "topic": "How do bicycle and bike gears work?",
+      "angle": "small gear vs big gear, speed vs pulling force; use gears, compare",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX045",
       "topic": "Cores and threads: do more cores make a PC faster?",
       "angle": "what a core is, sharing work, when more cores help and when they don't",
       "status": "todo",
@@ -308,14 +477,38 @@
       "format": "pc"
     },
     {
-      "code": "EX025",
-      "topic": "RPM and redline: how fast your engine really spins",
-      "angle": "what RPM means, crank turns per minute, power strokes per second, why the redline exists; use throttle and stat scenes",
+      "code": "EX046",
+      "topic": "How do brakes stop a vehicle?",
+      "angle": "friction turns motion into heat, disc vs drum, ABS; use forces, particles heat, compare",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX047",
+      "topic": "How does a QR code work?",
+      "angle": "black and white squares = data, corner squares for finding it, error correction; use part, flow, steps",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX048",
+      "topic": "Engine CC explained: 100cc vs 150cc vs 200cc",
+      "angle": "displacement = bore x stroke x cylinders; bigger cc = more air-fuel per stroke = more power, less mileage; use part cylinder/piston and a stat",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX026",
+      "code": "EX049",
+      "topic": "How do earthquakes happen?",
+      "angle": "tectonic plates slip, waves travel, magnitude scale; use layers, wave, bars",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX050",
       "topic": "Cache memory: the CPU's secret speed trick",
       "angle": "L1 L2 L3 cache, how long fetching data takes from cache vs RAM vs SSD",
       "status": "todo",
@@ -323,14 +516,38 @@
       "format": "pc"
     },
     {
-      "code": "EX027",
-      "topic": "Torque vs horsepower in bike engines",
-      "angle": "torque = twisting force at the crank, power = torque x RPM, what each feels like on the road; use crank and throttle scenes",
+      "code": "EX051",
+      "topic": "How do vaccines train your body?",
+      "angle": "a safe copy teaches the immune system, memory cells; use flow, steps, myth",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX052",
+      "topic": "How do our eyes see colours?",
+      "angle": "light enters, lens focuses, retina cones for red green blue, brain builds the picture; use flow, wave",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX053",
+      "topic": "RPM and redline: how fast your engine really spins",
+      "angle": "what RPM means, crank turns per minute, power strokes per second, why the redline exists; use throttle and stat scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX028",
+      "code": "EX054",
+      "topic": "How do we hear sound?",
+      "angle": "sound is a pressure wave, eardrum, tiny bones, cochlea, brain; use wave, flow",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX055",
       "topic": "How a key press reaches your screen",
       "angle": "keyboard → USB → CPU → app → GPU → screen in milliseconds",
       "status": "todo",
@@ -338,14 +555,38 @@
       "format": "pc"
     },
     {
-      "code": "EX029",
-      "topic": "Piston rings: why some engines burn oil",
-      "angle": "compression ring vs oil ring, worn rings, blue smoke, oil level dropping; use part piston and myth/tip scenes",
+      "code": "EX056",
+      "topic": "How do plants make food from sunlight?",
+      "angle": "photosynthesis: sunlight, water, carbon dioxide -> sugar and oxygen; use flow, cycle",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX057",
+      "topic": "How do magnets work?",
+      "angle": "north and south poles, magnetic field, used in motors, speakers, fridge doors; use part, compare, steps",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX058",
+      "topic": "Torque vs horsepower in bike engines",
+      "angle": "torque = twisting force at the crank, power = torque x RPM, what each feels like on the road; use crank and throttle scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX030",
+      "code": "EX059",
+      "topic": "How does an LED bulb save power?",
+      "angle": "LED vs old filament bulb: light vs heat, watts for same light; use compare, bars, circuit",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX060",
       "topic": "Motherboard tour: what every part does",
       "angle": "CPU socket, RAM slots, GPU slot, M.2 SSD, chipset, VRM, power connector, BIOS chip",
       "status": "todo",
@@ -353,14 +594,38 @@
       "format": "pc"
     },
     {
-      "code": "EX031",
-      "topic": "What your exhaust smoke colour means",
-      "angle": "white (water/coolant or cold start), blue (burning oil), black (too much fuel); use exhaust stroke and tip scenes",
+      "code": "EX061",
+      "topic": "Why does ice float on water?",
+      "angle": "water expands when it freezes, lighter than liquid water; use particles states, forces",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX062",
+      "topic": "How does a ceiling fan work?",
+      "angle": "electric motor, magnets, angled blades push air down, regulator; use circuit, forces, part",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX063",
+      "topic": "Piston rings: why some engines burn oil",
+      "angle": "compression ring vs oil ring, worn rings, blue smoke, oil level dropping; use part piston and myth/tip scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX032",
+      "code": "EX064",
+      "topic": "How do satellites stay up without falling?",
+      "angle": "they are falling but moving sideways fast enough to keep missing the Earth; use orbit, forces, stat",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX065",
       "topic": "Why does a computer hang?",
       "angle": "CPU at 100%, RAM full, slow storage, overheating; simple fixes",
       "status": "todo",
@@ -368,14 +633,38 @@
       "format": "pc"
     },
     {
-      "code": "EX033",
-      "topic": "Valve clearance and tappet noise",
-      "angle": "valves need a small gap, ticking sound, too tight vs too loose, adjusted at service; use part valves and camshaft scenes",
+      "code": "EX066",
+      "topic": "How does an ATM card work?",
+      "angle": "chip, PIN, ATM -> bank network -> your bank, why the chip is safer than the stripe; use flow, compare",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX067",
+      "topic": "How does a train run on electricity?",
+      "angle": "overhead wire about 25,000 V, pantograph, transformer, motors, rails return current; use flow, circuit, stat",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX068",
+      "topic": "What your exhaust smoke colour means",
+      "angle": "white (water/coolant or cold start), blue (burning oil), black (too much fuel); use exhaust stroke and tip scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX034",
+      "code": "EX069",
+      "topic": "Why do we sweat?",
+      "angle": "evaporation carries heat away, why humid Chennai days feel worse; use particles heat, cycle",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX070",
       "topic": "KB, MB, GB, TB: how big is your data?",
       "angle": "bytes to terabytes, how many photos/songs/movies fit, why a 1 TB drive shows less",
       "status": "todo",
@@ -383,14 +672,38 @@
       "format": "pc"
     },
     {
-      "code": "EX035",
-      "topic": "Why bikes backfire and pop from the exhaust",
-      "angle": "unburnt fuel burning in the hot exhaust, rich mixture, air leaks, deceleration; use exhaust stroke and myth scenes",
+      "code": "EX071",
+      "topic": "How does a water purifier (RO) clean water?",
+      "angle": "filters, RO membrane pushes water through tiny holes, UV; use layers, flow, compare",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX072",
+      "topic": "How do volcanoes erupt?",
+      "angle": "magma, gas pressure, crust cracks; use layers, particles pressure, stat",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX073",
+      "topic": "Valve clearance and tappet noise",
+      "angle": "valves need a small gap, ticking sound, too tight vs too loose, adjusted at service; use part valves and camshaft scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX036",
+      "code": "EX074",
+      "topic": "Why is sea water salty?",
+      "angle": "rivers carry minerals to the sea, sun takes water away, salt stays; use cycle, flow, stat",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX075",
       "topic": "How Wi-Fi brings the internet to your laptop",
       "angle": "router, radio waves, packets, internet servers; why walls make it slow",
       "status": "todo",
@@ -398,63 +711,102 @@
       "format": "pc"
     },
     {
-      "code": "EX037",
+      "code": "EX076",
+      "topic": "How does a car gearbox work?",
+      "angle": "gears trade speed for pulling force, clutch, why first gear is strong; use gears, compare",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX077",
+      "topic": "How does a speaker make sound?",
+      "angle": "electric signal, magnet and coil push a cone, air waves; use circuit, wave, flow",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX078",
+      "topic": "Why bikes backfire and pop from the exhaust",
+      "angle": "unburnt fuel burning in the hot exhaust, rich mixture, air leaks, deceleration; use exhaust stroke and myth scenes",
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "code": "EX079",
+      "topic": "How does the internet reach your phone?",
+      "angle": "phone -> tower or WiFi -> fibre -> undersea cables -> servers; use flow, stat, layers",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX080",
+      "topic": "How do clouds float when they weigh tonnes?",
+      "angle": "tiny droplets, rising warm air, spread over a huge area; use forces, stat, particles",
+      "status": "todo",
+      "notes": "",
+      "format": "world"
+    },
+    {
+      "code": "EX081",
       "topic": "Engine seizure: what happens and how to avoid it",
       "angle": "no oil or overheating, piston expands and sticks in the cylinder, warning signs; use part piston, cooling and tip scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX038",
+      "code": "EX082",
       "topic": "Bad petrol: how adulterated fuel hurts your engine",
       "angle": "knocking, deposits, poor mileage, filter clogging; use stat octane, myth and tip scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX039",
+      "code": "EX083",
       "topic": "Running-in a new bike engine: what really matters",
       "angle": "parts bed in, vary RPM, avoid full throttle and lugging, first oil change; myth vs fact",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX040",
+      "code": "EX084",
       "topic": "Where engine vibration comes from",
       "angle": "piston going up and down, one power stroke in four, flywheel smoothing, why single-cylinders vibrate more; use flywheel and strokes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX041",
+      "code": "EX085",
       "topic": "Best RPM for mileage and engine life",
       "angle": "lugging vs over-revving, the sweet spot, smooth throttle, right gear; use throttle and tip scenes",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX042",
+      "code": "EX086",
       "topic": "How power travels from the piston to the rear wheel",
       "angle": "piston, connecting rod, crankshaft, clutch, gearbox, chain, wheel; use part crank and crank scene",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX043",
+      "code": "EX087",
       "topic": "Engine oil grades: what 10W-30 actually means",
       "angle": "viscosity, the W number for cold starts, the second number when hot, using the grade in the manual; use oil tip scene",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX044",
+      "code": "EX088",
       "topic": "Compression test: checking an engine's health",
       "angle": "what compression is, how a mechanic measures it, low compression causes (rings, valves); use compression stroke and stat",
       "status": "todo",
       "notes": ""
     },
     {
-      "code": "EX045",
+      "code": "EX089",
       "topic": "Why the spark has to fire at exactly the right moment",
       "angle": "spark just before top dead centre, flame needs time to spread, too early = knock, too late = lost power; use power stroke and part plug",
       "status": "todo",
