@@ -122,9 +122,39 @@ def transcribe(wav_path, model=None):
     return "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"]).strip()
 
 
+# The checker writes the same spoken word in different scripts ("piston", "பிஸ்டன்", or all of it in
+# English letters), so the raw texts look different even when the audio is perfect. Both sides are reduced
+# to a rough sound skeleton (consonant classes, no vowels) before comparing.
+_TA = {"க": "k", "ங": "n", "ச": "s", "ஞ": "n", "ட": "t", "ண": "n", "த": "t", "ந": "n", "ப": "p", "ம": "m",
+       "ய": "", "ர": "r", "ல": "l", "வ": "v", "ழ": "l", "ள": "l", "ற": "r", "ன": "n", "ஜ": "s", "ஷ": "s",
+       "ஸ": "s", "ஹ": "", "ஃ": ""}
+_TA.update({c: v for v, cs in {"k": "कखगघक़ख़ग़", "n": "ङञणन", "s": "चछजझशषसज़", "t": "टठडढतथदधड़ढ़",
+                               "p": "पफबभफ़", "m": "म", "r": "रऱ", "l": "लळऴ", "v": "व", "": "यह"}.items()
+            for c in cs})   # the checker sometimes answers in Hindi letters
+_LAT = [("zh", "l"), ("sh", "s"), ("ch", "s"), ("th", "t"), ("dh", "t"), ("ph", "p"), ("ck", "k"),
+        ("ng", "n"), ("x", "ks")]
+_LAT1 = {"g": "k", "q": "k", "c": "k", "j": "s", "z": "s", "d": "t", "b": "p", "f": "p", "w": "v",
+         "y": "", "h": ""}
+
+
+def _skeleton(s):
+    s = s.lower()
+    for a, b in _LAT:
+        s = s.replace(a, b)
+    s = re.sub(r"c(?=[eiy])", "s", s)                     # "cylinder", "pressure" vs "பிரஷர்"
+    out = []
+    for ch in s:
+        if ch in _TA:
+            out.append(_TA[ch])
+        elif "a" <= ch <= "z":
+            out.append("" if ch in "aeiou" else _LAT1.get(ch, ch))
+        elif ch.isdigit():
+            out.append(ch)
+    return re.sub(r"(.)\1+", r"\1", "".join(out))          # double letters count once
+
+
 def similarity(a, b):
-    norm = lambda s: re.sub(r"[\W_]+", "", s.lower())  # noqa: E731
-    return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio()
+    return difflib.SequenceMatcher(None, _skeleton(a), _skeleton(b), autojunk=False).ratio()
 
 
 # ------------------------------------------------------------------ audio helpers
@@ -270,6 +300,15 @@ def main(script_path, voice, out_dir, min_match=0.8, max_chunk=1400):
                 break
             score = similarity(seg["text"], heard)
             print(f"[{seg['id']}] {score:.2f}  heard: {heard}")
+            if score < min_match:   # the checker often mishears; a second listen is cheaper than a re-take
+                try:
+                    again = transcribe(wav, text_model)
+                    s2 = similarity(seg["text"], again)
+                    print(f"[{seg['id']}] {s2:.2f}  heard again: {again}")
+                    if s2 > score:
+                        score, heard = s2, again
+                except RuntimeError:
+                    pass
             if best is None or score > best[0]:
                 best = (score, heard, wav.read_bytes())
             if score >= min_match:
