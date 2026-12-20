@@ -156,7 +156,8 @@
       "status": "building",
       "notes": "build: TTS failed: gemini-2.5-pro-preview-tts: daily quota used up",
       "title": "Compression Ratio என்றால் என்ன? | Power Secret",
-      "script_at": "2026-12-20T00:58:37.969479+00:00"
+      "script_at": "2026-12-20T00:58:37.969479+00:00",
+      "tries": 1
     },
     {
       "code": "EX008",
