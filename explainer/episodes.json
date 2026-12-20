@@ -211,7 +211,7 @@
       "topic": "How does GPS know exactly where you are?",
       "angle": "satellites in orbit send time signals, phone measures delay from 4 of them; use orbit, flow, stat (speed of light)",
       "status": "todo",
-      "notes": "script: script still has problems: narration is 3428 characters (want 4200-5500); seg_01: narration must be Tamil script (Tanglish); seg_02: needs text and caption; seg_02: narration must be Tamil script (Tanglish); seg_03: needs text and caption; seg_03: narration must be Tamil script (Tanglish); seg_04: n",
+      "notes": "script: script still has problems: phone_passive: needs text and caption; signal_myth: needs text and caption; constellation_orbit: needs text and caption; speed_of_light: needs text and caption; signal_broadcast: needs text and caption; atomic_accuracy: needs text and caption; time_stat: needs text and cap",
       "format": "world"
     },
     {
