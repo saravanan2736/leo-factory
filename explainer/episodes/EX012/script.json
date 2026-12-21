@@ -1,0 +1,394 @@
+{
+  "title": "How Airplane Flies: Physics of Flight Explained in Tamil",
+  "short_title": "How Planes Fly",
+  "topic": "Aerodynamics and the science behind how airplanes achieve lift and stay in the air",
+  "description": "Ever wondered how a massive steel airplane weighing hundreds of tons stays up in the air? In this video, we break down the 4 forces of flight, Bernoulli principle, Newton's third law, and jet engine thrust in simple Tanglish.\n\n#Science #Physics #Aviation #HowItWorks #Tanglish #ScarfAndBolts #Aerodynamics #Airplane",
+  "tags": [
+    "how plane flies tamil",
+    "aerodynamics explained",
+    "bernoulli principle tamil",
+    "4 forces of flight",
+    "jet engine working",
+    "airplane physics",
+    "scarf and bolts",
+    "tanglish science",
+    "aviation science",
+    "how airplane works"
+  ],
+  "shorts": [
+    {
+      "name": "The 4 Forces of Flight",
+      "segments": [
+        "four_forces_overview",
+        "thrust_explained",
+        "jet_engine_power"
+      ]
+    },
+    {
+      "name": "How Wings Create Lift",
+      "segments": [
+        "wing_shape_airfoil",
+        "bernoulli_pressure",
+        "newton_third_law"
+      ]
+    },
+    {
+      "name": "Steering & Landing Mechanics",
+      "segments": [
+        "steering_control",
+        "flaps_landing",
+        "fuel_weight"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "hook",
+      "scene": "hook",
+      "caption": "HOW DO HEAVY PLANES FLY?",
+      "sub": "THE PHYSICS OF FLIGHT",
+      "nodes": [
+        "plane",
+        "engine",
+        "wind",
+        "cloud"
+      ],
+      "text": "நூறு டன் எடை கொண்ட ஒரு மிகப்பெரிய இரும்புக் கூண்டு எப்படி காத்துல அசால்ட்டா மிதக்குது? பறவை மாதிரி சிறகடிக்காமலே பலாயிரம் அடி உயரத்துல சென்னைல இருந்து டெல்லி வரைக்கும் பறக்குறதுக்குப் பின்னாடி இருக்கிற அந்த physics ரகசியம் என்னனு உங்களுக்குத் தெரியுமா?"
+    },
+    {
+      "id": "heavy_metal_intro",
+      "scene": "compare",
+      "caption": "DENSITY OF AIR",
+      "left": {
+        "node": "car",
+        "title": "GROUND VEHICLE",
+        "facts": [
+          "Heavy metal body",
+          "Needs solid ground"
+        ]
+      },
+      "right": {
+        "node": "plane",
+        "title": "AIRCRAFT",
+        "facts": [
+          "Heavy metal body",
+          "Rides on air pressure"
+        ]
+      },
+      "verdict": "AIR DENSITY SUPPORTS WEIGHT",
+      "text": "நம்ம வீட்ல இருக்குற ஒரு சின்ன ஸ்பூன் தண்ணில போட்டாலே டப்னு மூழ்கிடும். ஆனா 400 ton எடை இருக்குற Boeing 747 plane எப்படி வானத்துல மிதக்குது? இதுக்கு காரணம் காத்து வெறும் வெற்றிடம் இல்ல. அதுலயும் அடர்த்தி அப்புறம் அழுத்தம் இருக்கு."
+    },
+    {
+      "id": "air_has_mass",
+      "scene": "stat",
+      "caption": "AIR HAS REAL MASS",
+      "stat": "1.2 KG/M3",
+      "sub": "DENSITY OF AIR AT SEA LEVEL",
+      "facts": [
+        "Air has physical weight",
+        "Moving air exerts strong force"
+      ],
+      "text": "நாம காத்தை கண்ணால பாக்க முடியாது. ஆனா ஒரு சென்னை கடற்கரையில நிக்கிறப்போ வீசுற பலத்தக் காத்து நம்மள பின்னாடி தள்ளும்ல? காத்துக்கு நிறை இருக்கு, அது நகரம்போது ஒரு பெரிய சக்தியை உருவாக்கும்."
+    },
+    {
+      "id": "four_forces_overview",
+      "scene": "forces",
+      "caption": "BALANCING THE 4 FORCES",
+      "node": "plane",
+      "forces": [
+        {
+          "dir": "up",
+          "label": "LIFT",
+          "size": 0.9
+        },
+        {
+          "dir": "down",
+          "label": "WEIGHT",
+          "size": 0.9
+        },
+        {
+          "dir": "right",
+          "label": "THRUST",
+          "size": 0.8
+        },
+        {
+          "dir": "left",
+          "label": "DRAG",
+          "size": 0.8
+        }
+      ],
+      "motion": "right",
+      "sub": "EQUILIBRIUM IN FLIGHT",
+      "text": "வானத்துல ஒரு plane பறக்கும் போது அதுமேல 4 முக்கியமான forces ஒரே நேரத்துல வேலை செய்யுது. Thrust, Drag, Weight, அப்புறம் Lift. ஆனா இதுல ஒரு twist இருக்கு. இந்த நாலு சக்திகளும் சரியான balance-ல இருந்தா மட்டும்தான் விமானம் பறக்க முடியும்."
+    },
+    {
+      "id": "thrust_explained",
+      "scene": "flow",
+      "caption": "HOW THRUST IS CREATED",
+      "nodes": [
+        "wind",
+        "engine",
+        "plane"
+      ],
+      "labels": [
+        "INTAKE AIR",
+        "COMBUSTION",
+        "FORWARD MOTION"
+      ],
+      "sub": "NEWTON THIRD LAW ACTION REACTION",
+      "text": "முதல்ல விமானத்தை முன்னாடி அதிவேகமா தள்ளுற Force தான் Thrust. நம்ம ரோட்ல போற கார் Engine சக்கரத்தை சுழற்றுற மாதிரி இல்லாம, Plane Engine காத்தை பின்னாடி பலமா தள்ளி நியூட்டனின் மூன்றாம் விதிப்படி முன்னாடி பாயுது."
+    },
+    {
+      "id": "jet_engine_power",
+      "scene": "part",
+      "caption": "TURBOFAN ENGINE POWER",
+      "node": "engine",
+      "title": "JET ENGINE DYNAMICS",
+      "facts": [
+        "Fan sucks cold air",
+        "Fuel burn expands gas",
+        "High speed exhaust pushes forward"
+      ],
+      "text": "இந்த பயங்கர Thrust சக்தியை குடுக்குறது Jet Engine. இது முன்னாடி இருக்குற பெரிய விசிறி மூலமா காத்தை உள்ள இழுத்து, Fuel கூட சேர்த்து எரிச்சு, பயங்கர சூடான காத்தை பின்னாடி வேகமா எக்ஸாஸ்ட் பண்ணுது."
+    },
+    {
+      "id": "drag_resistance",
+      "scene": "forces",
+      "caption": "AIR RESISTANCE DRAG",
+      "node": "plane",
+      "forces": [
+        {
+          "dir": "left",
+          "label": "DRAG",
+          "size": 0.8
+        },
+        {
+          "dir": "right",
+          "label": "THRUST",
+          "size": 0.9
+        }
+      ],
+      "motion": "right",
+      "sub": "STREAMLINED DESIGN CUTS DRAG",
+      "text": "நாம பைக்ல 80 km/h வேகத்துல போகும்போது காத்து நம்ம முகத்துல மோதி பின்னாடி தள்ளும்ல? அதே மாதிரி Plane வேகமா போகப்போக Air Resistance அதிகமாகும். இதத்தான் Drag அப்படின்னு சொல்றோம். இத குறைக்கத்தான் plane உடம்பு streamlined aero shape-ல டிசைன் பண்ணப்பட்டிருக்கு."
+    },
+    {
+      "id": "wing_shape_airfoil",
+      "scene": "part",
+      "caption": "AIRFOIL WING DESIGN",
+      "node": "plane",
+      "title": "CURVED WING PROFILE",
+      "facts": [
+        "Curved top surface",
+        "Flatter bottom surface",
+        "Splits incoming airflow"
+      ],
+      "text": "அடுத்து ரொம்ப முக்கியமான சக்திதான் Lift. இத உருவாக்குறது விமானத்தோட றக்கைகளான Wings. இந்த wing-ஓட வடிவம் தட்டையா இருக்காது. மேல்பகுதி வளைவாவும், கீழ்பகுதி தட்டையாவும் இருக்குற இந்த வடிவத்துக்கு பேரு Airfoil."
+    },
+    {
+      "id": "bernoulli_pressure",
+      "scene": "particles",
+      "caption": "PRESSURE DIFFERENCE",
+      "mode": "pressure",
+      "note": "HIGH PRESSURE BELOW PUSHES UP",
+      "text": "Plane வேகமா ஓடும்போது, றக்கைக்கு மேல போற காத்து ரொம்ப வேகமாவும், கீழ போற காத்து மெதுவாவும் நகரும். Bernoulli Principle படி வேகமா போற இடத்துல Pressure குறையும். இதனால Wing அடியில High Pressure உருவாகி plane-ஐ மேல்நோக்கி தூக்குது."
+    },
+    {
+      "id": "newton_third_law",
+      "scene": "forces",
+      "caption": "DOWNWARD AIR DEFLECTION",
+      "node": "plane",
+      "forces": [
+        {
+          "dir": "up",
+          "label": "LIFT FORCE",
+          "size": 1.0
+        },
+        {
+          "dir": "down",
+          "label": "DOWNWARD AIR",
+          "size": 0.9
+        }
+      ],
+      "motion": "up",
+      "sub": "NEWTON THIRD LAW OF MOTION",
+      "text": "ஆனா Lift உருவாக இதுமட்டும் காரணம் இல்ல. Newton-ன் 3rd Law இங்க முக்கியமான வேலை செய்யுது. Wing காத்தை கீழ்நோக்கி சாய்வா தள்ளும்போது, அதுக்கு சமமான எதிர்வினையா காத்து விமானத்தை மேல்நோக்கி பலமா தள்ளுது."
+    },
+    {
+      "id": "takeoff_speed",
+      "scene": "gauge",
+      "caption": "CRITICAL TAKEOFF SPEED",
+      "value": 280,
+      "min": 0,
+      "max": 400,
+      "unit": "KM/H",
+      "label": "TAKEOFF SPEED",
+      "sub": "MINIMUM SPEED TO GENERATE LIFT",
+      "text": "இந்த Lift சக்தி வேலை செய்யணும்னா Plane ஒரு குறிப்பிட்ட வேகத்தை தொடணும். மெதுவா போனா Lift கிடைக்காது. ஒரு Commercial Passenger Plane Runway-ல மணிக்கு சுமார் 250 முதல் 290 km/h வேகத்தை தொட்டா மட்டும்தான் தூக்க முடியும்."
+    },
+    {
+      "id": "takeoff_steps",
+      "scene": "steps",
+      "caption": "TAKEOFF SEQUENCE",
+      "items": [
+        [
+          "engine",
+          "Engine reaches full thrust"
+        ],
+        [
+          "plane",
+          "Airflow over wings increases"
+        ],
+        [
+          "cloud",
+          "Lift overcomes total weight"
+        ]
+      ],
+      "text": "Runway-ல pilot த்ராட்டிலை ஏத்தும்போது Thrust அதிகமா உருவாகுது. வேகம் கூடி Lift சக்தி plane-ஓட மொத்த Weight-ஐ விட அதிகமாகும்போது, விமானத்தோட சக்கரங்கள் தாரை விட்டு விலகி மேல எழும்புது."
+    },
+    {
+      "id": "cruising_altitude",
+      "scene": "stat",
+      "caption": "CRUISING ALTITUDE",
+      "stat": "35,000 FT",
+      "sub": "STABLE CRUISE BALANCE",
+      "facts": [
+        "Thrust equals Drag",
+        "Lift equals Weight"
+      ],
+      "text": "Plane ஒரு தடவை 35000 feet உயரத்தை அடைஞ்சதும் Cruising Mode-க்கு மாறும். இப்போ Lift சக்தி Weight-க்கு சமமாவும், Thrust சக்தி Drag-க்கு சமமாவும் சமநிலையில இருக்கும். இதனால அதிக இంధனம் செலவில்லாம சீரா பறக்க முடியும்."
+    },
+    {
+      "id": "equal_transit_myth",
+      "scene": "myth",
+      "caption": "WING AIRFLOW MYTH",
+      "myth": "Air molecules meet simultaneously at wing trailing edge",
+      "fact_caption": "REAL AIRFLOW SPEED",
+      "node": "wind",
+      "facts": [
+        "Air over curved top travels much faster",
+        "Air streams do not meet at the same time"
+      ],
+      "text": "நிறைய பாடப் புத்தகத்துல றக்கைக்கு மேலயும் கீழயும் போற காத்து ஒரே நேரத்துல பின்னாடி போய் சேரும்னு போட்டிருக்கும். ஆனா அது முற்றிலும் தப்பு. மேல போற காத்து ரொம்ப வேகமா போயிடும், ரெண்டும் ஒரே நேரத்துல சேராது."
+    },
+    {
+      "id": "atmosphere_layers",
+      "scene": "layers",
+      "caption": "ATMOSPHERE LAYERS",
+      "layers": [
+        {
+          "label": "STRATOSPHERE",
+          "note": "Smooth air zone for cruising"
+        },
+        {
+          "label": "TROPOSPHERE",
+          "note": "Weather events and turbulence"
+        }
+      ],
+      "text": "வானத்துல Troposphere அடுக்குலதான் மேகம், மழை அப்புறம் காற்றுச் சுழல் அதிகமா இருக்கும். அதனாலதான் விமானங்கள் அதுக்கு மேல இருக்குற Stratosphere அடுக்குல பறக்குது. அங்க காத்து அமைதியா இருக்கும், இதனால பயணம் சீரா இருக்கும்."
+    },
+    {
+      "id": "steering_control",
+      "scene": "part",
+      "caption": "FLIGHT CONTROL SURFACES",
+      "node": "plane",
+      "title": "STEERING MECHANISM",
+      "facts": [
+        "Ailerons control bank roll",
+        "Rudder controls direction yaw",
+        "Elevators control pitch"
+      ],
+      "text": "வானத்துல பிரேக் இல்ல, ஸ்டீயரிங் wheel இல்ல. அப்புறம் எப்படி விமானத்தை திருப்புறாங்க? Wing-ல இருக்கிற Ailerons plane-ஐ பக்கவாட்டுல சாய்க்கும், Tail-ல இருக்கிற Rudder இடப்பக்கம் வலப்பக்கம் திருப்பும்."
+    },
+    {
+      "id": "flaps_landing",
+      "scene": "steps",
+      "caption": "LANDING MECHANICS",
+      "items": [
+        [
+          "plane",
+          "Flaps extend to boost wing area"
+        ],
+        [
+          "brake",
+          "Speed brakes deploy to slow down"
+        ],
+        [
+          "wheel",
+          "Landing gear touches down"
+        ]
+      ],
+      "text": "Land ஆகும்போது Plane வேகத்தைக் குறைக்கணும். ஆனா வேகம் குறைந்தா Lift போயிடுமே? அதுக்காக Wing-ல இருக்குற Flaps வெளிய நீண்டு Wing பரப்பளவை அதிகமாக்கி, குறைந்த வேகத்துலயும் போதுமான Lift-ஐ தக்கவைக்கும்."
+    },
+    {
+      "id": "fuel_weight",
+      "scene": "stat",
+      "caption": "TAKEOFF FUEL WEIGHT",
+      "stat": "45 PERCENT",
+      "sub": "FUEL FRACTION OF TOTAL WEIGHT",
+      "facts": [
+        "Fuel stored inside wings",
+        "Aircraft gets lighter during flight"
+      ],
+      "text": "ஒரு பெரிய International Flight கிளம்பும்போது அதோட மொத்த எடையில 40 முதல் 45 சதவீதம் வெறும் Aviation Fuel தான். பயணம் தொடர தொடர ஃபியூவல் எரிஞ்சு எடை குறையுறதால Land ஆகும்போது plane ரொம்ப லேசாயிடும்."
+    },
+    {
+      "id": "safety_comparison",
+      "scene": "bars",
+      "caption": "SAFETY STATISTICS",
+      "items": [
+        {
+          "label": "Car Travel",
+          "value": 12.4,
+          "unit": "deaths/B km"
+        },
+        {
+          "label": "Train Travel",
+          "value": 0.4,
+          "unit": "deaths/B km"
+        },
+        {
+          "label": "Plane Travel",
+          "value": 0.04,
+          "unit": "deaths/B km"
+        }
+      ],
+      "note": "FATALITY RATE PER BILLION KM",
+      "text": "விமானத்துல பறக்குறது பல பேருக்கு பயமா இருக்கலாம். ஆனா தரவுகள் படி பாத்தா, பைக் அல்லது கார் பயணத்தை விட உலகத்துலயே ஆக்சிடென்ட் விகிதம் மிகக் குறைவான பாதுகாப்பான போக்குவரத்து முறை விமானப் பயணம் தான்."
+    },
+    {
+      "id": "recap",
+      "scene": "recap",
+      "caption": "SUMMARY OF FLIGHT SCIENCE",
+      "items": [
+        [
+          "engine",
+          "Thrust pushes plane forward"
+        ],
+        [
+          "wind",
+          "Wing shape generates Lift"
+        ],
+        [
+          "plane",
+          "4 forces balance in air"
+        ]
+      ],
+      "text": "சுருக்கமா சொன்னா, Jet Engine கொடுக்குற Thrust, Wing வடிவம் உருவாக்குற Pressure Lift, அப்புறம் Newton-ன் 3rd law தான் பல நூறு டன் எடையுள்ள விமானத்தை காத்துல மிதக்க வைக்குது."
+    },
+    {
+      "id": "outro",
+      "scene": "outro",
+      "caption": "SCARF AND BOLTS",
+      "next": [
+        "JET ENGINES",
+        "HELICOPTERS",
+        "ROCKETS",
+        "SUBMARINES"
+      ],
+      "text": "இந்த வீடியோ பிடிச்சிருந்தா Scarf and Bolts சேனலுக்கு Subscribe பண்ணுங்க. அடுத்ததா எந்த மெஷின் பத்தி தெரிஞ்சுக்கணும்னு Comment-ல சொல்லுங்க."
+    }
+  ],
+  "voice_speed": 1.0,
+  "format": "world"
+}
