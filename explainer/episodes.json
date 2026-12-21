@@ -257,11 +257,15 @@
       "code": "EX011",
       "topic": "How does UPI send money in 2 seconds?",
       "angle": "phone app -> your bank -> NPCI -> their bank -> friend; PIN, security; use flow, steps, stat",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "format": "world",
       "title": "UPI எப்படி வெறும் 2 Seconds-ல பணத்தை மாத்துது?",
-      "script_at": "2026-12-21T16:27:59.655030+00:00"
+      "script_at": "2026-12-21T16:27:59.655030+00:00",
+      "kaggle": "singlesaro/sab-ex011-render",
+      "render_started": "2026-12-21T16:45:04.922310+00:00",
+      "tries": 0,
+      "built_at": "2026-12-21T17:27:42.380891+00:00"
     },
     {
       "code": "EX012",
