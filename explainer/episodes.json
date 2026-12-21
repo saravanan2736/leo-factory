@@ -210,11 +210,15 @@
       "code": "EX009",
       "topic": "How does GPS know exactly where you are?",
       "angle": "satellites in orbit send time signals, phone measures delay from 4 of them; use orbit, flow, stat (speed of light)",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "format": "world",
       "title": "உங்க Phone எப்படி துல்லியமா GPS Location கண்டுபிடிக்குது?",
-      "script_at": "2026-12-21T01:02:50.080132+00:00"
+      "script_at": "2026-12-21T01:02:50.080132+00:00",
+      "kaggle": "singlesaro/sab-ex009-render",
+      "render_started": "2026-12-21T01:17:04.077404+00:00",
+      "tries": 0,
+      "built_at": "2026-12-21T01:55:46.587227+00:00"
     },
     {
       "code": "EX010",
