@@ -239,8 +239,8 @@
       "code": "EX010",
       "topic": "SSD vs hard disk: why SSDs are so fast",
       "angle": "spinning platter and moving arm vs electrons in chips; access time numbers; why old laptops feel slow",
-      "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
+      "status": "published",
+      "notes": "",
       "format": "pc",
       "title": "SSD vs HDD: உங்க Laptop ஏன் இவ்வளவு Fast ஆகுது?",
       "script_at": "2026-12-21T07:13:36.622764+00:00",
@@ -250,7 +250,18 @@
       "built_at": "2026-12-21T08:01:40.229344+00:00",
       "youtube": {
         "long": "ZJrIFiJvTh8",
-        "short_1.mp4": "f0HRroUlhL4"
+        "short_1.mp4": "f0HRroUlhL4",
+        "short_2.mp4": "r9KbWZ6BbkQ",
+        "short_3.mp4": "FzIxhTcPEAQ"
+      },
+      "published_at": "2026-12-21T21:27:58.019354+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
       }
     },
     {
