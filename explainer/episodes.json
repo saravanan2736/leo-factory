@@ -258,7 +258,7 @@
       "topic": "How does UPI send money in 2 seconds?",
       "angle": "phone app -> your bank -> NPCI -> their bank -> friend; PIN, security; use flow, steps, stat",
       "status": "todo",
-      "notes": "script: gemini-3.8-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "notes": "script: gemini-3.6-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
       "format": "world"
     },
     {
