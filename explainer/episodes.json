@@ -355,11 +355,15 @@
       "code": "EX015",
       "topic": "What does a GPU do?",
       "angle": "drawing millions of pixels 60 times a second; few big CPU cores vs thousands of small GPU cores; games, video, AI",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "format": "pc",
       "title": "GPU நிஜமாவே என்ன பண்ணுது? CPU போதாதா?",
-      "script_at": "2026-12-22T17:48:33.619359+00:00"
+      "script_at": "2026-12-22T17:48:33.619359+00:00",
+      "kaggle": "singlesaro/sab-ex015-render",
+      "render_started": "2026-12-22T18:03:00.068498+00:00",
+      "tries": 0,
+      "built_at": "2026-12-22T18:41:55.370790+00:00"
     },
     {
       "code": "EX016",
