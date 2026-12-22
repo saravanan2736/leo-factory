@@ -296,10 +296,14 @@
       "code": "EX013",
       "topic": "What happens when you twist the throttle",
       "angle": "throttle valve, air and fuel, RPM, carburettor vs fuel injection in words",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "title": "What Happens When You Twist The Throttle? | Bike Engine Secrets",
-      "script_at": "2026-12-22T04:27:06.573630+00:00"
+      "script_at": "2026-12-22T04:27:06.573630+00:00",
+      "kaggle": "singlesaro/sab-ex013-render",
+      "render_started": "2026-12-22T04:41:02.449112+00:00",
+      "tries": 0,
+      "built_at": "2026-12-22T05:15:53.858412+00:00"
     },
     {
       "code": "EX014",
