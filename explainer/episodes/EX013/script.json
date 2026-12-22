@@ -1,0 +1,332 @@
+{
+  "title": "What Happens When You Twist The Throttle? | Bike Engine Secrets",
+  "short_title": "How Bike Throttle Really Works",
+  "topic": "What happens inside a bike engine when twisting the throttle",
+  "description": "Bike throttle-ஐ திருகும்போது engine உள்ள உண்மையிலேயே என்ன நடக்குது? Throttle valve, air intake, petrol injection, மற்றும் RPM எப்படி ஏறுதுன்னு animation-ல தெரிஞ்சுக்கோங்க.\n\n#biketech #throttle #engineexplained #tamil #scarfandbolts #mechanical #motorcycle",
+  "tags": [
+    "throttle",
+    "bike throttle",
+    "how throttle works",
+    "bike engine tamil",
+    "rpm",
+    "carburettor vs fi",
+    "fuel injection",
+    "4 stroke engine",
+    "air fuel ratio",
+    "scarf and bolts"
+  ],
+  "shorts": [
+    {
+      "name": "How Throttle Opens Airflow",
+      "segments": [
+        "throttle_action",
+        "part_throttle_valve",
+        "stat_idle"
+      ]
+    },
+    {
+      "name": "Myth: Throttle Controls Petrol",
+      "segments": [
+        "stat_rpm",
+        "cooling_demand",
+        "throttle_myth"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "hook",
+      "scene": "hook",
+      "caption": "TWIST TO ACCELERATE",
+      "sub": "at 6000 RPM · instant response",
+      "text": "உங்க bike accelerator-ஐ ஒரு சின்ன twist பண்ண உடனே, engine சத்தம் மாறுது, bike சீறி பாயுது. ஆனா அந்த throttle grip-ஐ திருகும்போது, engine-க்குள்ள ஒரு fraction of a second-ல என்னென்ன மாற்றங்கள் நடக்குதுன்னு உங்களுக்கு தெரியுமா?"
+    },
+    {
+      "id": "intro",
+      "scene": "intro",
+      "caption": "INSIDE THE ENGINE",
+      "facts": [
+        [
+          "AIR",
+          "intake"
+        ],
+        [
+          "FUEL",
+          "metered"
+        ],
+        [
+          "THROTTLE",
+          "valve"
+        ],
+        [
+          "RPM",
+          "surges"
+        ]
+      ],
+      "text": "நிறைய பேர் நினைக்கிறாங்க, throttle-ஐ திருகும்போது engine-க்குள்ள நேரடியா அதிக petrol போகுதுன்னு. ஆனா உண்மை அது இல்ல. வாங்க, engine-ஐ திறந்து throttle-ஓட உண்மையான physics-ஐ பார்க்கலாம்."
+    },
+    {
+      "id": "throttle_action",
+      "scene": "throttle",
+      "caption": "OPENING THE AIRFLOW",
+      "text": "நீங்க handlebar-ல throttle grip-ஐ திருப்பும்போது, ஒரு steel cable இழுக்கப்படுது. அந்த cable, engine-ஓட intake manifold-ல இருக்குற butterfly valve-ஐ, அதாவது throttle valve-ஐ திறந்து விடுது."
+    },
+    {
+      "id": "part_throttle_valve",
+      "scene": "part",
+      "part": "valves",
+      "title": "THROTTLE BODY VALVE",
+      "caption": "BUTTERFLY VALVE",
+      "facts": [
+        "Blocks intake at idle",
+        "Rotates open with cable",
+        "Regulates total air mass"
+      ],
+      "text": "இந்த butterfly valve ஒரு கதவு மாதிரி. Idle-ல இருக்கும்போது இது ரொம்ப சின்ன gap மட்டும் விட்டு மூடி இருக்கும். நீங்க throttle twist பண்ணும்போது, இந்த valve முழுசா திறந்து, அதிக அளவு fresh air உள்ள நுழைய வழி பண்ணுது."
+    },
+    {
+      "id": "stat_idle",
+      "scene": "stat",
+      "stat": "1400 RPM",
+      "caption": "ENGINE IDLE SPEED",
+      "stat_visual": "plain",
+      "sub": "throttle closed",
+      "facts": [
+        "Minimal air entering",
+        "Just enough petrol",
+        "Keeps engine spinning"
+      ],
+      "text": "Throttle-ஐ தொடாம bike start பண்ணி வெச்சிருக்கும்போது, engine சுமார் 1400 RPM-ல சுத்துது. அப்போ valve வழியா engine உயிர் வாழ தேவையான ரொம்ப குறைவான காத்து மட்டும் தான் உள்ள போகுது."
+    },
+    {
+      "id": "cycle_start",
+      "scene": "cycle_title",
+      "caption": "THE 4-STROKE RESPONSE",
+      "text": "Throttle திறந்ததும், engine-ஓட நாலு strokes-உம் உடனே வேற level-க்கு மாறுது. அதுல முதல் மாற்றம் நடக்குறது Intake stroke-ல தான்."
+    },
+    {
+      "id": "intake_stroke",
+      "scene": "intake",
+      "caption": "1 MORE AIR SUCKED IN",
+      "facts": [
+        "Intake valve opens wide",
+        "Piston pulls vacuum",
+        "High air volume rushes in"
+      ],
+      "text": "Piston கீழ இறங்கும்போது cylinder உள்ள vacuum உருவாகுது. இப்போ throttle valve நல்லா திறந்து இருக்கிறதால, எந்த தடையுமில்லாம பெருமளவு காத்து உள்ள பாயுது."
+    },
+    {
+      "id": "afr_stat",
+      "scene": "stat",
+      "stat": "14.7 : 1",
+      "caption": "AIR TO FUEL RATIO",
+      "stat_visual": "air_fuel",
+      "sub": "stoichiometric mix",
+      "facts": [
+        "14.7 kg air",
+        "1.0 kg petrol",
+        "Clean chemical burn"
+      ],
+      "text": "காத்து அதிகமா வந்த உடனே, carburettor அல்லது fuel injector அதுக்கு தகுந்த மாதிரி அதிக petrol-ஐ தெளிக்குது. ஆனா விகிதம் மாறாது. ஒரு பங்கு petrol-க்கு 14.7 பங்கு air கரெக்டா maintain ஆகும்."
+    },
+    {
+      "id": "throttle_fi",
+      "scene": "throttle",
+      "caption": "CARB VS INJECTION",
+      "text": "பழைய carburettor bikes-ல, காத்தோட வேகமே fuel-ஐ உறிஞ்சி எடுக்கும். ஆனா இப்போ இருக்குற BS6 bikes-ல throttle position sensor இருக்கு. நீங்க throttle-ஐ எவ்வளவு திருகுறீங்கன்னு ECU கணக்கு பண்ணி, injector வழியா microsecond-ல fuel-ஐ pump பண்ணுது."
+    },
+    {
+      "id": "compression_stroke",
+      "scene": "compression",
+      "caption": "2 PACKED COMPRESSION",
+      "facts": [
+        "Valves tightly shut",
+        "Denser charge squeezed",
+        "Much higher pressure"
+      ],
+      "text": "அடுத்தது Compression stroke. இப்போ cylinder-க்குள்ள அதிக air-fuel mixture இருக்குறதால, piston மேல ஏறி அதை squeeze பண்ணும்போது, உள்ள உருவாகுற அழுத்தம் வழக்கத்தை விட ரொம்ப அதிகமா இருக்கும்."
+    },
+    {
+      "id": "part_plug",
+      "scene": "part",
+      "part": "plug",
+      "title": "SPARK PLUG TIMING",
+      "caption": "SPARK IGNITION",
+      "facts": [
+        "Millisecond precision",
+        "High voltage spark",
+        "Ignites dense mixture"
+      ],
+      "text": "Piston உச்சியை நெருங்கும் போது, spark plug சரியான microsecond-ல ஒரு spark கொடுக்குது. அடர்த்தியா இருக்கிற அந்த mixture உடனே பற்றி எரியுது."
+    },
+    {
+      "id": "power_stroke",
+      "scene": "power",
+      "caption": "3 MASSIVE POWER STROKE",
+      "facts": [
+        "Violent expansion",
+        "Gigantic thrust force",
+        "Piston slammed down"
+      ],
+      "text": "Stroke 3, Power stroke! உள்ள நிறைய fuel கலவை எரிஞ்சதால, பயங்கரமான expansion நடக்குது. அந்த அசுர அழுத்தம் piston-ஐ முன்ன விட பல மடங்கு வேகத்துல கீழ தள்ளுது."
+    },
+    {
+      "id": "stat_pressure",
+      "scene": "stat",
+      "stat": "50+ BAR",
+      "caption": "COMBUSTION PRESSURE",
+      "stat_visual": "plain",
+      "sub": "peak cylinder force",
+      "facts": [
+        "Tons of downward push",
+        "Drives connecting rod",
+        "Accelerates crankshaft"
+      ],
+      "text": "Full throttle-ல combustion நடக்கும்போது, cylinder-க்குள்ள அழுத்தம் 50 bar-க்கு மேல எகிறும். இந்த பிரம்மாண்டமான தள்ளுவிசை தான் bike-ஐ rocket மாதிரி கிளப்புது."
+    },
+    {
+      "id": "exhaust_stroke",
+      "scene": "exhaust",
+      "caption": "4 RAPID EXHAUST",
+      "facts": [
+        "Exhaust valve opens",
+        "Burnt gas pushed out",
+        "Loud exhaust note"
+      ],
+      "text": "Stroke 4, Exhaust. அதிக fuel எரிஞ்சதால, நிறைய burnt gas உருவாகுது. Exhaust valve திறந்து, piston மேல போய் அதை silencer வழியா சீறி வெளிய தள்ளுது. அதனால தான் throttle திருப்பும்போது exhaust சத்தம் பெருசா மாறுது."
+    },
+    {
+      "id": "crank_drive",
+      "scene": "crank",
+      "caption": "CRANK TO REAR TYRE",
+      "text": "Piston-ஓட இந்த அதிவேக உதை, crankshaft-ஐ பல மடங்கு வேகமா சுத்த வைக்குது. Crankshaft-ல இருந்து clutch, gearbox, மற்றும் drive chain வழியா அந்த power பின் சக்கரத்துக்கு போய் bike speed ஆகுது."
+    },
+    {
+      "id": "part_piston",
+      "scene": "part",
+      "part": "piston",
+      "title": "PISTON VELOCITY",
+      "caption": "BLAZING PISTON",
+      "facts": [
+        "Thousands of strokes per min",
+        "Withstands extreme heat",
+        "Rings maintain seal"
+      ],
+      "text": "Throttle கொடுக்கும்போது piston-ஓட speed கற்பனை பண்ண முடியாத அளவுக்கு ஏறுது. ஒரு நிமிஷத்துக்கு பத்தாயிரம் தடவை மேலயும் கீழயும் ஓடி engine-ஐ சுழல வைக்குது."
+    },
+    {
+      "id": "stat_rpm",
+      "scene": "stat",
+      "stat": "8500 RPM",
+      "caption": "REDLINE POWER",
+      "stat_visual": "plain",
+      "sub": "crankshaft speed",
+      "facts": [
+        "140 crank turns per sec",
+        "70 power strokes per sec",
+        "Maximum power output"
+      ],
+      "text": "High RPM-ல, crankshaft ஒரு second-க்கு 140 தடவைக்கு மேல சுத்துது. அதாவது ஒரு second-ல 70 power strokes நடக்குது. இதெல்லாம் நீங்க throttle-ஐ சின்னதா திருகுனதால நடக்குற அற்புதம்."
+    },
+    {
+      "id": "cooling_demand",
+      "scene": "cooling",
+      "caption": "HEAT SPIKE AT SPEED",
+      "text": "அதிக mixture எரியும்போது cylinder-ல பயங்கரமான heat உருவாகும். Engine fins வழியா பாயுற காத்து அந்த சூட்டை உடனே வெளியேத்துது. அதனால தான் வேகம் எடுக்கும்போது engine-க்கு நல்ல airflow தேவைப்படுது."
+    },
+    {
+      "id": "throttle_myth",
+      "scene": "myth",
+      "caption": "THROTTLE MYTH",
+      "myth": "Throttle pumps petrol directly",
+      "fact_caption": "FACT: THROTTLE CONTROLS AIR",
+      "myth_visual": "plain",
+      "facts": [
+        "Throttle opens airflow",
+        "Airflow sucks in petrol",
+        "FI adjusts fuel to air"
+      ],
+      "action": "Control air to adjust speed",
+      "text": "நிறைய பேர் நினைக்கிற ஒரு myth, accelerator-ஐ திருகும்போது engine-க்குள்ள நேரடியா petrol பம்ப் ஆகுதுன்னு. ஆனா உண்மையில throttle valve காத்தை தான் கட்டுப்படுத்துது. அதிக காத்து உள்ள வரும்போது தான், அதுக்கு ஏத்த மாதிரி fuel உள்ள கலக்குது."
+    },
+    {
+      "id": "tips_intro",
+      "scene": "tips_title",
+      "caption": "3 THROTTLE TIPS",
+      "tips": [
+        [
+          "filter",
+          "AIR FILTER",
+          "clean intake"
+        ],
+        [
+          "wrench",
+          "CABLE PLAY",
+          "2-3 mm gap"
+        ],
+        [
+          "clock",
+          "WARM UP",
+          "oil flow first"
+        ]
+      ],
+      "text": "உங்க bike throttle எப்பவும் smooth-ஆவும் crisp-ஆவும் response பண்ண, மூணு முக்கியமான tips இருக்கு."
+    },
+    {
+      "id": "tip_filter",
+      "scene": "tip",
+      "icon": "filter",
+      "caption": "1 KEEP AIR FILTER CLEAN",
+      "facts": [
+        "Choked filter blocks air",
+        "Throttle response lags",
+        "Mileage drops badly"
+      ],
+      "text": "ஒன்னு, Air filter-ஐ clean-ஆ வெச்சுக்கோங்க. Throttle திறந்தாலும் filter அடைச்சு இருந்தா காத்து உள்ள போகாது. Throttle lag ஆகும், bike pickup குறையும்."
+    },
+    {
+      "id": "tip_cable",
+      "scene": "tip",
+      "icon": "wrench",
+      "caption": "2 CHECK THROTTLE FREE PLAY",
+      "facts": [
+        "Maintain 2 to 3 mm play",
+        "Prevents false revving",
+        "Smooth cable action"
+      ],
+      "text": "ரெண்டு, Throttle cable-ல 2 லிருந்து 3 millimeter free play இருக்கணும். ரொம்ப tight-ஆ இருந்தா handle திருப்பும்போது bike தானா rev ஆகும். கேபிள்ல lube பண்ணி smooth-ஆ வெச்சுக்கோங்க."
+    },
+    {
+      "id": "tip_warm",
+      "scene": "tip",
+      "icon": "clock",
+      "caption": "3 DON'T WHACK ON COLD START",
+      "facts": [
+        "Cold oil is thick",
+        "Wait 30 seconds idle",
+        "Protects piston walls"
+      ],
+      "text": "மூணு, காலையில bike start பண்ண உடனே throttle-ஐ முறுக்காதீங்க. Engine oil எல்லா மூலைக்கும் பரவ 30 seconds idle-ல ஓட விடுங்க. அதுக்கப்புறம் throttle கொடுத்தா engine ஆயுசு கூடும்."
+    },
+    {
+      "id": "recap",
+      "scene": "outro_recap",
+      "caption": "THE CHAIN OF EVENTS",
+      "sub": "valve opens -> more air -> more fuel -> higher RPM",
+      "text": "சுருக்கமா சொன்னா, நீங்க throttle திருகும்போது காத்து உள்ள போகுது, fuel கூடுது, compression பெருசாகுது, power stroke வேகமா தள்ளி bike-ஐ பறக்க வைکுது."
+    },
+    {
+      "id": "outro",
+      "scene": "outro",
+      "caption": "WHAT NEXT?",
+      "next": [
+        "CARBURETTOR",
+        "FUEL INJECTOR",
+        "CLUTCH BITE",
+        "SPARK PLUG"
+      ],
+      "text": "அடுத்த video-ல Carburettor உள்ள எப்படி fuel கலக்குதுன்னு பார்க்கலாமா? Comment-ல சொல்லுங்க. இந்த video பிடிச்சிருந்தா Scarf and Bolts-க்கு subscribe பண்ணுங்க!"
+    }
+  ],
+  "voice_speed": 1.0
+}
