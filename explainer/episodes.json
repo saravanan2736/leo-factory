@@ -268,7 +268,7 @@
       "code": "EX011",
       "topic": "How does UPI send money in 2 seconds?",
       "angle": "phone app -> your bank -> NPCI -> their bank -> friend; PIN, security; use flow, steps, stat",
-      "status": "video_review",
+      "status": "published",
       "notes": "",
       "format": "world",
       "title": "UPI எப்படி வெறும் 2 Seconds-ல பணத்தை மாத்துது?",
@@ -276,13 +276,28 @@
       "kaggle": "singlesaro/sab-ex011-render",
       "render_started": "2026-12-21T16:45:04.922310+00:00",
       "tries": 0,
-      "built_at": "2026-12-21T17:27:42.380891+00:00"
+      "built_at": "2026-12-21T17:27:42.380891+00:00",
+      "youtube": {
+        "long": "i1yElAXLpgU",
+        "short_1.mp4": "3rI5jxJIQEY",
+        "short_2.mp4": "EF1QNqkxnSE",
+        "short_3.mp4": "ZGVjtqRjaJA"
+      },
+      "published_at": "2026-12-22T05:16:55.987507+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX012",
       "topic": "How does a plane fly?",
       "angle": "4 forces lift weight thrust drag, wing pushes air down; use forces, compare, stat",
-      "status": "video_review",
+      "status": "published",
       "notes": "",
       "format": "world",
       "title": "How Airplane Flies: Physics of Flight Explained in Tamil",
@@ -290,7 +305,22 @@
       "kaggle": "singlesaro/sab-ex012-render",
       "render_started": "2026-12-21T22:51:52.667839+00:00",
       "tries": 0,
-      "built_at": "2026-12-21T23:28:46.499999+00:00"
+      "built_at": "2026-12-21T23:28:46.499999+00:00",
+      "youtube": {
+        "long": "u-9Uzq-sQXo",
+        "short_1.mp4": "3QFTbonqeTg",
+        "short_2.mp4": "wGAgVctHaKQ",
+        "short_3.mp4": "RR_G6MTp1ik"
+      },
+      "published_at": "2026-12-22T05:17:47.900650+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX013",
