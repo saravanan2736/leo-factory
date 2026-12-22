@@ -1,0 +1,394 @@
+{
+  "title": "வானம் ஏன் Blue? Sunset ஏன் Orange? Science Behind Colors",
+  "short_title": "Why Sky is Blue and Sunset Orange",
+  "topic": "Rayleigh scattering, sunlight spectrum, and atmospheric optics",
+  "description": "Ever wondered why our sky looks bright blue during the day but turns fiery orange and red at sunset? We break down Rayleigh scattering, light wavelengths, and Earth's atmosphere in plain Tanglish!\n\n#ScienceTamil #SkyBlue #RayleighScattering #Atmosphere #SpaceScience #TamilScience #ScarfAndBolts",
+  "tags": [
+    "why sky is blue",
+    "sunset orange science",
+    "rayleigh scattering tamil",
+    "light wavelength",
+    "atmosphere science",
+    "physics in tamil",
+    "scarf and bolts",
+    "science facts tamil",
+    "mars blue sunset"
+  ],
+  "shorts": [
+    {
+      "name": "Why Blue and Not Red?",
+      "segments": [
+        "scattering_compare",
+        "stat_ten_times",
+        "myth_ocean_reflection"
+      ]
+    },
+    {
+      "name": "The Violet Mystery",
+      "segments": [
+        "violet_paradox",
+        "eye_sensitivity"
+      ]
+    },
+    {
+      "name": "How Sunsets Turn Fire Red",
+      "segments": [
+        "noon_vs_sunset",
+        "path_length_gauge",
+        "orange_survival"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "sky_hook",
+      "scene": "hook",
+      "caption": "WHY IS THE SKY BLUE?",
+      "sub": "And sunsets fiery orange",
+      "nodes": [
+        "sun",
+        "earth",
+        "cloud",
+        "eye",
+        "molecule"
+      ],
+      "text": "நம்ம தலைக்கு மேல இருக்கிற sky ஏன் bright blue color-ல இருக்கு? அதே sky சாயங்காலம் ஆனா மட்டும் ஏன் fiery orange மற்றும் red color-க்கு மாறுது? Space முழுக்க கும்மிருட்டா black-ஆ இருக்கும்போது, Earth-ல மட்டும் இந்த magic எப்படி நடக்குதுன்னு பாக்கலாம்!"
+    },
+    {
+      "id": "sunlight_prism",
+      "scene": "part",
+      "caption": "WHITE SUNLIGHT SPECTRUM",
+      "node": "sun",
+      "title": "PURE WHITE SUNLIGHT",
+      "facts": [
+        "Looks pure white",
+        "Mix of 7 colors",
+        "VIBGYOR spectrum"
+      ],
+      "text": "சூரியன்ல இருந்து வர்ற sunlight-ஐ நாம பாக்கும்போது அது plain white light மாதிரிதான் தெரியும். ஆனா school lab-ல prism வழியா பாத்த மாதிரி, sunlight-க்குள்ள Violet, Indigo, Blue, Green, Yellow, Orange, Red-னு ஏழு colors ஒண்ணா கலந்து இருக்கு."
+    },
+    {
+      "id": "light_waves",
+      "scene": "wave",
+      "caption": "LIGHT AS A WAVE",
+      "sub": "Red has long waves, blue has short waves",
+      "waves": [
+        {
+          "label": "RED LIGHT",
+          "freq": 2,
+          "amp": 0.8
+        },
+        {
+          "label": "BLUE LIGHT",
+          "freq": 6,
+          "amp": 0.8
+        }
+      ],
+      "text": "ஒவ்வொரு color-ம் ஒரு குறிப்பிட்ட wavelength கொண்ட wave. Red color-க்கு wave ரொம்ப நீளமா, அதாவது long wavelength-ல இருக்கும். ஆனா blue color-க்கு wave ரொம்ப சின்னதா, short wavelength-ல கடகடன்னு அதிவேகமா துடிச்சுட்டே போகும்."
+    },
+    {
+      "id": "wavelength_bars",
+      "scene": "bars",
+      "caption": "COLOR WAVELENGTHS",
+      "items": [
+        {
+          "label": "BLUE",
+          "value": 400,
+          "unit": "nm"
+        },
+        {
+          "label": "GREEN",
+          "value": 550,
+          "unit": "nm"
+        },
+        {
+          "label": "RED",
+          "value": 700,
+          "unit": "nm"
+        }
+      ],
+      "note": "Wavelength in nanometers",
+      "text": "Light wavelength-ஐ nanometers-ல அளப்பாங்க. Blue light வெறும் 400 nanometers wavelength தான் வச்சிருக்கு. ஆனா Red light-ஓட wavelength கிட்டத்தட்ட 700 nanometers வரைக்கும் பெருசா இருக்கும். இந்த நீள வித்தியாசம் தான் sky color-ஐயே தீர்மானிக்குது."
+    },
+    {
+      "id": "atmosphere_layers",
+      "scene": "layers",
+      "caption": "EARTH ATMOSPHERE",
+      "layers": [
+        {
+          "label": "EXOSPHERE",
+          "note": "Edge of space"
+        },
+        {
+          "label": "STRATOSPHERE",
+          "note": "Ozone layer"
+        },
+        {
+          "label": "TROPOSPHERE",
+          "note": "Nitrogen and oxygen"
+        }
+      ],
+      "text": "Sunlight Earth-ஐ நோக்கி வரும்போது, அது நேரா நம்ம கண்ணுல விழாது. முதல்ல Earth-ஐ சுத்தி ஒரு போர்வை மாதிரி இருக்கிற atmosphere வழியா தான் உள்ள நுழையணும். இந்த atmosphere-ல 78 percent nitrogen மற்றும் 21 percent oxygen gas molecules நிறைஞ்சு கிடக்கு."
+    },
+    {
+      "id": "collision_flow",
+      "scene": "flow",
+      "caption": "LIGHT HITTING AIR",
+      "nodes": [
+        "sun",
+        "molecule",
+        "eye"
+      ],
+      "labels": [
+        "SUNLIGHT",
+        "COLLISION",
+        "VIEWER"
+      ],
+      "sub": "Light hits tiny gas molecules",
+      "text": "சூரிய வெளிச்சம் நம்ம atmosphere-க்குள்ள நுழையும்போது, காத்துல மிதக்குற கோடிக்கணக்கான nitrogen மற்றும் oxygen molecules மேல பலமா மோதுது. மோதின உடனே அந்த light எல்லா திசையிலயும் சிதறிப் போகுது. இந்த process-க்கு பேரு தான் scattering."
+    },
+    {
+      "id": "scattering_compare",
+      "scene": "compare",
+      "caption": "RED VS BLUE LIGHT",
+      "left": {
+        "node": "sun",
+        "title": "RED LIGHT",
+        "facts": [
+          "Long wavelength",
+          "Passes straight through",
+          "Low scattering"
+        ]
+      },
+      "right": {
+        "node": "molecule",
+        "title": "BLUE LIGHT",
+        "facts": [
+          "Short wavelength",
+          "Bounces off molecules",
+          "Heavy scattering"
+        ]
+      },
+      "verdict": "Rayleigh scattering effect",
+      "text": "ஆனா இதுல ஒரு twist இருக்கு. Long wavelength கொண்ட red light, காத்துல இருக்கிற சின்ன molecules-ஐ கண்டுக்காம நேரா தாண்டி போயிடும். ஆனா short wavelength கொண்ட blue light, அந்த molecules மேல மோதி நாலாபக்கமும் பயங்கரமா bounce ஆகி சிதறிடும்!"
+    },
+    {
+      "id": "stat_ten_times",
+      "scene": "stat",
+      "caption": "RAYLEIGH SCATTERING",
+      "stat": "10x",
+      "sub": "Blue scatters 10 times more than red",
+      "facts": [
+        "Rayleigh scattering law",
+        "Inverse 4th power of wavelength",
+        "Fills the entire sky dome"
+      ],
+      "text": "Lord Rayleigh கண்டுபிடிச்ச formula படி, wavelength பாதியா குறையும்போது scattering 16 மடங்கு அதிகமாகும். இதனால red light-ஐ விட blue light கிட்டத்தட்ட 10 மடங்கு அதிகமா வானத்துல சிதறி, மொத்த வானத்தையும் bright blue-ஆ மாத்திடுது!"
+    },
+    {
+      "id": "myth_ocean_reflection",
+      "scene": "myth",
+      "caption": "SKY OCEAN MYTH",
+      "myth": "The sky reflects the blue ocean",
+      "fact_caption": "GAS MOLECULES SCATTER BLUE LIGHT",
+      "node": "ocean",
+      "facts": [
+        "Sky is blue even in deserts",
+        "Air molecules cause scattering",
+        "Ocean actually reflects sky"
+      ],
+      "text": "நிறைய பேரு ocean blue color-ல இருக்கிறதால தான் sky reflect ஆகி blue-ஆ இருக்குன்னு தப்பா நெனைக்கிறாங்க. ஆனா உண்மை என்னன்னா, கடலே இல்லாத Sahara பாலைவனத்துலயும் sky blue தான்! உண்மையில் sky-ஐ reflect பண்ணி தான் கடலே blue-ஆ தெரியுது."
+    },
+    {
+      "id": "violet_paradox",
+      "scene": "part",
+      "caption": "THE VIOLET MYSTERY",
+      "node": "bulb",
+      "title": "WHY NOT VIOLET?",
+      "facts": [
+        "Violet has shortest wave",
+        "Scatters most of all",
+        "Sun emits less violet"
+      ],
+      "text": "இங்க உங்க மனசுல ஒரு நியாயமான கேள்வி வரலாம். Wavelength சின்னதா இருந்தா சிதறும்னா, Blue-ஐ விட Violet-க்கு தானே wavelength ரொம்ப குறைவு? அப்ப வானம் ஏன் Violet color-ல தெரியல? இதுக்கு பின்னாடி ரெண்டு முக்கியமான சயின்ஸ் இருக்கு."
+    },
+    {
+      "id": "eye_sensitivity",
+      "scene": "flow",
+      "caption": "HUMAN EYE SENSITIVITY",
+      "nodes": [
+        "sun",
+        "eye",
+        "brain"
+      ],
+      "labels": [
+        "SPECTRUM",
+        "RETINA CONES",
+        "BLUE SIGNAL"
+      ],
+      "sub": "Human eyes respond strongest to blue",
+      "text": "முதலாவது, சூரியன் அனுப்புற spectrum-லயே violet light-ஓட அளவு blue-ஐ விட குறைவு. ரெண்டாவது, நம்ம கண்ணுல இருக்கிற retina cones, violet-ஐ விட blue color-க்கு தான் பல மடங்கு அதிக sensitive! அதனால நம்ம brain வானத்தை blue-ஆ register பண்ணுது."
+    },
+    {
+      "id": "noon_vs_sunset",
+      "scene": "compare",
+      "caption": "NOON VS SUNSET PATH",
+      "left": {
+        "node": "sun",
+        "title": "NOON SUN",
+        "facts": [
+          "Directly overhead",
+          "Short air path",
+          "Sky looks bright blue"
+        ]
+      },
+      "right": {
+        "node": "mountain",
+        "title": "SUNSET",
+        "facts": [
+          "Low on horizon",
+          "10x longer path",
+          "Blue scatters away"
+        ]
+      },
+      "verdict": "Long path filters all blue light",
+      "text": "அப்போ sunset நேரத்துல மட்டும் வானம் ஏன் orange மற்றும் red-ஆ மாறுது? மதியம் 12 மணிக்கு சூரியன் நேரா தலைக்கு மேல நிக்கும்போது, sunlight atmosphere-ல ரொம்ப குறைஞ்ச distance தான் travel பண்ணுது. ஆனா சாயங்காலம் சூரியன் horizon-ல சாயும்போது தூரம் தாறுமாறா கூடுது."
+    },
+    {
+      "id": "path_length_gauge",
+      "scene": "gauge",
+      "caption": "SUNSET AIR DISTANCE",
+      "value": 10,
+      "min": 1,
+      "max": 15,
+      "unit": "x",
+      "label": "AIR THICKNESS PATH",
+      "sub": "Light travels through 10x more atmosphere",
+      "text": "Sunset நேரத்துல சூரிய வெளிச்சம் மதியத்தை விட 10 மடங்கு அதிக தூரம் atmosphere வழியா ஊடுருவி வர வேண்டியிருக்கு. இவ்வளவு நீளமான தடிமனான air layer வழியா travel பண்ணும்போது என்ன நடக்கும் தெரியுமா?"
+    },
+    {
+      "id": "orange_survival",
+      "scene": "wave",
+      "caption": "ORANGE AND RED WAVES",
+      "sub": "Only long wavelengths survive the long journey",
+      "waves": [
+        {
+          "label": "ORANGE",
+          "freq": 3,
+          "amp": 0.7
+        },
+        {
+          "label": "RED",
+          "freq": 2,
+          "amp": 0.9
+        }
+      ],
+      "text": "அந்த அத்தனை கிலோமீட்டர் தூரத்துல, blue light காத்துலயே மோதி மோதி முழுசா சிதறி வழியிலேயே காணாம போயிடும். ஆனா long wavelength கொண்ட orange மற்றும் red light மட்டும்தான் இந்த நீண்ட பயணத்தை தாண்டி நம்ம கண்ணு வரைக்கும் நேரடியா வந்து சேருது!"
+    },
+    {
+      "id": "dust_clouds",
+      "scene": "part",
+      "caption": "DUST AND PARTICLES",
+      "node": "cloud",
+      "title": "DUST AND POLLUTION",
+      "facts": [
+        "Aerosol particles trap light",
+        "Scatters rich crimson reds",
+        "Marina beach fiery sunsets"
+      ],
+      "text": "காத்துல தூசு, smoke மற்றும் water droplets அதிகமா இருந்தா, sunset இன்னும் பயங்கரமான deep red color-ல மாறும். Chennai Marina beach-ல சாயங்காலம் பாக்குற breathtaking sunset காட்சிகளுக்கு காத்துல மிதக்குற இந்த aerosol particles தான் கூடுதல் அழகு சேர்க்குது."
+    },
+    {
+      "id": "moon_comparison",
+      "scene": "compare",
+      "caption": "EARTH VS MOON SKY",
+      "left": {
+        "node": "earth",
+        "title": "EARTH",
+        "facts": [
+          "Thick atmosphere",
+          "Rayleigh scattering",
+          "Blue sky in daytime"
+        ]
+      },
+      "right": {
+        "node": "moon",
+        "title": "MOON",
+        "facts": [
+          "Zero atmosphere",
+          "Zero scattering",
+          "Pitch black sky always"
+        ]
+      },
+      "verdict": "No air means no blue sky",
+      "text": "ஒருவேளை Earth-ல atmosphere இல்லேன்னா என்ன ஆகும்? நிலாவுல காத்தே கிடையாது. அதனால பகல்ல சுட்டெரிக்கிற வெயில் அடிச்சாலும், நிலாவோட வானம் எப்பவுமே pitch black-ஆ தான் இருக்கும். Atmosphere இல்லேன்னா scattering கிடையாது, blue sky-ம் கிடையாது!"
+    },
+    {
+      "id": "mars_sunset",
+      "scene": "part",
+      "caption": "BLUE SUNSET ON MARS",
+      "node": "planet",
+      "title": "MARS BLUE SUNSET",
+      "facts": [
+        "Atmosphere is thin CO2",
+        "Day sky is butterscotch red",
+        "Sunsets glow bright blue"
+      ],
+      "text": "வேற planets-ல இது தலைகீழா நடக்கும்! Mars planet-ல atmosphere ரொம்ப மெல்லிசா இருக்கு, ஆனா fine iron oxide dust நிறஞ்சு கிடக்கு. அதனால Mars-ல பகல் முழுக்க வானம் rusty orange-ஆ இருக்கும், ஆனா sunset மட்டும் ஆச்சரியமா bright blue color-ல மின்னும்!"
+    },
+    {
+      "id": "summary_steps",
+      "scene": "steps",
+      "caption": "THE FULL MECHANISM",
+      "items": [
+        [
+          "sun",
+          "Sunlight enters atmosphere"
+        ],
+        [
+          "molecule",
+          "Molecules scatter short blue waves"
+        ],
+        [
+          "eye",
+          "Sunsets leave long red waves"
+        ]
+      ],
+      "text": "சுருக்கமா சொன்னா மூணே விஷயம்தான்: Sunlight-ல ஏழு colors இருக்கு, blue light குறுகிய wavelength-னால பகல்ல வானம் முழுக்க சிதறுது, sunset-ல அதிக தூரம் கடந்து வர்ற red light மட்டும் நம்ம கண்ணை வந்து சேருது."
+    },
+    {
+      "id": "sky_recap",
+      "scene": "recap",
+      "caption": "KEY TAKEAWAYS",
+      "items": [
+        [
+          "sun",
+          "Sunlight has all spectrum colors"
+        ],
+        [
+          "molecule",
+          "Air molecules scatter blue 10x"
+        ],
+        [
+          "cloud",
+          "Sunsets leave only red rays"
+        ]
+      ],
+      "text": "அடுத்த முறை நீங்க அண்ணாந்து Blue வானத்தையோ இல்ல Marina beach-ல fiery red sunset-ையோ ரசிக்கும்போது, உங்க கண்ணுக்கு முன்னாடி நடக்குற இந்த Rayleigh scattering physics அற்புதத்தை கண்டிப்பா நினைச்சு பாருங்க!"
+    },
+    {
+      "id": "sky_outro",
+      "scene": "outro",
+      "caption": "SCARF AND BOLTS",
+      "next": [
+        "HOW RAIN FORMS",
+        "HOW MIRAGE WORK",
+        "WHY CLOUDS WHITE",
+        "SPEED OF LIGHT"
+      ],
+      "text": "இந்த science explanation உங்களுக்கு பிடிச்சிருந்தா like பண்ணுங்க, அடுத்த முறை எந்த natural phenomenon பத்தி பாக்கணும்னு comment பண்ணுங்க. Scarf and Bolts-க்கு subscribe பண்ண மறக்காதீங்க!"
+    }
+  ],
+  "voice_speed": 1.0,
+  "format": "world"
+}
