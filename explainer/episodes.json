@@ -396,7 +396,7 @@
       "topic": "How does a fridge make things cold?",
       "angle": "gas loop: compressor, condenser, expansion, evaporator takes heat out; use cycle, particles",
       "status": "todo",
-      "notes": "",
+      "notes": "script: script still has problems: narration is 3099 characters (want 4200-5500); hook: narration must be Tamil script (Tanglish); compressor_mystery: narration must be Tamil script (Tanglish); gas_magic: narration must be Tamil script (Tanglish); cycle_intro: narration must be Tamil script (Tanglish); step",
       "format": "world"
     },
     {
