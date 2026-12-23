@@ -410,7 +410,7 @@
       "topic": "How do rockets reach space?",
       "angle": "thrust vs gravity, stages, orbital speed about 28,000 km/h; use forces, stat, timeline",
       "status": "todo",
-      "notes": "script: gemini-3.8-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+      "notes": "script: gemini-3.6-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
       "format": "world"
     },
     {
