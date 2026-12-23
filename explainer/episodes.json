@@ -395,11 +395,15 @@
       "code": "EX016",
       "topic": "How does a fridge make things cold?",
       "angle": "gas loop: compressor, condenser, expansion, evaporator takes heat out; use cycle, particles",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "format": "world",
       "title": "Fridge எப்படி ஐஸ் ஆக்குது? The Secret Inside!",
-      "script_at": "2026-12-22T23:59:30.063813+00:00"
+      "script_at": "2026-12-22T23:59:30.063813+00:00",
+      "kaggle": "singlesaro/sab-ex016-render",
+      "render_started": "2026-12-23T00:30:01.803166+00:00",
+      "tries": 0,
+      "built_at": "2026-12-23T01:12:43.033328+00:00"
     },
     {
       "code": "EX017",
