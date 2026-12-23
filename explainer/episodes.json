@@ -410,7 +410,7 @@
       "topic": "How do rockets reach space?",
       "angle": "thrust vs gravity, stages, orbital speed about 28,000 km/h; use forces, stat, timeline",
       "status": "todo",
-      "notes": "script: script still has problems: narration is 2862 characters (want 4200-5500); rocket_hook: narration must be Tamil script (Tanglish); rocket_forces: narration must be Tamil script (Tanglish); rocket_thrust: narration must be Tamil script (Tanglish); action_reaction: narration must be Tamil script (Tangl",
+      "notes": "script: script still has problems: narration is 7239 characters (want 4200-5500); rocket_intro: narration must be Tamil script (Tanglish); forces_action: needs text and caption; gravity_fight: needs text and caption; gravity_fight: narration must be Tamil script (Tanglish); fuel_burn: needs text and caption",
       "format": "world"
     },
     {
