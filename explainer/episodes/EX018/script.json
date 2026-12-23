@@ -1,0 +1,164 @@
+{
+  "title": "Engine Braking Explained",
+  "short_title": "Engine Braking",
+  "description": "Bike-ல throttle விட்டதும் engine எப்படி வண்டியை நிறுத்துது? Engine braking science explained in Tamil.\n#EngineBraking #BikeMaintenance #MotorcycleTech #TamilRiders #ScarfAndBolts #BikeSafety",
+  "tags": [
+    "engine braking",
+    "bike engine braking tamil",
+    "how engine brake works",
+    "downshifting bike",
+    "clutch and brake tips",
+    "motorcycle riding technique",
+    "brake fade",
+    "engine compression braking"
+  ],
+  "shorts": [
+    {
+      "name": "Throttle விட்டா Bike ஏன் உடனே Slow ஆகுது?",
+      "description": "Brake பிடிக்காம throttle-ஐ விட்டாலே bike slow ஆகுறதுக்கு பின்னாடி இருக்கிற physics.",
+      "segments": [
+        "eb1_hook",
+        "eb1_throttle",
+        "eb1_intake",
+        "eb1_crank"
+      ]
+    },
+    {
+      "name": "மலையில இறங்கும்போது Brake மட்டும் பிடிக்காதீங்க!",
+      "description": "Downhill riding-ல engine braking ஏன் brake failure வராம காப்பாத்துதுன்னு தெரிஞ்சுக்கோங்க.",
+      "segments": [
+        "eb2_hook",
+        "eb2_compression",
+        "eb2_crank",
+        "eb2_tip"
+      ]
+    },
+    {
+      "name": "Engine Braking பண்ணினா Engine வீணாயிடுமா?",
+      "description": "Engine braking bike engine-ஐ பாதிக்குமா இல்ல brake pad-ஐ காப்பாத்துமா உண்மை என்ன?",
+      "segments": [
+        "eb3_hook",
+        "eb3_myth",
+        "eb3_part",
+        "eb3_tip"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "eb1_hook",
+      "scene": "hook",
+      "caption": "WHY DOES IT SLOW DOWN?",
+      "sub": "ENGINE BRAKING SCIENCE",
+      "text": "Brake பிடிக்காம வெறும் throttle-ஐ விட்டாலே bike வேகமா slow ஆகுதே, அது எப்படி நடக்குது?"
+    },
+    {
+      "id": "eb1_throttle",
+      "scene": "throttle",
+      "caption": "THROTTLE SHUT",
+      "text": "நீங்க accelerator-ஐ விடும்போது throttle valve உடனே மூடிடும். இதனால engine உள்ள போக வேண்டிய air flow மொத்தமா நின்னுடும்."
+    },
+    {
+      "id": "eb1_intake",
+      "scene": "intake",
+      "caption": "VACUUM RESISTANCE",
+      "facts": [
+        "THROTTLE CLOSED",
+        "AIR BLOCKED",
+        "VACUUM DRAG"
+      ],
+      "text": "இப்போ piston கீழ இறங்கும்போது air கிடைக்காம cylinder உள்ள பயங்கர vacuum உருவாகும். ஒரு syringe-ஐ அடைச்சிட்டு இழுத்தா வர resistance மாதிரி இது தடுக்கும்."
+    },
+    {
+      "id": "eb1_crank",
+      "scene": "crank",
+      "caption": "WHEEL SLOWS DOWN",
+      "text": "இந்த vacuum மற்றும் air compression piston-ஐ தடுத்து wheel சுழற்சியை மெதுவாக்கும். இதனாலதான் brake பிடிக்காமலே bike smooth-ஆ slow ஆகுது."
+    },
+    {
+      "id": "eb2_hook",
+      "scene": "hook",
+      "caption": "DOWNHILL RIDING RISK",
+      "sub": "AVOID BRAKE FAILURE",
+      "text": "நீளமான மலைப்பாதையில இறங்கும்போது வெறும் brake-ஐ மட்டுமே பிடிச்சா brake fail ஆக வாய்ப்பிருக்கு தெரியுமா?"
+    },
+    {
+      "id": "eb2_compression",
+      "scene": "compression",
+      "caption": "COMPRESSION DRAG",
+      "facts": [
+        "THROTTLE CLOSED",
+        "AIR COMPRESSED",
+        "ENGINE RESISTANCE"
+      ],
+      "text": "மலை இறக்கத்துல throttle-ஐ மூடும்போது cylinder உள்ள நடக்கிற air compression வண்டியோட வேகத்தை இயற்கை பிரேக் மாதிரி கட்டுப்படுத்தும்."
+    },
+    {
+      "id": "eb2_crank",
+      "scene": "crank",
+      "caption": "LOWER GEAR CONTROL",
+      "text": "இங்கே lower gear-க்கு downshift பண்ணினா wheel சுழற்சி crankshaft வழியா engine-க்கு கடத்தப்பட்டு வேகம் உடனே குறையும்."
+    },
+    {
+      "id": "eb2_tip",
+      "scene": "tip",
+      "caption": "SAFE MOUNTAIN RIDING",
+      "icon": "warn",
+      "facts": [
+        "USE LOWER GEAR",
+        "ENGINE BRAKE FIRST",
+        "PREVENT OVERHEATING"
+      ],
+      "text": "இதனால brake pad சூடாகி fade ஆகுற ஆபத்து தப்பிக்கும். மலைப்பாதையில லோயர் gear engine braking-தான் சரியான பாதுகாப்பான வழி!"
+    },
+    {
+      "id": "eb3_hook",
+      "scene": "hook",
+      "caption": "ENGINE BRAKING MYTH",
+      "sub": "DOES IT HURT ENGINE?",
+      "text": "Engine braking அடிக்கடி பண்ணினா engine சீக்கிரம் தேஞ்சு பாழாயிடும்னு சொல்றது உண்மையா?"
+    },
+    {
+      "id": "eb3_myth",
+      "scene": "myth",
+      "caption": "SAFE FOR ENGINE",
+      "myth": "ENGINE BRAKE DAMAGES PISTON",
+      "fact_caption": "100 PERCENT SAFE",
+      "myth_visual": "plain",
+      "facts": [
+        "DESIGNED FOR REVERSE LOAD",
+        "NO PISTON DAMAGE",
+        "SAVES BRAKE PADS"
+      ],
+      "action": "DOWNSHIFT SMOOTHLY",
+      "text": "இது முற்றிலும் தப்பு. 4-stroke bike engine-கள் இந்த reverse load-ஐ தாங்குற வகையிலதான் வலிமையா design செய்யப்பட்டிருக்கு."
+    },
+    {
+      "id": "eb3_part",
+      "scene": "part",
+      "part": "piston",
+      "caption": "AIR CUSHION DRAG",
+      "title": "PISTON MOVEMENT",
+      "facts": [
+        "NO FUEL BURNING",
+        "AIR RESISTANCE",
+        "SAFE MECHANICAL DRAG"
+      ],
+      "text": "Throttle மூடும்போது fuel injection நின்னுடும். வெறும் காற்று மட்டும்தான் piston-க்கு எதிர்ப்பா செயல்படுது. இதனால engine-க்கு எந்த சேதமும் வராது."
+    },
+    {
+      "id": "eb3_tip",
+      "scene": "tip",
+      "caption": "SMOOTH DOWNSHIFTING",
+      "icon": "wrench",
+      "facts": [
+        "MATCH YOUR REVS",
+        "AVOID HIGH RPM JUMP",
+        "SAVE CLUTCH PLATES"
+      ],
+      "text": "ஆனா 5th gear-ல இருந்து திடீர்னு 1st gear-க்கு போட்டு RPM redline ஆகாம பாத்துக்கணும். Proper-ஆ downshift பண்ணினா engine braking முற்றிலும் பாதுகாப்பானது!"
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true
+}

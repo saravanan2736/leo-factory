@@ -388,7 +388,7 @@
       "script_at": "2026-12-22T17:48:33.619359+00:00",
       "kaggle": "singlesaro/sab-ex015-render",
       "render_started": "2026-12-22T18:03:00.068498+00:00",
-      "tries": 0,
+      "tries": 1,
       "built_at": "2026-12-22T18:41:55.370790+00:00"
     },
     {
@@ -402,7 +402,7 @@
       "script_at": "2026-12-22T23:59:30.063813+00:00",
       "kaggle": "singlesaro/sab-ex016-render",
       "render_started": "2026-12-23T00:30:01.803166+00:00",
-      "tries": 0,
+      "tries": 1,
       "built_at": "2026-12-23T01:12:43.033328+00:00"
     },
     {
@@ -416,15 +416,17 @@
       "script_at": "2026-12-23T08:00:00+00:00",
       "kaggle": "singlesaro/sab-ex017-render",
       "render_started": "2026-12-23T14:50:52.243406+00:00",
-      "tries": 0,
+      "tries": 1,
       "built_at": "2026-12-23T15:23:42.974351+00:00"
     },
     {
       "code": "EX018",
       "topic": "Engine braking explained",
       "angle": "closing the throttle, compression slowing the bike, downshifting; when to use it",
-      "status": "todo",
-      "notes": ""
+      "status": "building",
+      "notes": "",
+      "title": "Engine Braking Explained",
+      "script_at": "2026-12-23T17:27:26.164636+00:00"
     },
     {
       "code": "EX019",
