@@ -414,5 +414,6 @@
     }
   ],
   "voice_speed": 1.0,
-  "format": "world"
+  "format": "world",
+  "shorts_only": true
 }

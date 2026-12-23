@@ -1,7 +1,7 @@
 """Render an episode on a free Kaggle CPU notebook, so GitHub only spends minutes on the quick steps.
 
   start(code, script_path, voice_dir) → uploads code + script + voice as a private Kaggle dataset,
-                                        starts a private notebook that renders the long video and Shorts
+                                        starts a private notebook that renders the Shorts (and the long video, if any)
   status(kernel)                      → running | complete | error | unknown
   download(kernel, dest)              → the finished mp4 files (plus check.json)
 
@@ -40,7 +40,7 @@ if pics:   # AI pictures first, on the GPU
                    check=True)
     r = subprocess.run([sys.executable, "images.py", "script.json", str(work / "img")], cwd=work)
     print(f"pictures: exit {r.returncode}, {(time.time() - t0) / 60:.1f} min", flush=True)
-jobs = [("long.mp4", [])] + [(f"short_{i}.mp4", ["--short", ",".join(s["segments"])])
+jobs = ([] if script.get("shorts_only") else [("long.mp4", [])]) + [(f"short_{i}.mp4", ["--short", ",".join(s["segments"])])
                              for i, s in enumerate(script.get("shorts", []), 1)]
 cpus = os.cpu_count() or 4
 print("cpus:", cpus, "jobs:", [j[0] for j in jobs], flush=True)

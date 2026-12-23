@@ -316,5 +316,6 @@
     }
   ],
   "voice_speed": 1.0,
-  "format": "pc"
+  "format": "pc",
+  "shorts_only": true
 }

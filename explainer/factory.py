@@ -9,7 +9,7 @@ Runs on GitHub Actions; the laptop can be off. You only check the finished video
   4_published/   archive
 
     python explainer/factory.py tick            # every few hours: check Drive, write the next script
-    python explainer/factory.py build EX002     # voice + long video + Shorts → Drive 1_review
+    python explainer/factory.py build EX002     # voice + 3 Shorts → Drive 1_review
     python explainer/factory.py status
 """
 import json
@@ -33,6 +33,7 @@ WORK = ROOT / "work" / "explainer"
 CONFIG = {
     "remote": "gdrive:ScarfAndBolts",
     "voice": "Puck",
+    "long_video": False,            # Shorts only: the long videos got no views (True = also a 5-minute video)
     "hours_between_scripts": 6,     # a new episode every 6 hours (YouTube allows ~6 uploads/day; extra approved videos upload the next day)
     "render_on": "kaggle",          # kaggle = free Kaggle notebook; github = render inside the build job
     "max_open": 6,                  # episodes in progress at once (script or video waiting for you)
@@ -42,7 +43,7 @@ CONFIG = {
 }
 README_VIDEO = """NEW VIDEOS: {title}
 
-long.mp4 = the full video, short_*.mp4 = the Shorts.  check.json = word check of the narration.
+short_*.mp4 = the Shorts.  check.json = word check of the narration.
   Good?  Move this whole folder to 2_approved  → uploaded to YouTube ({privacy}).
   Not good?  Move it to 3_rejected with a note.txt (what's wrong) → script rewritten, videos re-made.
 """
@@ -128,7 +129,9 @@ def find(e, kind):
 # ------------------------------------------------------------------ steps
 def write_script(e, note=""):
     """engine episodes use the hand-drawn engine scenes; "pics" episodes (any topic) use AI pictures."""
-    if e.get("format") == "pics":
+    if not CONFIG["long_video"]:
+        import shorts_writer as writer
+    elif e.get("format") == "pics":
         import pics_writer as writer
     elif e.get("format") == "pc":
         import pc_writer as writer
@@ -137,7 +140,8 @@ def write_script(e, note=""):
     else:
         import writer
     log(f"{e['code']}: writing {e.get('format', 'engine')} script for '{e['topic']}'")
-    s = writer.write(e["topic"], e.get("angle", ""), note)
+    args = (e["topic"], e.get("angle", ""), note)
+    s = writer.write(*args) if CONFIG["long_video"] else writer.write(e.get("format", "engine"), *args)
     d = EPISODES / e["code"]
     d.mkdir(parents=True, exist_ok=True)
     (d / "script.json").write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -167,8 +171,8 @@ def _render_here(code, voice, out):
     script = json.loads((d / "script.json").read_text(encoding="utf-8"))
     py = sys.executable
     rend = str(HERE / {"pc": "pc.py", "world": "world.py"}.get(script.get("format"), "engine_long.py"))
-    subprocess.run([py, rend, str(d / "script.json"), str(voice), str(out / "long.mp4")],
-                   check=True, cwd=HERE)
+    if not script.get("shorts_only"):
+        subprocess.run([py, rend, str(d / "script.json"), str(voice), str(out / "long.mp4")], check=True, cwd=HERE)
     for i, sh in enumerate(script.get("shorts", []), 1):
         subprocess.run([py, rend, str(d / "script.json"), str(voice),
                         str(out / f"short_{i}.mp4"), "--short", ",".join(sh["segments"])], check=True, cwd=HERE)
@@ -233,8 +237,12 @@ def collect(e):
     import kaggle_render
     out = kaggle_render.download(e["kaggle"], WORK / e["code"] / "out")
     done = json.loads((out / "done.json").read_text()) if (out / "done.json").exists() else {}
-    if not (out / "long.mp4").exists():
-        raise RuntimeError(f"Kaggle render has no long.mp4: {done}")
+    script = json.loads((EPISODES / e["code"] / "script.json").read_text(encoding="utf-8"))
+    want = [] if script.get("shorts_only") else ["long.mp4"]
+    want += [f"short_{i}.mp4" for i in range(1, len(script.get("shorts", [])) + 1)]
+    missing = [f for f in want if not (out / f).exists()]
+    if missing:
+        raise RuntimeError(f"Kaggle render is missing {missing}: {done}")
     log(f"{e['code']}: Kaggle render took {done.get('minutes')} min: {done.get('results')}")
     finish(e, out)
 
@@ -265,11 +273,14 @@ def hashtags(script, short=False):
     return out[:15]
 
 
-def description(script, short_name=None):
-    text = re.sub(r"(\s*#\w+)+\s*$", "", script.get("description", "")).strip()
-    if short_name:
-        text = f"{short_name} | Full video on the channel: {script['title']}"
-    return text + "\n\n" + " ".join(hashtags(script, bool(short_name)))
+def description(script, short=None):
+    strip = lambda s: re.sub(r"(\s*#\w+)+\s*$", "", s or "").strip()   # noqa: E731
+    text = strip(script.get("description"))
+    if short and script.get("shorts_only"):
+        text = f"{short['name']}\n{strip(short.get('description')) or text}"
+    elif short:
+        text = f"{short['name']} | Full video on the channel: {script['title']}"
+    return text + "\n\n" + " ".join(hashtags(script, bool(short)))
 
 
 def keywords(script):
@@ -291,14 +302,17 @@ def finish(e, out):
     for f in list(out.iterdir()):
         if f.suffix in (".log",) or f.name in ("done.json",) or f.name.endswith(".timeline.json"):
             f.unlink()
-    meta = {"long": {"title": script["title"], "description": description(script), "tags": keywords(script)},
-            "shorts": [{"file": f"short_{i}.mp4", "title": f"{sh['name']} #shorts",
-                        "description": description(script, sh["name"]), "tags": keywords(script)}
+    meta = {"shorts": [{"file": f"short_{i}.mp4", "title": f"{sh['name']} #shorts",
+                        "description": description(script, sh), "tags": keywords(script)}
                        for i, sh in enumerate(script.get("shorts", []), 1) if (out / f"short_{i}.mp4").exists()]}
+    if (out / "long.mp4").exists():
+        meta["long"] = {"title": script["title"], "description": description(script), "tags": keywords(script)}
     (out / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     shutil.copy(d / "SCRIPT.md", out)
     (out / "README.txt").write_text(README_VIDEO.format(title=script["title"], privacy=CONFIG["youtube"]["privacy"]),
                                     encoding="utf-8")
+    if folder(e, "Video") in drive_dirs("1_review"):   # an older build of this episode: replace it completely
+        rclone("purge", dpath(f"1_review/{folder(e, 'Video')}"), check=False)
     drive_up(out, f"1_review/{folder(e, 'Video')}")
     e.update(status="video_review", notes="", tries=0, built_at=now().isoformat())
     log(f"{code}: videos ready for review → Drive 1_review/{folder(e, 'Video')}")
@@ -323,7 +337,7 @@ def publish(e):
     meta = json.loads((tmp / "metadata.json").read_text(encoding="utf-8"))
     done = e.setdefault("youtube", {})
     cfg = {"youtube": CONFIG["youtube"]}
-    if "long" not in done:
+    if CONFIG["long_video"] and "long" in meta and "long" not in done:
         done["long"] = youtube.upload(tmp / "long.mp4", meta["long"], cfg)
     for sh in meta["shorts"]:
         if sh["file"] not in done:
@@ -425,7 +439,8 @@ def tick():
     due = not last or now() - datetime.fromisoformat(last) >= timedelta(hours=CONFIG["hours_between_scripts"],
                                                                        minutes=-30)  # hourly checks; small slack so GitHub start delays do not skip a day
     nxt = next((e for e in st["episodes"] if e["status"] == "todo"), None)
-    quota_wait = any(e.get("retry_after") or e["code"] in to_build for e in open_ if e["status"] == "building")
+    quota_wait = any(e.get("retry_after") or (e["code"] in to_build and "quota" in e.get("notes", ""))
+                     for e in open_ if e["status"] == "building")
     if nxt and due and len(open_) < CONFIG["max_open"] and not quota_wait:   # one voice at a time when quota is short
         try:
             write_script(nxt)

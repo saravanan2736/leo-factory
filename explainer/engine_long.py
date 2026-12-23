@@ -1494,12 +1494,12 @@ def draw_frame(c, layer, tl, t, ev, st):
         scene_outro(c, x)
     c.restore()
     brand(c)
-    if PORTRAIT and t > tl.total - 2.3:  # Shorts end tag pointing to the full video
+    if PORTRAIT and t > tl.total - 2.3:  # Shorts end tag
         a = clamp01((t - (tl.total - 2.3)) / 0.25)
         c.set_source_rgba(0.01, 0.015, 0.025, 0.8 * a); c.paint()
         es.bolt_icon(c, es.MIDX, 760, 56, ACCENT, a)
-        text_center(c, "FULL VIDEO", es.MIDX, 900, 84, WHITE, a, shadow=True)
-        text_center(c, "on Scarf and Bolts", es.MIDX, 990, 46, SOFT, a, bold=False)
+        text_center(c, "SUBSCRIBE", es.MIDX, 900, 84, WHITE, a, shadow=True)
+        text_center(c, "Scarf and Bolts", es.MIDX, 990, 46, SOFT, a, bold=False)
         text_fit(c, tl.title, es.MIDX, 1070, 40, 800, ACCENT, a)
         ev.once(("endtag", 0), "pop")
     if sc not in ("hook",):
