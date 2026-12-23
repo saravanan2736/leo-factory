@@ -409,9 +409,11 @@
       "code": "EX017",
       "topic": "How do rockets reach space?",
       "angle": "thrust vs gravity, stages, orbital speed about 28,000 km/h; use forces, stat, timeline",
-      "status": "todo",
-      "notes": "script: 'text'",
-      "format": "world"
+      "status": "building",
+      "notes": "",
+      "format": "world",
+      "title": "How Do Rockets Reach Space? 28,000 km/h Science Explained",
+      "script_at": "2026-12-23T14:34:09.957885+00:00"
     },
     {
       "code": "EX018",

@@ -1,0 +1,418 @@
+{
+  "title": "How Do Rockets Reach Space? 28,000 km/h Science Explained",
+  "short_title": "How Rockets Reach Space",
+  "topic": "Rocket Dynamics and Orbital Velocity",
+  "description": "How do heavy rockets escape Earth gravity and reach space? We break down Newton third law, staging, gravity turn, and orbital speed of 28000 km/h in simple Tanglish.\n\n#RocketScience #Space #ISRO #Physics #ScarfAndBolts #TanglishScience #HowItWorks",
+  "tags": [
+    "rocket science",
+    "how rockets work",
+    "orbital velocity",
+    "gravity turn",
+    "rocket staging",
+    "space exploration",
+    "isro",
+    "scarf and bolts",
+    "tanglish science",
+    "physics explained"
+  ],
+  "shorts": [
+    {
+      "name": "Why Rockets Drop Parts in Space",
+      "segments": [
+        "thrust_action",
+        "fuel_problem",
+        "staging_solution"
+      ]
+    },
+    {
+      "name": "Why Rockets Fly Sideways",
+      "segments": [
+        "gravity_turn",
+        "speed_requirement",
+        "acceleration_gauge"
+      ]
+    },
+    {
+      "name": "The Zero Gravity Myth Explained",
+      "segments": [
+        "what_is_orbit",
+        "falling_analogy",
+        "gravity_myth"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "hook",
+      "scene": "hook",
+      "caption": "HOW ROCKETS REACH SPACE",
+      "sub": "It is not just flying straight up",
+      "nodes": [
+        "rocket",
+        "earth",
+        "fire",
+        "satellite",
+        "clock"
+      ],
+      "text": "ஒரு rocket வானத்துல straight-ஆ மேல போய் space-அ reach பண்ணிடும்னு நினைக்கிறீங்களா? ஆனா உண்மை என்னன்னா, straight-ஆ மேல மட்டுமே போனா அந்த rocket கண்டிப்பா திரும்ப கீழ விழுந்திடும்! space-க்கு போறதுக்கு வெறும் உயரம் மட்டும் போதாது, வேற ஒரு முக்கியமான விஷயம் வேணும். அது என்னன்னு பாக்கலாமா?"
+    },
+    {
+      "id": "thrust_action",
+      "scene": "forces",
+      "node": "rocket",
+      "forces": [
+        {
+          "dir": "down",
+          "label": "HOT GAS EXHAUST",
+          "size": 0.9
+        },
+        {
+          "dir": "up",
+          "label": "UPWARD THRUST",
+          "size": 0.9
+        }
+      ],
+      "motion": "up",
+      "sub": "Newton third law of motion",
+      "caption": "ACTION AND REACTION",
+      "text": "rocket முதல்ல எப்படி மேல கிளம்புது? Newton-ஓட third law தான் இதோட அடிப்படை! rocket engine பயங்கரமான சூடான gas-அ கீழ அதிக pressure-ல தள்ளுது. அந்த gas கீழ தள்ளுற அதே force, rocket-அ ஈக்குவலா மேல தூக்குது. நம்ம தீபாவளி rocket வெடிக்கும் போது நடக்குற அதே science தான் இங்கேயும்!"
+    },
+    {
+      "id": "fuel_problem",
+      "scene": "bars",
+      "items": [
+        {
+          "label": "FUEL MASS",
+          "value": 90,
+          "unit": "%"
+        },
+        {
+          "label": "ROCKET STRUCTURE",
+          "value": 6,
+          "unit": "%"
+        },
+        {
+          "label": "PAYLOAD",
+          "value": 4,
+          "unit": "%"
+        }
+      ],
+      "note": "Typical mass breakdown of a rocket",
+      "caption": "THE FUEL WEIGHT PROBLEM",
+      "text": "ஆனா இதுல ஒரு பெரிய பிரச்சனை இருக்கு! ஒரு rocket launch ஆகும்போது அதோட மொத்த weight-ல 90% வெறும் fuel தானாம்! வெறும் 4% weight தான் நாம space-க்கு அனுப்ப போற satellite அல்லது astronauts. அதாவது fuel-அ தூக்குறதுக்கே அதிக fuel தேவைப்படுது!"
+    },
+    {
+      "id": "staging_solution",
+      "scene": "compare",
+      "left": {
+        "node": "car",
+        "title": "SINGLE STRUCTURE",
+        "facts": [
+          "Carries dead weight tank",
+          "Heavy engine stays on",
+          "Inefficient for space"
+        ]
+      },
+      "right": {
+        "node": "rocket",
+        "title": "STAGED ROCKET",
+        "facts": [
+          "Drops empty tanks",
+          "Gets lighter continuously",
+          "Maximum efficiency"
+        ]
+      },
+      "verdict": "Dropping empty weight is mandatory",
+      "caption": "CAR VS ROCKET DESIGN",
+      "text": "நம்ம car அல்லது bike-ல tank காலி ஆனாலும் அந்த empty tank-அ நாம கூடவே தான் தூக்கிட்டு போவோம். ஆனா rocket-ல அப்படி பண்ணா space-அ reach பண்ணவே முடியாது. அதனால தான் rocket engineers staging அப்படிங்கிற ஒரு சுவாரஸ்யமான technique-அ பயன்படுத்துறாங்க!"
+    },
+    {
+      "id": "stage_one_burn",
+      "scene": "steps",
+      "items": [
+        [
+          "engine",
+          "STAGE 1 IGNITION AND LIFT"
+        ],
+        [
+          "fuel",
+          "EMPTY TANK DETACHMENT"
+        ],
+        [
+          "rocket",
+          "STAGE 2 VACUUM IGNITION"
+        ]
+      ],
+      "caption": "STAGING PROCESS EXPLAINED",
+      "text": "rocket-அ பல parts-ஆ பிரிச்சு வச்சிருப்பாங்க. கீழ இருக்குற first stage rocket-அ பூமி ஈர்ப்பு விசையில இருந்து மேல தூக்கும். fuel காலி ஆனதும், அந்த பெரிய empty tank அப்புறம் heavy engines கழண்டு கீழ கடல்ல விழுந்திடும். இப்போ rocket ரொம்ப weight less ஆயிடும்!"
+    },
+    {
+      "id": "air_drag",
+      "scene": "forces",
+      "node": "rocket",
+      "forces": [
+        {
+          "dir": "up",
+          "label": "THRUST",
+          "size": 0.9
+        },
+        {
+          "dir": "down",
+          "label": "AIR DRAG",
+          "size": 0.8
+        },
+        {
+          "dir": "down",
+          "label": "GRAVITY",
+          "size": 0.7
+        }
+      ],
+      "motion": "up",
+      "sub": "Atmospheric resistance forces",
+      "caption": "FIGHTING AIR DRAG",
+      "text": "கீழ இருக்குற காற்று மண்டலத்துல air resistance ரொம்ப அதிகமா இருக்கும். வேகமா பைக் ஓட்டும் போது காத்து மூஞ்சில பலமா அடிக்கும்ல? அதே மாதிரி 1000 km/h வேகத்துல மேல போற rocket மேல காற்று பயங்கர friction கொடுக்கும். இத தாண்டறது பெரிய சவால்!"
+    },
+    {
+      "id": "atmosphere_layers",
+      "scene": "layers",
+      "layers": [
+        {
+          "label": "EXOSPHERE",
+          "note": "Space vacuum begins here"
+        },
+        {
+          "label": "THERMOSPHERE",
+          "note": "Low Earth Orbit zone"
+        },
+        {
+          "label": "MESOSPHERE",
+          "note": "Air becomes extremely thin"
+        },
+        {
+          "label": "STRATOSPHERE",
+          "note": "Commercial jets limit"
+        },
+        {
+          "label": "TROPOSPHERE",
+          "note": "Thick weather air layer"
+        }
+      ],
+      "caption": "LEAVING THE ATMOSPHERE",
+      "text": "பூமியில இருந்து மேல போக போக காற்று மெல்ல மெல்ல குறைய ஆரம்பிக்கும். 100 km உயரத்தை தாண்டும் போது வளிமண்டலம் முடிஞ்சு Kármán line அப்படிங்கிற வான்வெளி எல்லை வரும். இங்க காத்தே இருக்காது, ஃபுல் vacuum தான்!"
+    },
+    {
+      "id": "gravity_turn",
+      "scene": "flow",
+      "nodes": [
+        "rocket",
+        "cloud",
+        "earth",
+        "satellite"
+      ],
+      "labels": [
+        "VERTICAL LAUNCH",
+        "ATMOSPHERE EXIT",
+        "GRAVITY TURN",
+        "HORIZONTAL SPEED"
+      ],
+      "sub": "Trajectory changes to curve",
+      "caption": "THE GRAVITY TURN",
+      "text": "ஆனா இதுல ஒரு twist இருக்கு! rocket மேல கிளம்பும் போது மட்டும் தான் straight-ஆ போகும். தடிமனான காற்றை தாண்டியதும், rocket மெல்ல சாஞ்சு sideways-ல வளைய ஆரம்பிக்கும். இதுக்கு பேரு தான் gravity turn! ஏன்னா space-க்கு போக உயரம் மட்டும் போதாது, கிடைமட்ட வேகம் தான் ரொம்ப முக்கியம்."
+    },
+    {
+      "id": "speed_requirement",
+      "scene": "stat",
+      "stat": "28,000 km/h",
+      "sub": "Speed needed for orbit",
+      "facts": [
+        "7.8 kilometers per second",
+        "22 times speed of sound",
+        "Prevents falling back to Earth"
+      ],
+      "caption": "THE MAGIC ORBITAL SPEED",
+      "text": "space-ல மிதக்க என்ன speed வேணும் தெரியுமா? 28,000 km/h! அதாவது ஒரு second-க்கு 8 km தூரம் போகணும்! நம்ம சென்னை Express ரயில விட 200 மடங்கு அதிகமான வேகம்! இந்த வேகம் இருந்தா தான் rocket பூமி மேல திரும்ப விழுந்துடாம orbit-ல நிலைச்சு நிக்கும்."
+    },
+    {
+      "id": "acceleration_gauge",
+      "scene": "gauge",
+      "value": 28000,
+      "min": 0,
+      "max": 30000,
+      "unit": "km/h",
+      "label": "ORBITAL VELOCITY",
+      "sub": "Speed builds up in vacuum",
+      "caption": "ACCELERATING IN VACUUM",
+      "text": "second stage engine வான்வெளியில பற்ற வைக்கும் போது, வேகம் 0-ல இருந்து 28,000 km/h வரைக்கும் வேகமா அதிகரிக்கும். காற்று இல்லாத space vacuum-ல எதிர்த்து நிக்க காத்து இல்லாததால சுலபமா இந்த பிரம்மாண்டமான வேகத்தை அடையும்!"
+    },
+    {
+      "id": "what_is_orbit",
+      "scene": "orbit",
+      "center": "earth",
+      "center_label": "EARTH",
+      "bodies": [
+        {
+          "node": "satellite",
+          "label": "SATELLITE",
+          "speed": 1.2
+        },
+        {
+          "node": "rocket",
+          "label": "UPPER STAGE",
+          "speed": 1.0
+        }
+      ],
+      "sub": "Curving around Earth at high speed",
+      "caption": "HOW ORBIT REALLY WORKS",
+      "text": "orbit-ல இருக்குற satellite உண்மையில் பூமியை நோக்கி தொடர்ந்து விழுந்துட்டே தான் இருக்கு! ஆனா அதோட horizontal speed ரொம்ப அதிகமா இருக்கறதால, பூமி வளையும் அதே அளவுக்கு அதுவும் வளைஞ்சு விழுறதுனால பூமி மேல மோதாம சுத்திட்டே இருக்கு!"
+    },
+    {
+      "id": "falling_analogy",
+      "scene": "cycle",
+      "steps": [
+        {
+          "node": "rocket",
+          "label": "HIGH FORWARD SPEED"
+        },
+        {
+          "node": "earth",
+          "label": "GRAVITY PULLS DOWN"
+        },
+        {
+          "node": "planet",
+          "label": "EARTH CURVES AWAY"
+        },
+        {
+          "node": "satellite",
+          "label": "PERPETUAL FREEFALL"
+        }
+      ],
+      "center": "ORBIT",
+      "sub": "Continuous curve matching Earth",
+      "caption": "FALLING AROUND THE EARTH",
+      "text": "நீங்க ஒரு கல்லை வேகமா தூக்கி எறிஞ்சா கொஞ்ச தூரத்துல கீழ விழும். இன்னும் வேகமா எறிஞ்சா இன்னும் தள்ளி விழும். அதே கல்லை 28,000 km/h வேகத்துல எறிஞ்சா? அது கீழ விழும் போது பூமியோட தரை வளைஞ்சு போயிட்டே இருக்கும்! கல் தரையை தொடவே தொடாது!"
+    },
+    {
+      "id": "gravity_myth",
+      "scene": "myth",
+      "myth": "There is zero gravity in space",
+      "fact_caption": "GRAVITY STILL EXISTS",
+      "node": "earth",
+      "facts": [
+        "90% gravity still present in LEO",
+        "Astronauts are in continuous fall",
+        "Weightlessness is an illusion"
+      ],
+      "caption": "BUSTING ZERO GRAVITY MYTH",
+      "text": "space-ல gravity-யே இருக்காதுனு நிறைய பேர் நினைக்குறாங்க. ஆனா அது முற்றிலும் தப்பு! 400 km உயரத்தில் இருக்குற Space Station-ல கூட பூமியோட 90% gravity இருக்கும். அவங்க மிதக்குறதுக்கு காரணம் gravity இல்லாதது இல்லை, அவங்க தொடர்ந்து freefall-ல விழுந்துட்டே இருக்குறது தான்!"
+    },
+    {
+      "id": "space_vacuum",
+      "scene": "part",
+      "node": "engine",
+      "title": "VACUUM NOZZLE DESIGN",
+      "facts": [
+        "Much larger engine bell",
+        "Allows full gas expansion",
+        "Maximum thrust in space"
+      ],
+      "caption": "VACUUM ENGINE DESIGN",
+      "text": "space-ல இயங்குற second stage engine பாக்கவே வித்தியாசமா இருக்கும். காற்று இல்லாத vacuum சூழ்நிலையில எக்ஸாஸ்ட் expansion அதிகமா இருக்கும் என்பதால் இதோட nozzle ரொம்ப பெருசா வடிவம் அமைக்கப்பட்டிருக்கும்."
+    },
+    {
+      "id": "satellite_deploy",
+      "scene": "flow",
+      "nodes": [
+        "rocket",
+        "satellite",
+        "solar",
+        "wifi"
+      ],
+      "labels": [
+        "FAIRING SEPARATION",
+        "SATELLITE RELEASE",
+        "PANELS DEPLOY",
+        "SIGNAL TO EARTH"
+      ],
+      "sub": "Payload enters mission orbit",
+      "caption": "DEPLOYING THE PAYLOAD",
+      "text": "சரியான orbit மற்றும் வேகத்தை அடைந்ததும், rocket-ஓட முனையில இருக்குற protective nose cone விலகும். உள்ளே இருக்குற satellite மெல்ல வெளிவந்து அதோட solar panels-அ விரிக்கும். உடனே பூமிக்கு முதல் signal-அ அனுப்ப ஆரம்பிக்கும்."
+    },
+    {
+      "id": "history_milestone",
+      "scene": "timeline",
+      "points": [
+        {
+          "year": "1957",
+          "label": "Sputnik 1 First Orbit"
+        },
+        {
+          "year": "1961",
+          "label": "Yuri Gagarin Spaceflight"
+        },
+        {
+          "year": "1969",
+          "label": "Apollo 11 Moon Landing"
+        },
+        {
+          "year": "2015",
+          "label": "First Reusable Rocket"
+        }
+      ],
+      "sub": "Evolution of rocket technology",
+      "caption": "SPACEFLIGHT HISTORY",
+      "text": "1957-ல Sputnik மூலமா மனிதன் முதன்முதல்ல space-க்கு செயற்கைகோள் அனுப்பினான். 1961-ல மனிதன் நேர்ல போனான். 2015-ல Falcon 9 rocket பூமிக்கே திரும்ப வந்து லேண்ட் ஆச்சு. rocket technology எவ்வளவோ வளர்ந்துடுச்சு!"
+    },
+    {
+      "id": "equator_boost",
+      "scene": "tip",
+      "node": "earth",
+      "icon": "wrench",
+      "title": "EQUATOR SPIN BOOST",
+      "facts": [
+        "Earth rotates at 1650 km/h at equator",
+        "Launches get free speed boost",
+        "Saves tons of rocket fuel"
+      ],
+      "caption": "WHY LAUNCH NEAR EQUATOR",
+      "text": "rocket-அ ஏன் எப்போவும் equator பக்கத்துல இருந்து கிழக்கு நோக்கி லான்ச் பண்றாங்க தெரியுமா? ஏன்னா பூமி தன்னோட அச்சில சுழலும் போது equator பகுதி மணிக்கு 1650 km வேகத்துல சுத்துது. அங்க இருந்து லான்ச் பண்ணா rocket-க்கு இலவசமா ஒரு speed boost கிடைக்கும்!"
+    },
+    {
+      "id": "summary_recap",
+      "scene": "recap",
+      "items": [
+        [
+          "engine",
+          "Action reaction gives upward thrust"
+        ],
+        [
+          "fuel",
+          "Staging drops heavy empty weight"
+        ],
+        [
+          "rocket",
+          "Gravity turn gives horizontal speed"
+        ],
+        [
+          "orbit",
+          "28000 kmh speed keeps it in orbit"
+        ]
+      ],
+      "caption": "RECAP OF ROCKET SCIENCE",
+      "text": "இன்னைக்கு நாம என்ன பார்த்தோம்? Newton third law மேல தூக்குது, staging weight-அ குறைக்குது, gravity turn கிடைமட்ட வேகம் தருது, 28,000 km/h வேகம் நம்மள space orbit-ல நிலைநிறுத்துது!"
+    },
+    {
+      "id": "outro_call",
+      "scene": "outro",
+      "caption": "SUBSCRIBE FOR MORE SCIENCE",
+      "next": [
+        "ISRO ROCKETS",
+        "SATELLITE ORBIT",
+        "BLACK HOLES",
+        "MOON LANDING"
+      ],
+      "text": "இந்த video உங்களுக்கு பிடிச்சிருந்தா Scarf and Bolts channel-க்கு subscribe பண்ணுங்க! அடுத்ததா ISRO-வோட Chandrayaan பத்தி பார்க்கலாமா இல்ல Satellite எப்படி இயங்குதுன்னு பார்க்கலாமா? Comment-ல சொல்லுங்க!"
+    }
+  ],
+  "voice_speed": 1.0,
+  "format": "world"
+}
