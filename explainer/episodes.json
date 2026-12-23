@@ -410,7 +410,7 @@
       "topic": "How do rockets reach space?",
       "angle": "thrust vs gravity, stages, orbital speed about 28,000 km/h; use forces, stat, timeline",
       "status": "todo",
-      "notes": "script: script still has problems: straight_up_myth: needs text and caption; gravity_pull: needs text and caption; action_reaction: needs text and caption; fuel_problem: needs text and caption; layers_atmosphere: needs text and caption; why_stages: needs text and caption; stage_separation: needs text and ca",
+      "notes": "script: 'text'",
       "format": "world"
     },
     {
