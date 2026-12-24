@@ -1,0 +1,185 @@
+{
+  "title": "Binary Code 0 and 1 Explained",
+  "short_title": "Binary Code",
+  "description": "Learn how computers count, process letters, and work using only 0 and 1 binary code.\n#computer #binary #tech #sciarandbolts #programming #explained #tamil #technology",
+  "tags": [
+    "binary code",
+    "how computers work",
+    "binary Tamil",
+    "bits and bytes",
+    "computer science",
+    "computer hardware",
+    "tech explained Tamil",
+    "CPU binary"
+  ],
+  "shorts": [
+    {
+      "name": "How Computers Count With 0 and 1 Only",
+      "description": "Discover how billions of micro switches use binary code to calculate huge numbers.",
+      "segments": [
+        "bin_cnt_hook",
+        "bin_cnt_switches",
+        "bin_cnt_place_values",
+        "bin_cnt_payoff"
+      ]
+    },
+    {
+      "name": "How Letters Become 0 and 1 in Computers",
+      "description": "How text, messages and characters get converted into binary bits inside RAM and CPU.",
+      "segments": [
+        "bin_txt_hook",
+        "bin_txt_ascii",
+        "bin_txt_flow",
+        "bin_txt_payoff"
+      ]
+    },
+    {
+      "name": "Why Computers Use Binary Instead of 10 Digits",
+      "description": "The electrical reason why computer hardware relies on 0 and 1 voltage states.",
+      "segments": [
+        "bin_why_hook",
+        "bin_why_power",
+        "bin_why_myth",
+        "bin_why_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "bin_cnt_hook",
+      "scene": "hook",
+      "caption": "HOW COMPUTERS COUNT",
+      "sub": "0 AND 1 ONLY",
+      "text": "Computer-ல 10 விரல் இல்லாததால, அது வெறும் 2 எண்களை வச்சு மட்டும் எப்படி கணக்கு போடுது தெரியுமா?"
+    },
+    {
+      "id": "bin_cnt_switches",
+      "scene": "binary",
+      "number": 5,
+      "sub": "BIT SWITCHES ON OFF",
+      "caption": "TINY SWITCHES",
+      "text": "நம்ம பயன்படுத்தற Decimal முறையில் 10 எண்கள் இருக்கு. ஆனா Computer-க்குள்ள பில்லியன் கணக்கான Tiny Switches தான் இருக்கு. Switch ON-னா 1, OFF-னா 0.",
+      "word": "HI"
+    },
+    {
+      "id": "bin_cnt_place_values",
+      "scene": "bars",
+      "items": [
+        {
+          "label": "Decimal Base",
+          "value": 10,
+          "unit": "digits"
+        },
+        {
+          "label": "Binary Base",
+          "value": 2,
+          "unit": "digits"
+        }
+      ],
+      "note": "BINARY USES BASE 2",
+      "caption": "PLACE VALUES",
+      "text": "ஒவ்வொரு Switch-க்கும் Place Value இரட்டிப்பாகும்: 1, 2, 4, 8, 16. இந்த Switches சேரும் போது பெரிய எண்கள் உருவாகும்."
+    },
+    {
+      "id": "bin_cnt_payoff",
+      "scene": "stat",
+      "stat": "8 BITS = 1 BYTE",
+      "sub": "256 VALUES",
+      "caption": "TOTAL BYTES",
+      "facts": [
+        "8 switches make 1 byte",
+        "Counts from 0 to 255"
+      ],
+      "text": "இப்படி வெறும் 8 Switches அல்லது 1 Byte சேர்ந்தா, 0 முதல் 255 வரை எந்த எண்ணையும் சுலபமாக குறிக்க முடியும்."
+    },
+    {
+      "id": "bin_txt_hook",
+      "scene": "hook",
+      "caption": "TEXT TO BINARY",
+      "sub": "HOW LETTERS WORK",
+      "text": "நம்ம அனுப்பற Hello மெசேஜ் Computer-க்குள்ள வெறும் 0 மற்றும் 1 மட்டுமே! இது எப்படி எழுத்தா மாறுது தெரியுமா?"
+    },
+    {
+      "id": "bin_txt_ascii",
+      "scene": "binary",
+      "word": "HI",
+      "sub": "ASCII ENCODING",
+      "caption": "ASCII CODES",
+      "text": "Computer-க்கு எழுத்துக்கள் புரியாது, எண்கள் மட்டுமே புரியும். அதனால் ASCII என்ற standard முறையில் A என்ற எழுத்துக்கு 65 என்ற எண் ஒதுக்கப்பட்டுள்ளது.",
+      "number": 65
+    },
+    {
+      "id": "bin_txt_flow",
+      "scene": "flow",
+      "nodes": [
+        "keyboard",
+        "cpu",
+        "ram",
+        "screen"
+      ],
+      "labels": [
+        "KEYPRESS",
+        "ASCII CODE",
+        "BINARY BITS",
+        "TEXT DISPLAY"
+      ],
+      "sub": "DATA FLOW IN COMPUTER",
+      "caption": "DATA PIPELINE",
+      "text": "நீங்க Keyboard-ல A அழுத்தும்போது, ASCII standard படி அது 65 என்ற எண்ணாக மாறி, 01000001 என்ற 8 Bit Binary signal-ஆக CPU-க்கு செல்லும்."
+    },
+    {
+      "id": "bin_txt_payoff",
+      "scene": "stat",
+      "stat": "8 BITS",
+      "sub": "PER CHARACTER",
+      "caption": "BIT MAPPING",
+      "facts": [
+        "Letters mapped to numbers",
+        "Stored in memory as bits"
+      ],
+      "text": "இப்படி ஒவ்வொரு எழுத்தும் 8 Bit எண்களாக மாறி RAM மற்றும் Storage-ல் பத்திரமாக சேமிக்கப்பட்டு திரையில் தெரியுது."
+    },
+    {
+      "id": "bin_why_hook",
+      "scene": "hook",
+      "caption": "WHY BINARY?",
+      "sub": "THE HARDWARE REASON",
+      "text": "Computer ஏன் 0 முதல் 9 வரை 10 எண்களை பயன்படுத்தல? வெறும் 0 மற்றும் 1 மட்டும் ஏன் பயன்படுத்துது தெரியுமா?"
+    },
+    {
+      "id": "bin_why_power",
+      "scene": "power",
+      "caption": "VOLTAGE FLUCTUATION",
+      "text": "நம்ம மின்சார அமைப்பில் Voltage கொஞ்சமாக கூடி குறைய வாய்ப்பு இருக்கு. 10 விதமான Voltage நிலைகளை துல்லியமாக அளவிடுவது ரொம்ப கஷ்டம்."
+    },
+    {
+      "id": "bin_why_myth",
+      "scene": "myth",
+      "myth": "Binary is simple math choice",
+      "fact_caption": "HIGH AND LOW VOLTAGE",
+      "node": "cpu",
+      "caption": "VOLTAGE STATES",
+      "facts": [
+        "High voltage means 1",
+        "Low voltage means 0"
+      ],
+      "text": "ஆனா High Voltage மற்றும் Low Voltage என 2 நிலைகளை மட்டும் வைத்தால் பிழைகள் வராது. High Voltage 1, Low Voltage 0."
+    },
+    {
+      "id": "bin_why_payoff",
+      "scene": "tip",
+      "node": "cpu",
+      "icon": "wrench",
+      "title": "STABLE SIGNAL",
+      "caption": "RELIABLE HARDWARE",
+      "facts": [
+        "Two states prevent noise",
+        "Fast and reliable hardware"
+      ],
+      "text": "ஆனா இதுல ஒரு twist இருக்கு, கோடி கணக்கான Switches-ஐ வெறும் 2 நிலைகளில் இயக்குவது தான் கணினியை இவ்வளவு துல்லியமாகவும் வேகமாகவும் ஆக்குகிறது."
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "pc"
+}

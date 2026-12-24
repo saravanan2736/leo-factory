@@ -450,9 +450,11 @@
       "code": "EX020",
       "topic": "Binary: how computers count with only 0 and 1",
       "angle": "switches on/off, bits and bytes, place values, letters as numbers",
-      "status": "todo",
+      "status": "building",
       "notes": "",
-      "format": "pc"
+      "format": "pc",
+      "title": "Binary Code 0 and 1 Explained",
+      "script_at": "2026-12-24T06:14:57.678629+00:00"
     },
     {
       "code": "EX021",
