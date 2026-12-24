@@ -436,11 +436,15 @@
       "code": "EX019",
       "topic": "What is inside the Earth?",
       "angle": "crust, mantle, outer core, inner core, depths and temperatures; use layers, stat",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "format": "world",
       "title": "Earth-க்குள்ள என்ன இருக்கு?",
-      "script_at": "2026-12-24T00:33:07.732528+00:00"
+      "script_at": "2026-12-24T00:33:07.732528+00:00",
+      "kaggle": "singlesaro/sab-ex019-render",
+      "render_started": "2026-12-24T00:41:45.163754+00:00",
+      "tries": 0,
+      "built_at": "2026-12-24T00:53:57.613308+00:00"
     },
     {
       "code": "EX020",
