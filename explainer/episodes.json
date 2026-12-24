@@ -436,9 +436,11 @@
       "code": "EX019",
       "topic": "What is inside the Earth?",
       "angle": "crust, mantle, outer core, inner core, depths and temperatures; use layers, stat",
-      "status": "todo",
-      "notes": "script: 'text'",
-      "format": "world"
+      "status": "building",
+      "notes": "",
+      "format": "world",
+      "title": "Earth-க்குள்ள என்ன இருக்கு?",
+      "script_at": "2026-12-24T00:33:07.732528+00:00"
     },
     {
       "code": "EX020",

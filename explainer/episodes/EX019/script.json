@@ -1,0 +1,265 @@
+{
+  "title": "Earth-க்குள்ள என்ன இருக்கு?",
+  "short_title": "Inside the Earth",
+  "description": "Earth crust, mantle, and core layers explained! How deep have we dug and what generates Earth's magnetic shield? #earth #geology #science #tamil #space",
+  "tags": [
+    "earth layers",
+    "inside earth",
+    "earth core",
+    "kola superdeep borehole",
+    "mantle",
+    "magnetic field",
+    "tamil science",
+    "science facts",
+    "geology tamil",
+    "earth structure"
+  ],
+  "shorts": [
+    {
+      "name": "பூமிக்குள்ள எவ்வளவு தூரம் தோண்ட முடிஞ்சது?",
+      "description": "Humans explored deep space, but how deep did we actually dig into Earth?",
+      "segments": [
+        "s1_hook",
+        "s1_stat",
+        "s1_layers",
+        "s1_payoff"
+      ]
+    },
+    {
+      "name": "சூரியன் அளவுக்கு சூடா இருந்தாலும் Core ஏன் Solid?",
+      "description": "Earth's core is over 5000 degrees Celsius, so why isn't it liquid?",
+      "segments": [
+        "s2_hook",
+        "s2_gauge",
+        "s2_pressure",
+        "s2_payoff"
+      ]
+    },
+    {
+      "name": "பூமிக்குள்ள ஒளிஞ்சிருக்கிற Giant Magnet!",
+      "description": "How the liquid outer core creates Earth's invisible shield against solar winds.",
+      "segments": [
+        "s3_hook",
+        "s3_cycle",
+        "s3_forces",
+        "s3_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1_hook",
+      "scene": "hook",
+      "caption": "HOW DEEP DID WE DIG?",
+      "sub": "Journey to Earth center",
+      "nodes": [
+        "earth",
+        "mountain",
+        "ocean",
+        "volcano"
+      ],
+      "text": "மனிதர்கள் நிலாவுக்கே போய்ட்டாங்க. ஆனா நாம வாழ்ற பூமிக்குள்ள எவ்வளவு ஆழம் வரை தோண்டியிருக்கோம் தெரியுமா?"
+    },
+    {
+      "id": "s1_stat",
+      "scene": "stat",
+      "caption": "KOLA SUPERDEEP HOLE",
+      "stat": "12.2 km",
+      "sub": "Deepest hole ever dug",
+      "facts": [
+        "Took 20 years to drill",
+        "Stopped due to extreme heat",
+        "Earth radius is 6371 km"
+      ],
+      "text": "ரஷ்யாவுல தோண்டப்பட்ட கோலா சூப்பர்டீப் போர்ஹோல் வெறும் 12 km ஆழம் தான். பூமிக்கு நடுவுல போக 6370 km தோண்டணும்!"
+    },
+    {
+      "id": "s1_layers",
+      "scene": "layers",
+      "caption": "EARTH LAYERS",
+      "layers": [
+        {
+          "label": "CRUST",
+          "note": "Solid rock, 5 to 70 km"
+        },
+        {
+          "label": "MANTLE",
+          "note": "Semi-molten rock, 2900 km"
+        },
+        {
+          "label": "OUTER CORE",
+          "note": "Liquid iron, 2200 km"
+        },
+        {
+          "label": "INNER CORE",
+          "note": "Solid iron ball, 1200 km"
+        }
+      ],
+      "text": "பூமி ஒரு ஆப்பிள் மாதிரி. நாம தோண்டுனது அந்த மெல்லிய தோல் அளவு கூட இல்ல. தோலுக்கு கீழ mantle, அப்புறம் iron core இருக்கு."
+    },
+    {
+      "id": "s1_payoff",
+      "scene": "part",
+      "caption": "EARTHQUAKE WAVES",
+      "node": "earth",
+      "title": "SEISMIC SCANNING",
+      "facts": [
+        "Earthquake waves bounce",
+        "Speed changes through magma",
+        "Acts like giant ultrasound"
+      ],
+      "text": "தோண்டாமலேயே உள்ளே என்ன இருக்குனு earthquake waves பூமியை தாண்டி போகிற வேகத்தை வச்சு கண்டுபிடிச்சிட்டாங்க!"
+    },
+    {
+      "id": "s2_hook",
+      "scene": "hook",
+      "caption": "CORE HOT AS SUN?",
+      "sub": "Inner core mystery",
+      "nodes": [
+        "earth",
+        "sun",
+        "fire",
+        "thermometer"
+      ],
+      "text": "Earth-ஓட சென்டர் சூரியனோட surface விட சூடா இருக்கும். ஆனா அது உருகி திரவமா மாறாம solid-ஆ இருக்கு!"
+    },
+    {
+      "id": "s2_gauge",
+      "scene": "gauge",
+      "caption": "CORE TEMPERATURE",
+      "value": 5400,
+      "min": 0,
+      "max": 6000,
+      "unit": "°C",
+      "label": "CORE TEMP",
+      "sub": "Similar to Sun surface",
+      "text": "பூமியோட inner core கிட்டதட்ட 5400°C சூடு. சாதாரணமா இந்த heat-ல எந்த இரும்பும் ஆவியா போய்டum."
+    },
+    {
+      "id": "s2_pressure",
+      "scene": "particles",
+      "caption": "CRUSHING PRESSURE",
+      "mode": "pressure",
+      "note": "Extreme pressure squeezes iron atoms into a solid structure",
+      "text": "ஆனா இதுல ஒரு twist இருக்கு. மொத்த பூமியோட எடையும் மையப்பகுதியை பயங்கர pressure-ல அழுத்தி பிடிச்சிருக்கு."
+    },
+    {
+      "id": "s2_payoff",
+      "scene": "compare",
+      "caption": "OUTER VS INNER CORE",
+      "left": {
+        "node": "volcano",
+        "title": "OUTER CORE",
+        "facts": [
+          "Liquid molten iron",
+          "Lower pressure",
+          "Free to flow"
+        ]
+      },
+      "right": {
+        "node": "lock",
+        "title": "INNER CORE",
+        "facts": [
+          "Solid iron nickel",
+          "Extreme pressure",
+          "Atoms locked tight"
+        ]
+      },
+      "verdict": "PRESSURE WINS OVER HEAT",
+      "text": "Outer core திரவமா ஓடினாலும், inner core-ல pressure ஜெயிக்கிறதுனால அணுக்கள் அசைய முடியாம solid பந்தா நிக்குது!"
+    },
+    {
+      "id": "s3_hook",
+      "scene": "hook",
+      "caption": "PLANETARY SHIELD",
+      "sub": "Earth hidden motor",
+      "nodes": [
+        "earth",
+        "magnet",
+        "sun",
+        "bolt"
+      ],
+      "text": "பூமிக்கு அடியில ஓடுற உருகிய இரும்பு தான் விண்வெளியில இருந்து நம்மள காப்பாத்துற கவசம்னு தெரியுமா?"
+    },
+    {
+      "id": "s3_cycle",
+      "scene": "cycle",
+      "caption": "GEODYNAMO ENGINE",
+      "steps": [
+        {
+          "node": "fire",
+          "label": "CORE HEAT"
+        },
+        {
+          "node": "volcano",
+          "label": "MOLTEN FLOW"
+        },
+        {
+          "node": "earth",
+          "label": "EARTH SPIN"
+        },
+        {
+          "node": "magnet",
+          "label": "MAGNET FIELD"
+        }
+      ],
+      "center": "DYNAMO",
+      "sub": "Liquid iron circulation",
+      "text": "Outer core-ல இருக்கிற லிக்விட் இரும்பு, பூமி சுழலும் போது convection currents வழியா மின்சாரத்தையும் காந்த விசையையும் உருவாக்குது."
+    },
+    {
+      "id": "s3_forces",
+      "scene": "forces",
+      "caption": "DEFLECTING SOLAR WIND",
+      "node": "earth",
+      "forces": [
+        {
+          "dir": "left",
+          "label": "SOLAR WIND",
+          "size": 0.8
+        },
+        {
+          "dir": "up",
+          "label": "MAGNET SHIELD",
+          "size": 0.9
+        },
+        {
+          "dir": "down",
+          "label": "MAGNET SHIELD",
+          "size": 0.9
+        }
+      ],
+      "motion": "none",
+      "sub": "Shield blocks radiation",
+      "text": "இந்த geodynamo உருவாக்குற magnetic field ஒரு கண்ணுக்கு தெரியாத குடை மாதிரி பூமியை சுத்தி நிற்குது."
+    },
+    {
+      "id": "s3_payoff",
+      "scene": "compare",
+      "caption": "EARTH VS MARS",
+      "left": {
+        "node": "earth",
+        "title": "EARTH",
+        "facts": [
+          "Active liquid core",
+          "Strong magnetic field",
+          "Atmosphere protected"
+        ]
+      },
+      "right": {
+        "node": "planet",
+        "title": "MARS",
+        "facts": [
+          "Core cooled down",
+          "Shield lost",
+          "Atmosphere blown away"
+        ]
+      },
+      "verdict": "CORE KEEPS US ALIVE",
+      "text": "சூரியனோட deadly solar wind-ஐ இது தடுத்து நிறுத்துது. இந்த core குளிர்ந்து போயிருந்தா நாம செவ்வாய் கிரகம் மாதிரி பாலைவனமா ஆகியிருப்போம்!"
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "world"
+}
