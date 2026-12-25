@@ -525,11 +525,15 @@
       "code": "EX022",
       "topic": "How does a microwave oven heat food?",
       "angle": "microwaves shake water molecules; why the plate turns, why no metal; use wave, particles",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "format": "world",
       "title": "Microwave எப்படி வேலை செய்யுது?",
-      "script_at": "2026-12-25T10:09:55.453268+00:00"
+      "script_at": "2026-12-25T10:09:55.453268+00:00",
+      "kaggle": "singlesaro/sab-ex022-render",
+      "render_started": "2026-12-25T10:37:46.180422+00:00",
+      "tries": 0,
+      "built_at": "2026-12-25T10:45:56.078949+00:00"
     },
     {
       "code": "EX023",
