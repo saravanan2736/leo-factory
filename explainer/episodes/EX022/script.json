@@ -1,0 +1,221 @@
+{
+  "title": "Microwave எப்படி வேலை செய்யுது?",
+  "short_title": "How Microwave Ovens Work",
+  "description": "How microwave ovens heat food using electromagnetic waves, why the turntable matters, and why metal forks spark. #science #technology #microwave #tamiltips #howitworks #scarfandbolts",
+  "tags": [
+    "how microwave works",
+    "microwave oven tamil",
+    "why turntable turns microwave",
+    "why fork sparks in microwave",
+    "science behind microwave",
+    "water molecules heating",
+    "microwave standing waves",
+    "scarf and bolts"
+  ],
+  "shorts": [
+    {
+      "name": "Microwave-ல நெருப்பே இல்லாம Food எப்படி சூடாகுது?",
+      "description": "How invisible microwaves oscillate water molecules inside food to heat it directly.",
+      "segments": [
+        "s1_hook",
+        "s1_waves",
+        "s1_friction",
+        "s1_payoff"
+      ]
+    },
+    {
+      "name": "Microwave Plate சுத்துறது சும்மா Show-க்கு இல்ல!",
+      "description": "Why microwave ovens have rotating turntables to prevent cold and hot spots.",
+      "segments": [
+        "s2_hook",
+        "s2_standing",
+        "s2_spots",
+        "s2_payoff"
+      ]
+    },
+    {
+      "name": "Microwave உள்ள Fork வெச்சா ஏன் Spark வருது?",
+      "description": "Why forks and crumpled foil spark inside a microwave oven and why it is dangerous.",
+      "segments": [
+        "s3_hook",
+        "s3_reflect",
+        "s3_charges",
+        "s3_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1_hook",
+      "scene": "hook",
+      "caption": "HOW MICROWAVE HEATS FOOD",
+      "sub": "NO FLAME NO COIL",
+      "nodes": [
+        "microwave",
+        "food",
+        "water",
+        "molecule"
+      ],
+      "text": "Microwave-ல fire கிடையாது, heater coil-உம் கிடையாது. அப்புறம் எப்படி food சில seconds-ல சுடச்சுட மாறுது?"
+    },
+    {
+      "id": "s1_waves",
+      "scene": "wave",
+      "caption": "2.45 GHZ MICROWAVES",
+      "waves": [
+        {
+          "label": "MICROWAVE",
+          "freq": 4,
+          "amp": 0.8
+        }
+      ],
+      "sub": "INVISIBLE ENERGY WAVES",
+      "text": "Microwave உள்ள magnetron-ன்ற part, invisible electromagnetic waves-அ 2.45 GHz frequency-ல radiate பண்ணுது."
+    },
+    {
+      "id": "s1_friction",
+      "scene": "particles",
+      "caption": "WATER MOLECULES DANCE",
+      "mode": "heat",
+      "from": 25,
+      "to": 100,
+      "labels": [
+        "FRICTION MAKES HEAT"
+      ],
+      "text": "நம்ம சாப்பாட்டுல இருக்குற water molecules ஒரு tiny magnet மாதிரி. இந்த wave போகும்போது, water molecules ஒரு second-க்கு 2.45 billion times அசைஞ்சு oscillate ஆகுது!"
+    },
+    {
+      "id": "s1_payoff",
+      "scene": "compare",
+      "caption": "NORMAL OVEN VS MICROWAVE",
+      "left": {
+        "node": "fire",
+        "title": "REGULAR OVEN",
+        "facts": [
+          "HEATS OUTSIDE FIRST",
+          "SLOW CONDUCTION"
+        ]
+      },
+      "right": {
+        "node": "microwave",
+        "title": "MICROWAVE",
+        "facts": [
+          "PENETRATES 2 TO 4 CM",
+          "DIRECT WATER HEATING"
+        ]
+      },
+      "verdict": "FAST DIRECT HEATING",
+      "text": "இந்த extreme friction-னால water molecules உடனே கொதிக்குது. அடுப்பு மாதிரி surface-ல மட்டும் சூடாகாம, wave சாப்பாட்டுக்குள்ள 2 முதல் 4 cm வரை ஊடுருவி உடனே சமைக்குது!"
+    },
+    {
+      "id": "s2_hook",
+      "scene": "hook",
+      "caption": "WHY DOES THE PLATE TURN?",
+      "sub": "NOT JUST FOR SHOW",
+      "nodes": [
+        "microwave",
+        "food",
+        "motor",
+        "clock"
+      ],
+      "text": "Microwave உள்ள plate ஏன் சும்மா சுத்திட்டே இருக்குன்னு யோசிச்சிருக்கீங்களா? அது சுத்தாட்டி பெரிய பிரச்சனை!"
+    },
+    {
+      "id": "s2_standing",
+      "scene": "wave",
+      "caption": "STANDING WAVES INSIDE",
+      "waves": [
+        {
+          "label": "STANDING WAVE",
+          "freq": 3,
+          "amp": 0.9
+        }
+      ],
+      "sub": "HOT AND COLD SPOTS",
+      "text": "Microwave-ஓட metal walls-ல waves மோதி bounce ஆகும்போது, standing waves உருவாகும். அதாவது wave-ஓட peak ஒரே இடத்துல நிக்கும்."
+    },
+    {
+      "id": "s2_spots",
+      "scene": "stat",
+      "caption": "WAVELENGTH AND NODES",
+      "stat": "12.2 cm",
+      "sub": "MICROWAVE WAVELENGTH",
+      "facts": [
+        "PEAKS CAUSE HOT SPOTS",
+        "NODES CAUSE COLD SPOTS"
+      ],
+      "text": "12.2 cm wavelength இருக்கிற இந்த wave-ல, peak படுற இடம் பயங்கரமா கொதிக்கும். ஆனா nodes-ல wave cancel ஆகி heat-ஏ இருக்காது!"
+    },
+    {
+      "id": "s2_payoff",
+      "scene": "tip",
+      "caption": "ROTATION EVENS THE HEAT",
+      "node": "microwave",
+      "icon": "wrench",
+      "title": "TURNTABLE FIX",
+      "facts": [
+        "PASSES THROUGH HOT SPOTS",
+        "UNIFORM COOKING"
+      ],
+      "text": "Plate சுத்தலன்னா food-ல சில இடம் எரியும், சில இடம் ice-ஆ இருக்கும். Plate சுத்துறதால food எல்லா hot spots வழியாவும் போய் சமமா வெந்துருது!"
+    },
+    {
+      "id": "s3_hook",
+      "scene": "hook",
+      "caption": "NEVER PUT METAL INSIDE",
+      "sub": "WHY FORKS SPARK",
+      "nodes": [
+        "microwave",
+        "bolt",
+        "fire",
+        "plug"
+      ],
+      "text": "Microwave உள்ள ஒரு fork இல்ல crumpled foil வெச்சா உடனே தீப்பொறி பறக்குமே, அது ஏன் தெரியுமா?"
+    },
+    {
+      "id": "s3_reflect",
+      "scene": "part",
+      "caption": "FOOD ABSORBS METAL REFLECTS",
+      "node": "microwave",
+      "title": "METAL REFLECTION",
+      "facts": [
+        "FOOD ABSORBS WAVES",
+        "METAL BOUNCES THEM"
+      ],
+      "text": "Food-ல இருக்குற water microwave energy-அ absorb பண்ணிக்கும். ஆனா metal இந்த waves-அ absorb பண்ணாது, mirror மாதிரி reflect பண்ணும்."
+    },
+    {
+      "id": "s3_charges",
+      "scene": "flow",
+      "caption": "CHARGES RUSH TO SHARP TIPS",
+      "nodes": [
+        "microwave",
+        "bolt",
+        "fire"
+      ],
+      "labels": [
+        "WAVES HIT",
+        "VOLTAGE RISES",
+        "AIR BREAKDOWN"
+      ],
+      "sub": "HIGH ELECTRIC FIELD",
+      "text": "Waves பட பட metal surface-ல electrons பயங்கர வேகமா ஓடும். Fork-ஓட sharp tips இல்ல கசங்கிய foil edges-ல லட்சக்கணக்கான electrons ஒண்ணா குவியும்."
+    },
+    {
+      "id": "s3_payoff",
+      "scene": "tip",
+      "caption": "FIRE AND DAMAGE HAZARD",
+      "node": "fire",
+      "icon": "warn",
+      "title": "DANGER OF SPARKS",
+      "facts": [
+        "AIR TURNS TO PLASMA",
+        "CAN BURN OVEN"
+      ],
+      "text": "அங்க extreme voltage உருவாகி சுத்தி இருக்குற air-அ ionize பண்ணி spark-ஆ வெடிக்குது! இது microwave-அயே பத்திக்க வைக்க வாய்ப்பிருக்கு."
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "world"
+}
