@@ -381,7 +381,7 @@
       "code": "EX015",
       "topic": "What does a GPU do?",
       "angle": "drawing millions of pixels 60 times a second; few big CPU cores vs thousands of small GPU cores; games, video, AI",
-      "status": "video_review",
+      "status": "published",
       "notes": "",
       "format": "pc",
       "title": "GPU நிஜமாவே என்ன பண்ணுது? CPU போதாதா?",
@@ -389,13 +389,27 @@
       "kaggle": "singlesaro/sab-ex015-render",
       "render_started": "2026-12-23T17:29:58.797729+00:00",
       "tries": 0,
-      "built_at": "2026-12-23T17:47:02.604052+00:00"
+      "built_at": "2026-12-23T17:47:02.604052+00:00",
+      "youtube": {
+        "short_1.mp4": "8AU51ZpsQMI",
+        "short_2.mp4": "dyCdu23f3iI",
+        "short_3.mp4": "9SkN9z8AZ-c"
+      },
+      "published_at": "2026-12-25T03:47:49.121700+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX016",
       "topic": "How does a fridge make things cold?",
       "angle": "gas loop: compressor, condenser, expansion, evaporator takes heat out; use cycle, particles",
-      "status": "video_review",
+      "status": "published",
       "notes": "",
       "format": "world",
       "title": "Fridge எப்படி ஐஸ் ஆக்குது? The Secret Inside!",
@@ -403,13 +417,27 @@
       "kaggle": "singlesaro/sab-ex016-render",
       "render_started": "2026-12-23T17:31:05.543886+00:00",
       "tries": 0,
-      "built_at": "2026-12-23T17:47:46.647069+00:00"
+      "built_at": "2026-12-23T17:47:46.647069+00:00",
+      "youtube": {
+        "short_1.mp4": "LEVEMYIMiRg",
+        "short_2.mp4": "S8boOczrx20",
+        "short_3.mp4": "LTeH6wJd9kU"
+      },
+      "published_at": "2026-12-25T03:48:48.811262+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX017",
       "topic": "How do rockets reach space?",
       "angle": "thrust vs gravity, stages, orbital speed about 28,000 km/h; use forces, stat, timeline",
-      "status": "video_review",
+      "status": "published",
       "notes": "",
       "format": "world",
       "title": "How Do Rockets Reach Space? 28,000 km/h Science Explained",
@@ -417,55 +445,74 @@
       "kaggle": "singlesaro/sab-ex017-render",
       "render_started": "2026-12-23T17:32:45.155803+00:00",
       "tries": 0,
-      "built_at": "2026-12-23T17:47:58.129514+00:00"
+      "built_at": "2026-12-23T17:47:58.129514+00:00",
+      "youtube": {
+        "short_1.mp4": "zYJc_hv8D2Q",
+        "short_2.mp4": "zPxAByp1G-E",
+        "short_3.mp4": "9cUcEr5toZw"
+      },
+      "published_at": "2026-12-25T03:49:38.320580+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX018",
       "topic": "Engine braking explained",
       "angle": "closing the throttle, compression slowing the bike, downshifting; when to use it",
       "status": "video_review",
-      "notes": "",
+      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
       "title": "Engine Braking Explained",
       "script_at": "2026-12-23T17:27:26.164636+00:00",
       "kaggle": "singlesaro/sab-ex018-render",
       "render_started": "2026-12-23T17:44:50.301717+00:00",
       "tries": 0,
-      "built_at": "2026-12-23T18:00:44.888265+00:00"
+      "built_at": "2026-12-23T18:00:44.888265+00:00",
+      "youtube": {
+        "short_1.mp4": "5KsW_f_N8Sw"
+      }
     },
     {
       "code": "EX019",
       "topic": "What is inside the Earth?",
       "angle": "crust, mantle, outer core, inner core, depths and temperatures; use layers, stat",
       "status": "video_review",
-      "notes": "",
+      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
       "format": "world",
       "title": "Earth-க்குள்ள என்ன இருக்கு?",
       "script_at": "2026-12-24T00:33:07.732528+00:00",
       "kaggle": "singlesaro/sab-ex019-render",
       "render_started": "2026-12-24T00:41:45.163754+00:00",
       "tries": 0,
-      "built_at": "2026-12-24T00:53:57.613308+00:00"
+      "built_at": "2026-12-24T00:53:57.613308+00:00",
+      "youtube": {}
     },
     {
       "code": "EX020",
       "topic": "Binary: how computers count with only 0 and 1",
       "angle": "switches on/off, bits and bytes, place values, letters as numbers",
       "status": "video_review",
-      "notes": "",
+      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
       "format": "pc",
       "title": "Binary Code 0 and 1 Explained",
       "script_at": "2026-12-24T06:14:57.678629+00:00",
       "kaggle": "singlesaro/sab-ex020-render",
       "render_started": "2026-12-24T06:27:43.358870+00:00",
       "tries": 0,
-      "built_at": "2026-12-24T06:39:54.949677+00:00"
+      "built_at": "2026-12-24T06:39:54.949677+00:00",
+      "youtube": {}
     },
     {
       "code": "EX021",
       "topic": "How does an AC cool your room?",
       "angle": "same loop as a fridge, heat moved outside, why outdoor unit is hot; use cycle, compare",
       "status": "todo",
-      "notes": "",
+      "notes": "script: gemini-3.8-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
       "format": "world"
     },
     {
