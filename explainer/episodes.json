@@ -539,10 +539,14 @@
       "code": "EX023",
       "topic": "Spark plug: how it works and when to change it",
       "angle": "spark timing, electrode gap, fouled plug signs",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "title": "Spark Plug Secrets in Petrol Bikes",
-      "script_at": "2026-12-25T16:53:17.821884+00:00"
+      "script_at": "2026-12-25T16:53:17.821884+00:00",
+      "kaggle": "singlesaro/sab-ex023-render",
+      "render_started": "2026-12-25T17:04:45.846458+00:00",
+      "tries": 0,
+      "built_at": "2026-12-25T17:12:55.811740+00:00"
     },
     {
       "code": "EX024",
