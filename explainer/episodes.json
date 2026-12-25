@@ -511,9 +511,11 @@
       "code": "EX021",
       "topic": "How does an AC cool your room?",
       "angle": "same loop as a fridge, heat moved outside, why outdoor unit is hot; use cycle, compare",
-      "status": "todo",
-      "notes": "script: gemini-3.8-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "format": "world"
+      "status": "building",
+      "notes": "",
+      "format": "world",
+      "title": "How AC Really Works",
+      "script_at": "2026-12-25T04:21:17.042161+00:00"
     },
     {
       "code": "EX022",

@@ -1,0 +1,230 @@
+{
+  "title": "How AC Really Works",
+  "short_title": "Air Conditioner",
+  "description": "How does an AC cool your room and where does the heat go? The science of refrigeration explained in Tanglish. #science #technology #airconditioner #howitworks #scarfandbolts #tamilexplainer",
+  "tags": [
+    "how ac works",
+    "ac working principle",
+    "air conditioner tamil",
+    "refrigeration cycle",
+    "ac 16 vs 24 degrees",
+    "outdoor unit heat",
+    "science tamil",
+    "scarf and bolts"
+  ],
+  "shorts": [
+    {
+      "name": "AC Doesn't Create Cold Air!",
+      "description": "Discover the secret behind how an air conditioner really cools your room by moving heat.",
+      "segments": [
+        "ac_cool_hook",
+        "ac_cool_cycle",
+        "ac_cool_compress",
+        "ac_cool_payoff"
+      ]
+    },
+    {
+      "name": "Does 16°C Cool Your Room Faster?",
+      "description": "Why setting your AC to 16 degrees will not cool your room any faster than 24 degrees.",
+      "segments": [
+        "ac_myth_hook",
+        "ac_myth_compare",
+        "ac_myth_target",
+        "ac_myth_tip"
+      ]
+    },
+    {
+      "name": "Why Is The AC Outdoor Unit So Hot?",
+      "description": "Why your AC outdoor unit blows burning hot air and indoor unit drips cold water.",
+      "segments": [
+        "ac_water_hook",
+        "ac_water_condense",
+        "ac_water_drain",
+        "ac_water_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "ac_cool_hook",
+      "scene": "hook",
+      "caption": "AC DOES NOT MAKE COLD",
+      "sub": "How cooling really works",
+      "nodes": [
+        "ac",
+        "fan",
+        "thermometer",
+        "fire",
+        "snow"
+      ],
+      "text": "AC புதுசா ஜில்லுன்னு காத்தை உருவாக்காது. உண்மை என்னன்னா, உங்க ரூம்ல இருக்கிற சூட்டை உறிஞ்சி வெளிய தூக்கி வீசுது!"
+    },
+    {
+      "id": "ac_cool_cycle",
+      "scene": "cycle",
+      "caption": "REFRIGERANT CYCLE",
+      "center": "HEAT LOOP",
+      "sub": "Continuous cooling cycle",
+      "steps": [
+        {
+          "node": "pipe",
+          "label": "EVAPORATOR"
+        },
+        {
+          "node": "engine",
+          "label": "COMPRESSOR"
+        },
+        {
+          "node": "fan",
+          "label": "CONDENSER"
+        },
+        {
+          "node": "pipe",
+          "label": "EXPANSION VALVE"
+        }
+      ],
+      "text": "இதுக்குள்ள refrigerant அப்படின்ற ஒரு special liquid ஓடுது. Indoor unit-ல இந்த liquid ஆவியா மாறி ரூம் heat-ஐ உறிஞ்சுக்குது."
+    },
+    {
+      "id": "ac_cool_compress",
+      "scene": "particles",
+      "caption": "HIGH PRESSURE HEAT",
+      "mode": "pressure",
+      "note": "Compressing gas raises temperature",
+      "text": "Compressor இந்த gas-ஐ நல்லா squeeze பண்ணும்போது அது பயங்கரமா சூடாகும். அந்த சூடு outdoor unit fan வழியா வெளிய காத்துல வெளியேற்றப்படுது."
+    },
+    {
+      "id": "ac_cool_payoff",
+      "scene": "part",
+      "caption": "NOT A COOLER A HEAT PUMP",
+      "node": "ac",
+      "title": "HEAT PUMP",
+      "facts": [
+        "Absorbs room heat",
+        "Pumps heat outdoors",
+        "Returns cooled liquid"
+      ],
+      "text": "அப்புறம் expansion valve வழியா வரும்போது refrigerant பனி மாதிரி குளிராகி திரும்ப ரூமுக்கு வரும். AC என்பது ஒரு heat pump அவ்ளோதான்!"
+    },
+    {
+      "id": "ac_myth_hook",
+      "scene": "myth",
+      "caption": "16°C COOLING MYTH",
+      "myth": "16°C COOLS ROOM FASTER",
+      "fact_caption": "SAME COOLING SPEED",
+      "node": "thermometer",
+      "facts": [
+        "Blows same cold air",
+        "Only sets shutoff point",
+        "Wastes huge power"
+      ],
+      "text": "வெயில்ல இருந்து வீட்டுக்கு வந்ததும் AC-ஐ உடனே 16-ல வச்சா ரூம் சீக்கிரம் ஜில்லுன்னு ஆயிடுமா? இது முற்றிலும் தப்பு!"
+    },
+    {
+      "id": "ac_myth_compare",
+      "scene": "compare",
+      "caption": "SAME OUTPUT AIR",
+      "left": {
+        "node": "thermometer",
+        "title": "SET TO 16°C",
+        "facts": [
+          "Blows at ~12°C",
+          "Runs non-stop",
+          "Huge power bill"
+        ]
+      },
+      "right": {
+        "node": "thermometer",
+        "title": "SET TO 24°C",
+        "facts": [
+          "Blows at ~12°C",
+          "Cuts off on time",
+          "Saves 25% power"
+        ]
+      },
+      "verdict": "Cooling rate is identical",
+      "text": "நீங்க 16-ல வச்சாலும் சரி 24-ல வச்சாலும் சரி, AC vent-ல இருந்து வர்ற காத்தோட temperature ரெண்டுலயும் ஒரே அளவு தான் இருக்கும்."
+    },
+    {
+      "id": "ac_myth_target",
+      "scene": "gauge",
+      "caption": "THERMOSTAT CUTOFF",
+      "value": 24,
+      "min": 16,
+      "max": 30,
+      "unit": "°C",
+      "label": "TARGET TEMP",
+      "sub": "Compressor cutoff point",
+      "text": "16 என்பது cooling speed இல்ல, AC compressor எப்ப cut off ஆகணும்ன்ற target temperature மட்டும்தான்."
+    },
+    {
+      "id": "ac_myth_tip",
+      "scene": "tip",
+      "caption": "SAVE MONEY ON AC",
+      "node": "fan",
+      "icon": "wrench",
+      "title": "IDEAL SETTING",
+      "facts": [
+        "Set thermostat to 24°C",
+        "Run ceiling fan on low",
+        "Cuts bill up to 25%"
+      ],
+      "text": "24 degree-ல AC-ஐ வச்சு ஒரு ceiling fan ஓடவிட்டா ரூம் சீக்கிரம் ஜில்லாகும், மாச current bill 25% வரை குறையும்!"
+    },
+    {
+      "id": "ac_water_hook",
+      "scene": "hook",
+      "caption": "BURNING AIR AND WATER",
+      "sub": "Outdoor unit mysteries",
+      "nodes": [
+        "ac",
+        "fire",
+        "water",
+        "pipe",
+        "fan"
+      ],
+      "text": "AC outdoor unit பின்னாடி நின்னா ஏன் சென்னை வெயில் மாதிரி அனல் அடிக்குது? கூடவே ஒரு பைப்ல தண்ணி வேற கொட்டுதே?"
+    },
+    {
+      "id": "ac_water_condense",
+      "scene": "particles",
+      "caption": "VAPOR TO LIQUID",
+      "mode": "states",
+      "note": "Moisture turns to droplets",
+      "text": "காத்துல இருக்கிற ஈரப்பதம் ஜில்லுன்னு இருக்கிற indoor coil மேல படும்போது, ஜில்லுன்னு இருக்கிற water bottle மேல பனித்துளி வர்ற மாதிரி நீரா மாறிடுது."
+    },
+    {
+      "id": "ac_water_drain",
+      "scene": "flow",
+      "caption": "MOISTURE REMOVAL",
+      "sub": "Dehumidification process",
+      "nodes": [
+        "house",
+        "ac",
+        "water"
+      ],
+      "labels": [
+        "HUMID AIR",
+        "COLD COIL",
+        "DRAIN WATER"
+      ],
+      "text": "இந்த moisture தான் drain pipe வழியா வெளிய சொட்டுது. AC உங்க ரூம்ல temperature-ஐ மட்டும் குறைக்கல, humidity-யையும் குறைக்குது."
+    },
+    {
+      "id": "ac_water_payoff",
+      "scene": "part",
+      "caption": "DUMPING HEAT OUTSIDE",
+      "node": "fan",
+      "title": "CONDENSER UNIT",
+      "facts": [
+        "Releases room heat",
+        "Releases motor heat",
+        "Exhausts into outside air"
+      ],
+      "text": "உங்க ரூம்ல உறிஞ்சின சூடும், compressor ஓடுன சூடும் சேர்ந்துதான் outdoor unit வழியா வெளிய தள்ளப்படுது. அதனாலதான் அங்க அனல் காத்து!"
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "world"
+}
