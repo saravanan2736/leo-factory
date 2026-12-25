@@ -539,8 +539,10 @@
       "code": "EX023",
       "topic": "Spark plug: how it works and when to change it",
       "angle": "spark timing, electrode gap, fouled plug signs",
-      "status": "todo",
-      "notes": "script: gemini-3.6-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
+      "status": "building",
+      "notes": "",
+      "title": "Spark Plug Secrets in Petrol Bikes",
+      "script_at": "2026-12-25T16:53:17.821884+00:00"
     },
     {
       "code": "EX024",

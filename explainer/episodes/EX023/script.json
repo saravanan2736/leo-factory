@@ -1,0 +1,186 @@
+{
+  "title": "Spark Plug Secrets in Petrol Bikes",
+  "short_title": "Spark Plug Working and Care",
+  "description": "Learn how a motorcycle spark plug works, why ignition timing matters, and when to replace fouled plugs.\n#motorcycle #mechanic #sparkplug #engine #bikelife #tamil",
+  "tags": [
+    "spark plug",
+    "bike maintenance",
+    "ignition timing",
+    "electrode gap",
+    "engine misfire",
+    "bike mileage",
+    "spark plug cleaning",
+    "bike repair tamil"
+  ],
+  "shorts": [
+    {
+      "name": "Why Spark Fires Before Top Dead Center",
+      "description": "Why bike engines fire the spark plug slightly before the piston hits the top.",
+      "segments": [
+        "sp1_hook",
+        "sp1_burn_time",
+        "sp1_power_stroke",
+        "sp1_timing_payoff"
+      ]
+    },
+    {
+      "name": "Why Spark Plug Gap Matters So Much",
+      "description": "How a tiny millimeter gap between electrodes controls your bike starting and power.",
+      "segments": [
+        "sp2_hook",
+        "sp2_plug_arc",
+        "sp2_gap_issues",
+        "sp2_check_gap"
+      ]
+    },
+    {
+      "name": "What Your Spark Plug Color Reveals",
+      "description": "Check your spark plug color to diagnose rich fuel, oil leaks, and bad mileage.",
+      "segments": [
+        "sp3_hook",
+        "sp3_black_carbon",
+        "sp3_healthy_color",
+        "sp3_service_tip"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "sp1_hook",
+      "scene": "hook",
+      "caption": "WHY SPARK BEFORE THE TOP?",
+      "sub": "IGNITION TIMING EXPLAINED",
+      "text": "Piston உச்சிக்கு போறதுக்கு முன்னாடியே spark plug ஏன் fire ஆகுது தெரியுமா?"
+    },
+    {
+      "id": "sp1_burn_time",
+      "scene": "compression",
+      "caption": "PETROL NEEDS TIME TO BURN",
+      "facts": [
+        "Air and fuel compressed",
+        "Flame takes milliseconds",
+        "Not an instant bang"
+      ],
+      "text": "Piston உச்சியை தொட்டதும் petrol சட்டுனு வெடிக்காது. தீப்பிடிச்சு air-fuel கலவை முழுசா எரிய சில milliseconds நேரம் எடுக்கும்."
+    },
+    {
+      "id": "sp1_power_stroke",
+      "scene": "power",
+      "caption": "MAXIMUM PRESSURE PUSH",
+      "facts": [
+        "Spark fires just before TDC",
+        "Peak force right at the top",
+        "Pushes piston downwards"
+      ],
+      "text": "சரியான நேரத்தில் peak pressure கிடைக்கணும்னா, piston மேலே வர சில degrees முன்னாடியே spark கொடுக்கணும். அப்போதான் முழு energy-யும் piston-ஐ கீழே தள்ளும்."
+    },
+    {
+      "id": "sp1_timing_payoff",
+      "scene": "stat",
+      "caption": "PRECISE IGNITION TIMING",
+      "stat": "10° BTDC",
+      "stat_visual": "plain",
+      "sub": "BEFORE TOP DEAD CENTER",
+      "facts": [
+        "Set by bike ECU or CDI",
+        "Smooth power at high RPM",
+        "Prevents engine knock"
+      ],
+      "text": "இததான் ignition advance-ன்னு சொல்றோம். இந்த micro-second கணக்கு தப்பினால் power குறைஞ்சு engine knock ஆக ஆரம்பிக்கும்."
+    },
+    {
+      "id": "sp2_hook",
+      "scene": "hook",
+      "caption": "WHY PLUG GAP MATTERS?",
+      "sub": "ELECTRODE GAP SECRETS",
+      "text": "Spark plug-ல இருக்கிற அந்த சின்ன gap-ல இவ்வளவு பெரிய விஷயமா?"
+    },
+    {
+      "id": "sp2_plug_arc",
+      "scene": "part",
+      "part": "plug",
+      "caption": "HIGH VOLTAGE JUMP",
+      "title": "SPARK PLUG ELECTRODE",
+      "facts": [
+        "Up to 20000 volts",
+        "Voltage jumps the tiny gap",
+        "Ignites fuel mixture"
+      ],
+      "text": "Ignition coil-ல இருந்து வர 20000 volt-க்கும் அதிகமான voltage, இந்த center electrode-ல இருந்து ground electrode-க்கு தாவித்தான் spark உருவாக்குது."
+    },
+    {
+      "id": "sp2_gap_issues",
+      "scene": "myth",
+      "caption": "WRONG GAP CAUSES TROUBLE",
+      "myth": "ANY GAP WORKS FINE",
+      "fact_caption": "GAP AFFECTS SPARK ENERGY",
+      "myth_visual": "plain",
+      "facts": [
+        "Too wide: engine misfire",
+        "Too small: weak tiny flame",
+        "Poor cold starting"
+      ],
+      "text": "Gap ரொம்ப அதிகமா இருந்தா spark jump ஆகாம misfire ஆகும். Gap ரொம்ப குறைவா இருந்தா தீப்பொறி சின்னதா வந்து petrol முழுசா எரியாது."
+    },
+    {
+      "id": "sp2_check_gap",
+      "scene": "tip",
+      "caption": "USE FEELER GAUGE",
+      "icon": "wrench",
+      "facts": [
+        "Typical 0.7 to 0.9 mm",
+        "Check bike user manual",
+        "Adjust gently if needed"
+      ],
+      "text": "Bike manual பார்த்து feeler gauge வெச்சு zero point seven முதல் zero point nine millimeter வரை சரியான gap வெச்சா instant start நிச்சயம்."
+    },
+    {
+      "id": "sp3_hook",
+      "scene": "hook",
+      "caption": "READ YOUR SPARK PLUG",
+      "sub": "STARTING AND MILEAGE FAULTS",
+      "text": "Bike pickup குறையுதா? Plug கழட்டி பார்த்தாலே engine-க்குள்ள என்ன நடக்குதுன்னு கண்டுபிடிச்சிடலாம்."
+    },
+    {
+      "id": "sp3_black_carbon",
+      "scene": "myth",
+      "caption": "BLACK SOOT MEANS RICH",
+      "myth": "JUST WIPE AND REUSE",
+      "fact_caption": "CARBON FOULING CAUSES",
+      "myth_visual": "plain",
+      "facts": [
+        "Too much petrol supply",
+        "Choked air filter",
+        "Weak electrical spark"
+      ],
+      "text": "Plug tip கறுப்பா கரி படிஞ்சிருந்தா அதிக petrol போய் choke ஆகுதுன்னு அர்த்தம். இதே oily-யா ஈரமாக இருந்தா piston ring தேஞ்சு engine oil உள்ளே கசியுது."
+    },
+    {
+      "id": "sp3_healthy_color",
+      "scene": "part",
+      "part": "plug",
+      "caption": "HEALTHY LIGHT BROWN TIP",
+      "title": "PROPER COMBUSTION",
+      "facts": [
+        "Light tan or grey color",
+        "Perfect air fuel mix",
+        "Clean power output"
+      ],
+      "text": "சரியான burn நடக்குற engine-ல plug tip light brown அல்லது grey நிறத்துல சுத்தமா இருக்கும். அப்போதான் நல்ல mileage கிடைக்கும்."
+    },
+    {
+      "id": "sp3_service_tip",
+      "scene": "tip",
+      "caption": "REPLACE ON TIME",
+      "icon": "warn",
+      "facts": [
+        "Clean every 5000 km",
+        "Replace at 12000 km",
+        "Always use correct heat range"
+      ],
+      "text": "ஒவ்வொரு 5000 kilometer-க்கும் plug-ஐ சுத்தம் பண்ணி, 12000 kilometer-க்கு ஒருமுறை புது plug மாத்துறது bike health-க்கு ரொம்ப நல்லது."
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true
+}
