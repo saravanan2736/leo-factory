@@ -124,6 +124,13 @@ def problems(s):
             out.append(f"{sid}: caption too long")
         if sc == "part" and x.get("part") not in PARTS:
             out.append(f"{sid}: part must be one of {sorted(PARTS)}")
+        if sc == "clock":
+            try:
+                ok = 0.001 <= float(re.sub(r"[^\d.]", "", str(x.get("ghz")))) <= 7
+            except ValueError:
+                ok = False
+            if not ok or re.search(r"\bfps\b|60 ?hz", str(x.get("text", "")).lower()):
+                out.append(f"{sid}: clock is only for a processor clock; ghz must be its true speed in GHz (0.001-7)")
         if sc == "flow" and not (2 <= len(x.get("nodes") or []) <= 5 and set(x["nodes"]) <= NODE_SET):
             out.append(f"{sid}: flow needs 2-5 nodes from the node list")
         if sc in ("tip", "myth") and x.get("node") not in NODE_SET:

@@ -35,6 +35,7 @@ CONFIG = {
     "voice": "Puck",
     "long_video": False,            # Shorts only: the long videos got no views (True = also a 5-minute video)
     "hours_between_scripts": 6,     # a new episode every 6 hours (YouTube allows ~6 uploads/day; extra approved videos upload the next day)
+    "realistic": False,             # True = realistic 3D look (needs the library on Kaggle); False = the older drawn look
     "render_on": "kaggle",          # kaggle = free Kaggle notebook; github = render inside the build job
     "max_open": 6,                  # episodes in progress at once (script or video waiting for you)
     "youtube": {"enabled": True, "privacy": "public", "schedule_hour_utc": 12,
@@ -187,7 +188,7 @@ def build(code):
     if CONFIG["render_on"] == "kaggle":
         try:
             import kaggle_render
-            ref = kaggle_render.start(code, EPISODES / code / "script.json", voice)
+            ref = kaggle_render.start(code, EPISODES / code / "script.json", voice, CONFIG["realistic"])
             e.update(status="rendering", notes="", kaggle=ref, render_started=now().isoformat())
             save(st)
             log(f"{code}: rendering on Kaggle ({ref}); this job waits for it")
@@ -556,6 +557,11 @@ if __name__ == "__main__":
         started = os.environ.get("JOB_STARTED")  # epoch seconds; the job is killed at 330 min
         used = (time.time() - float(started)) / 60 if started else 0
         wait_and_collect(sys.argv[2].split(","), minutes=max(0, 300 - used))
+    elif cmd == "library":     # realistic 3D clips: Drive 0_library → private Kaggle dataset used by every render
+        import kaggle_render
+        lib = WORK / "library"
+        drive_down("0_library", lib)
+        kaggle_render.upload_library(lib)
     elif cmd == "pics_test":
         pics_test(*sys.argv[2:4])
     elif cmd == "kaggle_test":

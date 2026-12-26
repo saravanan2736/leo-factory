@@ -26,14 +26,19 @@ Each Short answers ONE specific question or reveals ONE surprising thing about t
 clearly different angles (e.g. how it works / a common myth or mistake / a surprising fact with the reason behind
 it), and never repeat the same explanation.
 
-Shape of each Short, 3-5 segments, {MIN_CHARS + 60}-{MAX_CHARS - 80} characters of narration in total:
-1. HOOK (first segment, at most 130 characters): the first sentence is a concrete question, a surprising true fact
-   or a wrong belief that stops the scroll. No greeting, no channel name, no "today we will see". Its caption is
-   the hook in a few words.
-2. The explanation: one clear chain of cause and effect, simple words, one everyday example. Something new on
-   screen every segment (never the same scene twice in a row).
-3. PAYOFF (last segment): the answer to the hook, short and satisfying. End there. No "subscribe", no summary
-   of what was said, no goodbye.
+Most people swipe away in the first 2 seconds. Shape of each Short, 4-6 segments, {MIN_CHARS + 60}-{MAX_CHARS - 80}
+characters of narration in total, each segment one idea and at most 170 characters (the picture changes with it):
+1. HOOK (first segment, at most 110 characters): the first sentence has at most 9 words and is a question the viewer
+   can't answer, a surprising true fact, or something they do every day and do wrong. Speak to them ("நீங்க",
+   "உங்க வீட்ல"), name the object at once, and do NOT give the answer yet. No greeting, no channel name, no "today we
+   will see", no "do you know that". Its caption is the hook in 2-5 strong words, not the topic's name.
+2. The second segment raises the tension (why the obvious answer is wrong, or what goes on that nobody sees).
+3. The explanation: one clear chain of cause and effect, simple words, one everyday example. About halfway, one short
+   line that makes them wait for the end ("ஆனா இங்கதான் twist"). Something new on screen every segment (never the same
+   scene twice in a row). Name real things (fan, bike, phone, rice...) often: they are shown when they are said.
+4. PAYOFF (last segment): the answer to the hook, short and satisfying, and its last sentence leads naturally back to
+   the first sentence, because Shorts play in a loop. End there. No "subscribe", no summary, no goodbye.
+In "hook" scenes the FIRST node is the star: it is shown huge, so it must be the thing the first sentence is about.
 Never use the scenes outro, recap or outro_recap. Use at least 3 different scenes in each Short.
 
 Reply with only this JSON object:
@@ -72,12 +77,19 @@ def problems(s, w):
         mine = [by[i] for i in sh["segments"]]
         scenes = [x.get("scene") for x in mine]
         size = sum(len(x.get("text", "")) for x in mine)
-        if not 3 <= len(mine) <= 6:
-            out.append(f"short {n}: has {len(mine)} segments (want 3-5)")
+        if not 4 <= len(mine) <= 6:
+            out.append(f"short {n}: has {len(mine)} segments (want 4-6)")
         if not MIN_CHARS <= size <= MAX_CHARS:
             out.append(f"short {n}: narration is {size} characters (want {MIN_CHARS + 60}-{MAX_CHARS - 80})")
-        if len(mine[0].get("text", "")) > 170:
-            out.append(f"short {n}: the hook segment is too long (max 130 characters)")
+        if len(mine[0].get("text", "")) > 140:
+            out.append(f"short {n}: the hook segment is too long (max 110 characters)")
+        if len(re.split(r"(?<=[.!?])\s", mine[0].get("text", "").strip())[0].split()) > 12:
+            out.append(f"short {n}: the first sentence is too long (max 9 words)")
+        if len(str(mine[0].get("caption", "")).split()) > 6:
+            out.append(f"short {n}: the hook caption is too long (2-5 words)")
+        for x in mine:
+            if len(x.get("text", "")) > 230:
+                out.append(f"{x.get('id')}: too long for one picture ({len(x['text'])} characters, max 170): split it")
         if {"outro", "recap", "outro_recap"} & set(scenes):
             out.append(f"short {n}: must not use outro or recap scenes")
         if any(a == b for a, b in zip(scenes, scenes[1:])):
@@ -95,7 +107,8 @@ REVIEW = """You are a strict fact-checker and Shorts editor for an educational T
 Below are 3 separate Shorts (narration is Tamil/Tanglish). Report ONLY real problems:
 1. Facts: anything false, doubtful, exaggerated, or a made-up number/date/name.
 2. Scene fit: a segment whose narration does not match its scene's FIXED visuals (catalogue below).
-3. A Short that does not make sense alone, whose hook is weak or never answered, or that repeats another Short.
+3. A Short that does not make sense alone, whose hook is weak, gives the answer away at once or is never answered, or
+   that repeats another Short.
 Reply with only a JSON list of short English strings "segment_id: problem -> fix". Empty list if all good.
 
 SCENE CATALOGUE:

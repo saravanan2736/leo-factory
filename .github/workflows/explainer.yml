@@ -28,6 +28,10 @@ on:
         description: "Instead: Instagram check. 'me' = check the token; an episode code (e.g. EX001) = post its next Reel now"
         type: string
         default: ""
+      library:
+        description: "Instead: send the 3D library from Drive 0_library to Kaggle (after new objects were made): yes"
+        type: string
+        default: ""
   push:
     branches: [explainer-run]     # test runs
 
@@ -74,12 +78,14 @@ jobs:
           KAGGLE_TEST: ${{ inputs.kaggle_test }}
           PICS_TEST: ${{ inputs.pics_test }}
           IG_TEST: ${{ inputs.ig_test }}
+          LIBRARY: ${{ inputs.library }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GH_TOKEN: ${{ github.token }}   # temporary public release links for Instagram
         run: |
           if [ -n "$PICS_TEST" ]; then
             sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q numpy scipy
             python explainer/factory.py pics_test "$PICS_TEST"
+          elif [ -n "$LIBRARY" ]; then python explainer/factory.py library
           elif [ -n "$IG_TEST" ]; then python explainer/factory.py ig_test $IG_TEST
           elif [ -n "$KAGGLE_TEST" ]; then python explainer/factory.py kaggle_test "$KAGGLE_TEST"
           elif [ -n "$VISIBILITY" ]; then python explainer/factory.py visibility $VISIBILITY
@@ -135,7 +141,7 @@ jobs:
     if: >-
       always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' &&
       inputs.build == '' && inputs.visibility == '' && inputs.kaggle_test == '' && inputs.pics_test == '' &&
-      inputs.ig_test == ''))
+      inputs.ig_test == '' && inputs.library == ''))
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
