@@ -603,9 +603,11 @@
       "code": "EX025",
       "topic": "What does GHz really mean?",
       "angle": "the clock beat, billions of ticks per second, why more GHz is not always faster",
-      "status": "todo",
+      "status": "building",
       "notes": "",
-      "format": "pc"
+      "format": "pc",
+      "title": "What does GHz really mean?",
+      "script_at": "2026-12-26T15:27:39.080540+00:00"
     },
     {
       "code": "EX026",

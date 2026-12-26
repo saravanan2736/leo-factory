@@ -1,0 +1,257 @@
+{
+  "title": "What does GHz really mean?",
+  "short_title": "GHz meaning",
+  "description": "Ever wondered what GHz on your CPU actually does? Let's decode processor clock speeds in Tamil! #GHz #CPU #PC #Tech #Tamil #ScarfAndBolts #Processor",
+  "tags": [
+    "GHz meaning",
+    "CPU speed",
+    "processor clock speed",
+    "Tamil tech",
+    "how CPU works",
+    "computer basics",
+    "Scarf and Bolts",
+    "Hz vs GHz",
+    "tech facts Tamil"
+  ],
+  "shorts": [
+    {
+      "name": "One second-l 500 kodi beats!",
+      "description": "How fast does a CPU clock actually tick every single second?",
+      "segments": [
+        "s1_hook",
+        "s1_flow",
+        "s1_clock",
+        "s1_bars",
+        "s1_payoff"
+      ]
+    },
+    {
+      "name": "Why 5 GHz is not always faster",
+      "description": "Debunking the myth that higher GHz automatically means a faster computer.",
+      "segments": [
+        "s2_hook",
+        "s2_myth",
+        "s2_cpu",
+        "s2_flow",
+        "s2_bars2",
+        "s2_payoff"
+      ]
+    },
+    {
+      "name": "The CPU heartbeat inside your laptop",
+      "description": "Understanding the clock signal that keeps every part of your computer in sync.",
+      "segments": [
+        "s3_hook",
+        "s3_part",
+        "s3_clock",
+        "s3_heat",
+        "s3_flow",
+        "s3_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1_hook",
+      "scene": "hook",
+      "caption": "5000000000 TICKS",
+      "sub": "GHz counting fast",
+      "text": "உங்க CPU ஒரு সেকেন্ড-ல எத்தனை முறை துடிக்குதுன்னு உங்களுக்கு தெரியுமா?"
+    },
+    {
+      "id": "s1_flow",
+      "scene": "flow",
+      "caption": "BILLIONS OF CYCLES",
+      "nodes": [
+        "cpu",
+        "cache",
+        "ram"
+      ],
+      "labels": [
+        "CPU",
+        "CACHE",
+        "RAM"
+      ],
+      "sub": "Billions of cycles per second",
+      "text": "ஒரு GHz அப்படின்னா ஒரு செகண்டுக்கு ஒரு பில்லியன் வேலை சுழற்சிகள் நடக்கும்."
+    },
+    {
+      "id": "s1_clock",
+      "scene": "clock",
+      "caption": "CLOCK SPEED",
+      "ghz": 4.5,
+      "text": "இப்போ இருக்குற லேப்டாப் CPU-க்கள் பொதுவா 4GHz-க்கும் மேலதான் ஓடுது."
+    },
+    {
+      "id": "s1_bars",
+      "scene": "bars",
+      "caption": "SPEED COMPARISON",
+      "items": [
+        {
+          "label": "Old CPU",
+          "value": 1,
+          "unit": "GHz"
+        },
+        {
+          "label": "New CPU",
+          "value": 5,
+          "unit": "GHz"
+        }
+      ],
+      "note": "Clock speed growth over time",
+      "text": "அதாவது ஒவ்வொரு செகண்டுக்கும் 500 கோடி கணக்குகளை ரொம்ப ஈஸியா பாக்குது."
+    },
+    {
+      "id": "s1_payoff",
+      "scene": "hook",
+      "caption": "BILLIONS OF TICKS",
+      "sub": "Back to start",
+      "text": "அந்த ஒரு செகண்ட் துடிப்புதான் உங்க CPU ஒரு செகண்ட்-ல எத்தனை முறை துடிக்குதுன்னு காட்டுது."
+    },
+    {
+      "id": "s2_hook",
+      "scene": "hook",
+      "caption": "BIGGER GHz NOT FASTER",
+      "sub": "Common tech myth",
+      "text": "அதிகமான GHz இருந்தா உங்க லேப்டாப் எப்பவுமே வேகமா ஓடுமா என்ன?"
+    },
+    {
+      "id": "s2_myth",
+      "scene": "myth",
+      "caption": "THE SPEED TRAP",
+      "myth": "High GHz means best PC",
+      "fact_caption": "ARCHITECTURE MATTERS MORE",
+      "node": "cpu",
+      "facts": [
+        "Instructions per cycle matter",
+        "Core count changes performance",
+        "Efficiency beats pure speed"
+      ],
+      "text": "ஆனா இங்கதான் ஒரு twist இருக்கு. இது ரொம்ப தப்பான ஒரு நினைப்பு நண்பா."
+    },
+    {
+      "id": "s2_cpu",
+      "scene": "cpu_core",
+      "caption": "CORE POWER",
+      "cores": 8,
+      "ghz": "3.8",
+      "title": "Modern CPU Cores",
+      "facts": [
+        "Multiple cores share load",
+        "Smart task distribution",
+        "Lower heat output"
+      ],
+      "text": "கம்மி GHz வச்சிருந்தாலும் புது CPU பழையதை விட சூப்பரா வேலை செய்யும்."
+    },
+    {
+      "id": "s2_flow",
+      "scene": "flow",
+      "caption": "SMART WORK",
+      "nodes": [
+        "app",
+        "cpu",
+        "screen"
+      ],
+      "labels": [
+        "APP",
+        "CPU",
+        "SCREEN"
+      ],
+      "sub": "Efficiency over raw speed",
+      "text": "ஒரு சைக்கிள்ல எத்தனை வேலைகள் செய்யுதுங்கிறதுதான் ரொம்ப முக்கியம்."
+    },
+    {
+      "id": "s2_bars2",
+      "scene": "bars",
+      "caption": "IPC COMPARISON",
+      "items": [
+        {
+          "label": "Old IPC",
+          "value": 2,
+          "unit": "tasks"
+        },
+        {
+          "label": "New IPC",
+          "value": 8,
+          "unit": "tasks"
+        }
+      ],
+      "note": "Tasks per clock cycle",
+      "text": "ஒரே கிளாக் ஸ்பீட்ல புது ப்ராசஸர் நாலு மடங்கு அதிக வேலைகளை செய்ய முடியும்."
+    },
+    {
+      "id": "s2_payoff",
+      "scene": "hook",
+      "caption": "SMART SPEED",
+      "sub": "Back to start",
+      "text": "அதனால அதிகமான GHz இருந்தா உங்க லேப்டாப் எப்பவுமே வேகமா ஓடுமான்னு யோசிங்க."
+    },
+    {
+      "id": "s3_hook",
+      "scene": "hook",
+      "caption": "THE CPU HEARTBEAT",
+      "sub": "Clock signal inside",
+      "text": "உங்க போன் அல்லது லேப்டாப்புக்கு ஒரு ஹார்ட்பீட் இருக்குன்னு தெரியுமா?"
+    },
+    {
+      "id": "s3_part",
+      "scene": "part",
+      "caption": "PROCESSOR CLOCK",
+      "part": "cpu",
+      "title": "Processor Clock",
+      "facts": [
+        "Synchronizes all internal parts",
+        "Driven by a quartz crystal",
+        "Measures in gigahertz"
+      ],
+      "text": "அதுதான் இந்த கிளாக் ஸ்பீடு, எல்லாரையும் ஒரே லைன்ல வேலை வாங்கும்."
+    },
+    {
+      "id": "s3_clock",
+      "scene": "clock",
+      "caption": "TICK TOCK",
+      "ghz": 3.2,
+      "text": "இந்த கடிகாரம் அடிக்கிற ஒவ்வொரு தடிப்புக்கும் சிப் டேட்டாவை நகத்துது."
+    },
+    {
+      "id": "s3_heat",
+      "scene": "heat",
+      "caption": "GETTING HOT",
+      "temp": 85,
+      "title": "Thermal Limits",
+      "facts": [
+        "High clock speed makes heat",
+        "Fans spin faster to cool",
+        "Throttling protects chip"
+      ],
+      "text": "வேகம் அதிகமாச்சுன்னா சூடு அதிகமாகும், உடனே ஃபேனும் சத்தமா சுற்றும்."
+    },
+    {
+      "id": "s3_flow",
+      "scene": "flow",
+      "caption": "POWER FLOW",
+      "nodes": [
+        "psu",
+        "board",
+        "cpu"
+      ],
+      "labels": [
+        "PSU",
+        "BOARD",
+        "CPU"
+      ],
+      "sub": "Power delivery for speed",
+      "text": "பவர் சப்ளை தர்ற கரண்ட்டை வச்சுதான் இந்த துடிப்பின் வேகத்தை மெயின்டைன் பண்ணுது."
+    },
+    {
+      "id": "s3_payoff",
+      "scene": "hook",
+      "caption": "CPU HEARTBEAT",
+      "sub": "Back to start",
+      "text": "அதனாலதான் உங்க போன் அல்லது லேப்டாப்புக்கு ஒரு ஹார்ட்பீட் இருக்குன்னு சொல்றோம்."
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "pc"
+}
