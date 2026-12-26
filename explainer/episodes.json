@@ -466,7 +466,7 @@
       "topic": "Engine braking explained",
       "angle": "closing the throttle, compression slowing the bike, downshifting; when to use it",
       "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:848013861282'.\",\n    \"errors\": [\n      {\n        \"message\": \"Quota exce",
+      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
       "title": "Engine Braking Explained",
       "script_at": "2026-12-23T17:27:26.164636+00:00",
       "kaggle": "singlesaro/sab-ex018-render",
