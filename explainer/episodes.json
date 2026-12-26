@@ -617,11 +617,15 @@
       "code": "EX026",
       "topic": "Why does the moon change shape?",
       "angle": "moon phases: sunlight on half the moon, our angle changes over about 29.5 days; use orbit, cycle",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "format": "world",
       "title": "Moon Phases: How the Moon Changes Shape",
-      "script_at": "2026-12-26T21:00:30.438982+00:00"
+      "script_at": "2026-12-26T21:00:30.438982+00:00",
+      "kaggle": "singlesaro/sab-ex026-render",
+      "render_started": "2026-12-26T21:09:55.328955+00:00",
+      "tries": 0,
+      "built_at": "2026-12-26T21:26:56.819636+00:00"
     },
     {
       "code": "EX027",
