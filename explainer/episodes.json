@@ -465,8 +465,8 @@
       "code": "EX018",
       "topic": "Engine braking explained",
       "angle": "closing the throttle, compression slowing the bike, downshifting; when to use it",
-      "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:848013861282'.\",\n    \"errors\": [\n      {\n        \"message\": \"Quota exce",
+      "status": "published",
+      "notes": "",
       "title": "Engine Braking Explained",
       "script_at": "2026-12-23T17:27:26.164636+00:00",
       "kaggle": "singlesaro/sab-ex018-render",
@@ -474,15 +474,26 @@
       "tries": 0,
       "built_at": "2026-12-23T18:00:44.888265+00:00",
       "youtube": {
-        "short_1.mp4": "5KsW_f_N8Sw"
+        "short_1.mp4": "5KsW_f_N8Sw",
+        "short_2.mp4": "laET0CUQdXc",
+        "short_3.mp4": "_loqEFqiKqc"
+      },
+      "published_at": "2026-12-26T08:14:48.944616+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
       }
     },
     {
       "code": "EX019",
       "topic": "What is inside the Earth?",
       "angle": "crust, mantle, outer core, inner core, depths and temperatures; use layers, stat",
-      "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:848013861282'.\",\n    \"errors\": [\n      {\n        \"message\": \"Quota exce",
+      "status": "published",
+      "notes": "",
       "format": "world",
       "title": "Earth-க்குள்ள என்ன இருக்கு?",
       "script_at": "2026-12-24T00:33:07.732528+00:00",
@@ -490,14 +501,27 @@
       "render_started": "2026-12-24T00:41:45.163754+00:00",
       "tries": 0,
       "built_at": "2026-12-24T00:53:57.613308+00:00",
-      "youtube": {}
+      "youtube": {
+        "short_1.mp4": "qtc9u-i2vi4",
+        "short_2.mp4": "lp7jFCmjim8",
+        "short_3.mp4": "r1mmmR8fOfE"
+      },
+      "published_at": "2026-12-26T08:15:03.610784+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX020",
       "topic": "Binary: how computers count with only 0 and 1",
       "angle": "switches on/off, bits and bytes, place values, letters as numbers",
-      "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:848013861282'.\",\n    \"errors\": [\n      {\n        \"message\": \"Quota exce",
+      "status": "published",
+      "notes": "",
       "format": "pc",
       "title": "Binary Code 0 and 1 Explained",
       "script_at": "2026-12-24T06:14:57.678629+00:00",
@@ -505,7 +529,20 @@
       "render_started": "2026-12-24T06:27:43.358870+00:00",
       "tries": 0,
       "built_at": "2026-12-24T06:39:54.949677+00:00",
-      "youtube": {}
+      "youtube": {
+        "short_1.mp4": "N7fJfoAypIA",
+        "short_2.mp4": "DKd6LSTZOvw",
+        "short_3.mp4": "pkAQGvDYd90"
+      },
+      "published_at": "2026-12-26T08:16:50.617668+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX021",
@@ -553,7 +590,7 @@
       "topic": "How does a pressure cooker cook faster?",
       "angle": "higher pressure raises water's boiling point to about 120 C; use particles pressure, gauge",
       "status": "todo",
-      "notes": "",
+      "notes": "script: gemini-3.8-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
       "format": "world"
     },
     {
