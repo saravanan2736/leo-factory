@@ -1,0 +1,285 @@
+{
+  "title": "Moon Phases: How the Moon Changes Shape",
+  "short_title": "Moon Phases Explained",
+  "description": "Ever wondered why the Moon changes its shape every night? Discover the real science behind lunar phases and tidal locking!\n#MoonPhases #SpaceScience #Astronomy #Tamil #ScarfAndBolts #MoonFacts",
+  "tags": [
+    "Moon phases explained Tamil",
+    "Why does the moon change shape",
+    "Lunar cycle science",
+    "Tidal locking moon",
+    "Full moon new moon Tamil",
+    "Earth shadow myth moon",
+    "Space facts Tamil",
+    "Scarf and Bolts"
+  ],
+  "shorts": [
+    {
+      "name": "Why Does the Moon Change Shape Every Night?",
+      "description": "The real reason the Moon seems to grow and shrink in our sky.",
+      "segments": [
+        "s1_hook",
+        "s1_tension",
+        "s1_explanation",
+        "s1_twist",
+        "s1_payoff"
+      ]
+    },
+    {
+      "name": "Does Earth's Shadow Cause Moon Phases?",
+      "description": "Busting the common myth that Earth casts a shadow causing everyday lunar phases.",
+      "segments": [
+        "s2_hook",
+        "s2_tension",
+        "s2_explanation",
+        "s2_twist",
+        "s2_payoff"
+      ]
+    },
+    {
+      "name": "Why Do We Never See the Far Side of the Moon?",
+      "description": "Discover why the Moon only shows one face to Earth even while changing shapes.",
+      "segments": [
+        "s3_hook",
+        "s3_tension",
+        "s3_explanation",
+        "s3_twist",
+        "s3_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1_hook",
+      "scene": "hook",
+      "caption": "MOON SHAPES MYSTERY",
+      "sub": "WHY DOES IT CHANGE?",
+      "nodes": [
+        "moon",
+        "earth",
+        "sun",
+        "satellite"
+      ],
+      "text": "வானத்துல நீங்க தினமும் பார்க்குற Moon ஏன் Shape மாத்துது?"
+    },
+    {
+      "id": "s1_tension",
+      "scene": "part",
+      "node": "sun",
+      "title": "MOON REFLECTS SUNLIGHT",
+      "facts": [
+        "NO OWN LIGHT",
+        "ALWAYS HALF LIT",
+        "SUNLIGHT BOUNCES"
+      ],
+      "caption": "REFLECTED LIGHT",
+      "text": "நிலாவுக்கு சொந்தமா Light கிடையாது. Sun அடிக்கிற வெளிச்சத்தை அது ஒரு பெரிய Mirror மாதிரி பூமியை நோக்கி திருப்பி அனுப்புது."
+    },
+    {
+      "id": "s1_explanation",
+      "scene": "orbit",
+      "center": "earth",
+      "center_label": "EARTH",
+      "bodies": [
+        {
+          "node": "moon",
+          "label": "MOON",
+          "speed": 0.8
+        }
+      ],
+      "sub": "MOON ORBITING EARTH",
+      "caption": "ORBIT ANGLE",
+      "text": "Moon எப்போதுமே பாதி அளவு வெளிச்சமாதான் இருக்கும். நிலா Earth-அ சுத்தி வரும்போது, அந்த வெளிச்சப் பகுதிய நாம வேற வேற Angle-ல பார்க்கிறோம்."
+    },
+    {
+      "id": "s1_twist",
+      "scene": "cycle",
+      "steps": [
+        {
+          "node": "moon",
+          "label": "NEW MOON"
+        },
+        {
+          "node": "moon",
+          "label": "CRESCENT"
+        },
+        {
+          "node": "moon",
+          "label": "HALF MOON"
+        },
+        {
+          "node": "moon",
+          "label": "FULL MOON"
+        }
+      ],
+      "center": "29.5 DAYS",
+      "sub": "LUNAR CYCLE",
+      "caption": "CHANGING PHASES",
+      "text": "ஆனா இங்கதான் twist இருக்கு! இந்த மொத்த Cycle முடிய 29.5 days ஆகுது. இதனாலதான் New Moon-ல ஆரம்பிச்சு Full Moon வரை நிலா வளர்ற மாதிரி தெரியுது."
+    },
+    {
+      "id": "s1_payoff",
+      "scene": "stat",
+      "stat": "29.5 DAYS",
+      "sub": "ONE COMPLETE CYCLE",
+      "facts": [
+        "MOON NEVER SHRINKS",
+        "ONLY OUR VIEW CHANGES"
+      ],
+      "caption": "CYCLE REPEATS",
+      "text": "உண்மையில நிலா வளரவோ தேயவோ இல்லை, நம்ம பார்வைக் கோணம் மட்டும்தான் மாறுது! இதனாலதான் வானத்துல நீங்க தினமும் பார்க்குற Moon ஏன் Shape மாத்துதுன்னு புரியுது."
+    },
+    {
+      "id": "s2_hook",
+      "scene": "hook",
+      "caption": "EARTH SHADOW MYTH",
+      "sub": "IS IT REALLY EARTH'S SHADOW?",
+      "nodes": [
+        "moon",
+        "earth",
+        "sun"
+      ],
+      "text": "Moon தேயும்போது Earth-ோட Shadow அதுமேல விழுதுன்னு நீங்க நினைக்கிறீங்களா?"
+    },
+    {
+      "id": "s2_tension",
+      "scene": "myth",
+      "myth": "EARTH SHADOW MAKES PHASES",
+      "fact_caption": "THAT IS AN ECLIPSE",
+      "node": "earth",
+      "facts": [
+        "SHADOW IS ECLIPSE",
+        "PHASES ARE DIFFERENT"
+      ],
+      "caption": "MYTH VS REALITY",
+      "text": "ரொம்ப பேரு Crescent shape-க்கு காரணமே Earth-ோட நிழல்தான் நினைக்குறாங்க. ஆனா பூமியோட நிழல் நிலா மேல விழுந்தா அது Lunar eclipse!"
+    },
+    {
+      "id": "s2_explanation",
+      "scene": "compare",
+      "left": {
+        "node": "earth",
+        "title": "LUNAR ECLIPSE",
+        "facts": [
+          "EARTH IN MIDDLE",
+          "SHADOW ON MOON",
+          "RARE EVENT"
+        ]
+      },
+      "right": {
+        "node": "moon",
+        "title": "MOON PHASES",
+        "facts": [
+          "NATURAL NIGHT SIDE",
+          "SEEN EVERY MONTH",
+          "ANGLE SHIFT"
+        ]
+      },
+      "verdict": "NOT THE SAME THING",
+      "caption": "ECLIPSE VS PHASES",
+      "text": "Eclipse வருஷத்துக்கு ரெண்டு மூணு தடவைதான் நடக்கும். ஆனா Moon phases தினமும் தொடர்ந்து நடக்கும் ஒரு இயற்கையான நிகழ்வு."
+    },
+    {
+      "id": "s2_twist",
+      "scene": "part",
+      "node": "moon",
+      "title": "DAY AND NIGHT",
+      "facts": [
+        "SUNNY DAY SIDE",
+        "DARK NIGHT SIDE"
+      ],
+      "caption": "MOON NIGHT SIDE",
+      "text": "ஆனா இங்கதான் twist! Earth-ல Day and Night இருக்க மாதிரி நிலாவுக்கும் உண்டு. நாம பார்க்குற இருட்டு நிலாவோட சொந்த Night side!"
+    },
+    {
+      "id": "s2_payoff",
+      "scene": "tip",
+      "node": "eye",
+      "icon": "warn",
+      "title": "SEEING NIGHT SIDE",
+      "facts": [
+        "MOON CASTS OWN SHADOW",
+        "EARTH NOT BLOCKING"
+      ],
+      "caption": "SOLVED MYSTERY",
+      "text": "பூமி மறைக்கல, நிலாவோட சொந்த இருட்டுப் பகுதியைதான் நாம பார்க்குறோம்! அப்போ Moon தேயும்போது Earth-ோட Shadow அதுமேல விழுதுன்னு நீங்க நினைக்கிறீங்களா?"
+    },
+    {
+      "id": "s3_hook",
+      "scene": "hook",
+      "caption": "HIDDEN MOON SIDE",
+      "sub": "WHERE IS THE OTHER FACE?",
+      "nodes": [
+        "moon",
+        "earth",
+        "satellite",
+        "sun"
+      ],
+      "text": "நிலாவோட மறுபக்கத்தை உங்க வாழ்க்கையில நீங்க பார்த்ததே இல்லையா?"
+    },
+    {
+      "id": "s3_tension",
+      "scene": "part",
+      "node": "moon",
+      "title": "ONE FACING SIDE",
+      "facts": [
+        "SAME SURFACE CRATERS",
+        "FAR SIDE NEVER VISIBLE",
+        "TIDAL LOCK"
+      ],
+      "caption": "SAME FACE ALWAYS",
+      "text": "வானத்துல Moon Crescent ஆனாலும் Full Moon ஆனாலும், நிலாவோட ஒரே ஒரு முகத்தை மட்டும்தான் நாம காலம் காலமா பார்த்துட்டு இருக்கோம்."
+    },
+    {
+      "id": "s3_explanation",
+      "scene": "stat",
+      "stat": "27.3 DAYS",
+      "sub": "ORBIT EQUALS ROTATION",
+      "facts": [
+        "SPIN TIME: 27.3 DAYS",
+        "ORBIT TIME: 27.3 DAYS",
+        "TIDAL LOCKING"
+      ],
+      "caption": "PERFECT MATCH",
+      "text": "Moon தன்னைத்தானே ஒருமுறை சுத்தி வர 27.3 days ஆகுது. அதே 27.3 days-லதான் பூமியையும் ஒருமுறை Orbit பண்ணி முடிக்குது!"
+    },
+    {
+      "id": "s3_twist",
+      "scene": "orbit",
+      "center": "earth",
+      "center_label": "EARTH",
+      "bodies": [
+        {
+          "node": "moon",
+          "label": "MOON",
+          "speed": 0.5
+        }
+      ],
+      "sub": "TIDALLY LOCKED ORBIT",
+      "caption": "LOCKED ROTATION",
+      "text": "ஆனா இங்கதான் twist! இந்த இரண்டு Speed-ம் சமமா இருக்கிறதாலதான், நிலா எப்போதும் தன்னோட Back side-அ பூமிகிட்ட காட்டாம மறைக்குது."
+    },
+    {
+      "id": "s3_payoff",
+      "scene": "steps",
+      "items": [
+        [
+          "moon",
+          "MOON SPINS ONCE"
+        ],
+        [
+          "earth",
+          "ORBITS EARTH ONCE"
+        ],
+        [
+          "eye",
+          "FAR SIDE STAYS HIDDEN"
+        ]
+      ],
+      "caption": "SECRET REVEALED",
+      "text": "இத Tidal locking என்பாங்க. Phases மாறினாலும் மறுபக்கம் தெரியாது. இதனாலதான் நிலாவோட மறுபக்கத்தை உங்க வாழ்க்கையில நீங்க பார்த்ததே இல்லையான்னு ஆச்சரியப்படுறோம்!"
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "world"
+}
