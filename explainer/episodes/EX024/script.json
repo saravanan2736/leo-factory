@@ -1,0 +1,256 @@
+{
+  "title": "How Pressure Cookers Work",
+  "short_title": "Pressure Cooker Physics",
+  "description": "Discover the physics behind pressure cookers: how trapped steam reaches 120 C, why altitude affects cooking, and how safety valves work.\n\n#Physics #KitchenTech #Science #PressureCooker #ScarfAndBolts #Tanglish",
+  "tags": [
+    "pressure cooker",
+    "boiling point of water",
+    "how pressure cooker works",
+    "pressure cooker whistle",
+    "cooking science",
+    "physics in daily life",
+    "science in tamil",
+    "scarf and bolts"
+  ],
+  "shorts": [
+    {
+      "name": "Why Pressure Cookers Cook 3x Faster!",
+      "description": "How trapped steam raises water boiling temperature to 120 C.",
+      "segments": [
+        "cooker_heat_hook",
+        "cooker_heat_open_pot",
+        "cooker_heat_steam_trap",
+        "cooker_heat_boiling_point",
+        "cooker_heat_payoff"
+      ]
+    },
+    {
+      "name": "Why Cooking on Mountains Takes Forever!",
+      "description": "How low air pressure drops boiling point and why pressure cookers save the day.",
+      "segments": [
+        "cooker_alt_hook",
+        "cooker_alt_low_pressure",
+        "cooker_alt_comparison",
+        "cooker_alt_solution",
+        "cooker_alt_payoff"
+      ]
+    },
+    {
+      "name": "What Happens If Cooker Whistle Gets Blocked?",
+      "description": "The dual safety engineering of weight valves and lid safety release plugs.",
+      "segments": [
+        "cooker_safe_hook",
+        "cooker_safe_pressure_rise",
+        "cooker_safe_whistle_mech",
+        "cooker_safe_safety_plug",
+        "cooker_safe_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "cooker_heat_hook",
+      "scene": "hook",
+      "caption": "SUPER FAST COOKING",
+      "sub": "Pressure cooker secret",
+      "nodes": [
+        "food",
+        "water",
+        "fire",
+        "thermometer"
+      ],
+      "text": "உங்க வீட்ல pressure cooker 3 மடங்கு வேகமா எப்படி சமைக்குது?"
+    },
+    {
+      "id": "cooker_heat_open_pot",
+      "scene": "particles",
+      "caption": "100 C LIMIT",
+      "mode": "heat",
+      "from": 25,
+      "to": 100,
+      "labels": [
+        "OPEN POT BOILING AT 100 C"
+      ],
+      "text": "சாதா பாத்திரத்துல தண்ணி 100 °C எட்டினதும் நீராவியா ஓடிடும். தீயை எவ்வளவு கூட்டுனாலும் சூடு ஏறாது."
+    },
+    {
+      "id": "cooker_heat_steam_trap",
+      "scene": "gauge",
+      "caption": "TRAPPED STEAM",
+      "value": 120,
+      "min": 0,
+      "max": 150,
+      "unit": "°C",
+      "label": "COOKER TEMP",
+      "sub": "Pressure boosts boiling point",
+      "text": "ஆனா cooker மூடியை tight-ஆ மூடும்போது steam உள்ளேயே மாட்டிக்கும். ஆனா இதுல ஒரு twist இருக்கு."
+    },
+    {
+      "id": "cooker_heat_boiling_point",
+      "scene": "particles",
+      "caption": "BOILING POINT RISES",
+      "mode": "pressure",
+      "note": "PRESSURE RAISES BOILING POINT",
+      "text": "அடர்ந்த steam அதிக pressure தருது. இதனால தண்ணி 100 °C-ல கொதிக்காம 120 °C வரை சூடேறும்."
+    },
+    {
+      "id": "cooker_heat_payoff",
+      "scene": "stat",
+      "caption": "FAST COOKING SECRET",
+      "stat": "120 °C",
+      "sub": "Superheated Steam",
+      "facts": [
+        "Cooks 3x faster",
+        "Saves time and fuel"
+      ],
+      "text": "இந்த 120 °C extreme heat பருப்பையும் சாதத்தையும் சட்டுனு வேக வைக்குது. இதனாலதான் உங்க வீட்ல pressure cooker 3 மடங்கு வேகமா சமைக்குது."
+    },
+    {
+      "id": "cooker_alt_hook",
+      "scene": "hook",
+      "caption": "MOUNTAIN COOKING MYSTERY",
+      "sub": "Boiling point at high altitude",
+      "nodes": [
+        "mountain",
+        "food",
+        "fire",
+        "water"
+      ],
+      "text": "நீங்க மலை மேல வச்சு சாதா பாத்திரத்துல சமைச்சா ஏன் வேகாது?"
+    },
+    {
+      "id": "cooker_alt_low_pressure",
+      "scene": "gauge",
+      "caption": "LOW AIR PRESSURE",
+      "value": 90,
+      "min": 0,
+      "max": 150,
+      "unit": "°C",
+      "label": "MOUNTAIN BOILING",
+      "sub": "Low air pressure drops boiling point",
+      "text": "ஊட்டி மாதிரி உயரமான இடத்துல air pressure ரொம்ப கம்மி. அங்க தண்ணி 100 °C வர்றதுக்கு முன்னாடியே 90 °C-ல கொதிச்சுடும்."
+    },
+    {
+      "id": "cooker_alt_comparison",
+      "scene": "compare",
+      "caption": "HEAT DIFFERENCE",
+      "left": {
+        "node": "mountain",
+        "title": "OPEN POT",
+        "facts": [
+          "Boils at 90 C",
+          "Rice stays raw"
+        ]
+      },
+      "right": {
+        "node": "food",
+        "title": "PRESSURE COOKER",
+        "facts": [
+          "Traps steam inside",
+          "Reaches 120 C"
+        ]
+      },
+      "verdict": "COOKER SAVES THE DAY",
+      "text": "90 °C சூடு அரிசியை வேகவைக்கவே முடியாது. ஆனா இங்கதான் twist இருக்கு."
+    },
+    {
+      "id": "cooker_alt_solution",
+      "scene": "forces",
+      "caption": "PRESSURE CONTROL",
+      "node": "food",
+      "forces": [
+        {
+          "dir": "down",
+          "label": "STEAM PRESSURE",
+          "size": 0.9
+        }
+      ],
+      "motion": "none",
+      "sub": "Steam forces boiling point up",
+      "text": "cooker மூடி நீராவியை உள்ளேயே பூட்டி, செயற்கையா high pressure உருவாக்கி 120 °C heat கொடுக்கும்."
+    },
+    {
+      "id": "cooker_alt_payoff",
+      "scene": "stat",
+      "caption": "MOUNTAIN SOLUTION",
+      "stat": "90 °C VS 120 °C",
+      "sub": "Low Boiling Point Limit",
+      "facts": [
+        "Open pot boils too cold",
+        "Pressure cooker restores heat"
+      ],
+      "text": "சாதா பாத்திரத்துல தண்ணி 90 °C-லயே கொதிச்சு நீராவியா போறதால்தான் சாப்பாடு வேகாது. இதனாலதான் நீங்க மலை மேல வச்சு சாதா பாத்திரத்துல சமைச்சா வேகாது."
+    },
+    {
+      "id": "cooker_safe_hook",
+      "scene": "hook",
+      "caption": "COOKER EXPLOSION RISK",
+      "sub": "Safety systems inside",
+      "nodes": [
+        "plug",
+        "food",
+        "fire",
+        "thermometer"
+      ],
+      "text": "உங்க வீட்ல pressure cooker whistle அடிக்கலைனா என்ன ஆகும்?"
+    },
+    {
+      "id": "cooker_safe_pressure_rise",
+      "scene": "particles",
+      "caption": "BUILDING PRESSURE",
+      "mode": "pressure",
+      "note": "STEAM PRESSURE RISES",
+      "text": "தண்ணி கொதிக்கும்போது cooker உள்ள steam pressure தொடர்ந்து எகிறிட்டே இருக்கும்."
+    },
+    {
+      "id": "cooker_safe_whistle_mech",
+      "scene": "forces",
+      "caption": "WEIGHT VALVE RELEASE",
+      "node": "cloud",
+      "forces": [
+        {
+          "dir": "up",
+          "label": "STEAM PRESSURE",
+          "size": 0.8
+        },
+        {
+          "dir": "down",
+          "label": "WEIGHT VALVE",
+          "size": 0.8
+        }
+      ],
+      "motion": "up",
+      "sub": "Pressure lifts weight valve",
+      "text": "குறிப்பிட்ட pressure வந்ததும் மேல இருக்குற weight valve தூக்கப்பட்டு whistle சத்தத்தோட steam வெளிவரும். ஆனா இதுல ஒரு twist இருக்கு."
+    },
+    {
+      "id": "cooker_safe_safety_plug",
+      "scene": "tip",
+      "caption": "SAFETY VALVE BACKUP",
+      "node": "plug",
+      "icon": "warn",
+      "title": "LID SAFETY VALVE",
+      "facts": [
+        "Located on top lid",
+        "Melts if whistle blocks"
+      ],
+      "text": "விசில் டியூப் அடைச்சுக்கிட்டா, மூடியின் மேல இருக்குற safety valve உருகி ஆபத்தான steam-ஐ வெளியேத்திடும்."
+    },
+    {
+      "id": "cooker_safe_payoff",
+      "scene": "myth",
+      "caption": "ENGINEERING SAFETY",
+      "myth": "Whistle is a timer",
+      "fact_caption": "PRESSURE RELEASE VALVE",
+      "node": "plug",
+      "facts": [
+        "Whistle releases extra pressure",
+        "Prevents cooker explosion"
+      ],
+      "text": "விசில் ஒரு timer கிடையாது, அது pressure-ஐ குறைக்கும் safety valve! இந்த இரட்டை பாதுகாப்பு வெடிப்பைத் தடுப்பதால் யோசிச்சு பாருங்க, உங்க வீட்ல pressure cooker whistle அடிக்கலைனா என்ன ஆகும்?"
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "world"
+}

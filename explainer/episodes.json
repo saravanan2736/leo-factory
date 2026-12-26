@@ -589,9 +589,11 @@
       "code": "EX024",
       "topic": "How does a pressure cooker cook faster?",
       "angle": "higher pressure raises water's boiling point to about 120 C; use particles pressure, gauge",
-      "status": "todo",
-      "notes": "script: gemini-3.8-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
-      "format": "world"
+      "status": "building",
+      "notes": "",
+      "format": "world",
+      "title": "How Pressure Cookers Work",
+      "script_at": "2026-12-26T09:49:11.135670+00:00"
     },
     {
       "code": "EX025",
