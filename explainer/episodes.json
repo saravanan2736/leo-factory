@@ -678,11 +678,15 @@
       "code": "EX027",
       "topic": "How does electricity reach your house?",
       "angle": "power plant, step-up transformer, high-voltage lines, substation, pole transformer, home; use flow, wave AC",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "format": "world",
       "title": "Electricity Journey to Your Home",
-      "script_at": "2026-12-30T15:34:37.954233+00:00"
+      "script_at": "2026-12-30T15:34:37.954233+00:00",
+      "kaggle": "singlesaro/sab-ex027-render",
+      "render_started": "2026-12-30T16:24:13.138516+00:00",
+      "tries": 0,
+      "built_at": "2026-12-30T16:38:24.820308+00:00"
     },
     {
       "code": "EX028",
