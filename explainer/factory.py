@@ -394,9 +394,19 @@ def post_reel(st, code=None):
         st["instagram_last"] = now().isoformat()
 
 
+def check_drive():
+    """Stop loudly when Drive can't be reached (a dead key would otherwise look like "nothing to do")."""
+    r = rclone("lsf", "--dirs-only", CONFIG["remote"], capture=True, check=False)
+    dirs = [x for x in r.stdout.splitlines() if x.strip()]
+    if r.returncode or "1_review/" not in dirs:
+        raise RuntimeError(f"Google Drive can't be reached: {(r.stderr or '')[-400:]}")
+    log(f"Drive OK ({len(dirs)} folders), {'SHARED rclone key' if 'shared Google Drive client_id' in (r.stderr or '') else 'own key'}")
+
+
 def tick():
     """Look at Drive, move every episode one step, write the next script when it's time.
     Prints build=EX.. for the workflow's build job."""
+    check_drive()
     st = load()
     to_build = []
     for e in st["episodes"]:

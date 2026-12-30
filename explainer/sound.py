@@ -197,10 +197,12 @@ def polish(v):
     return np.tanh(v * 10 ** (-spread(cut, len(v)) / 20) * 1.05)
 
 
-def limiter(x, top=0.74):
-    hop = 96; pk = np.abs(x).max(1); m = np.maximum.reduceat(pk, np.arange(0, len(pk), hop)); m = np.maximum(m, np.maximum(np.roll(m, 1), np.roll(m, -1))); g = np.minimum(1, top / (m + 1e-9))
-    g = signal.filtfilt(np.ones(5) / 5, [1], np.minimum.reduce([np.roll(g, k) for k in (-2, -1, 0, 1, 2)])) if len(g) > 20 else g
-    return np.clip(x * spread(g, len(x), hop)[:, None], -top - 0.03, top + 0.03)
+def limiter(x, top=0.72):
+    """Turns loud moments down a little before they arrive, so nothing is ever cut off (which would crackle)."""
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    hop = 48; pk = np.maximum.reduceat(np.abs(x).max(1), np.arange(0, len(x), hop))
+    g = uniform_filter1d(minimum_filter1d(np.minimum(1, top / (pk + 1e-9)), 13), 11, mode="nearest")      # 6 ms ahead and behind
+    return np.clip(x * spread(g, len(x), hop)[:, None], -0.8, 0.8)
 
 
 def mix(voices, cues, seconds, seed=1, music_gain=0.16):
@@ -212,7 +214,7 @@ def mix(voices, cues, seconds, seed=1, music_gain=0.16):
     for at, kind, g in sorted(cues):
         if at - last.get(kind, -9) < 0.06:
             continue
-        last[kind] = at; add(fx, sfx(kind), at, 0.75 * g)
+        last[kind] = at; add(fx, sfx(kind), at, (0.45 if at < 0.05 else 0.75) * g)      # gentler on the very first frame
     m = music(seconds, seed); lv = spread(follow(v, 0.03, 0.35), n); duck = 1 - 0.55 * np.clip(lv / 0.09, 0, 1)
     m = m * (music_gain * 2.0 * duck)[:, None]; k = int(0.45 * SR); m[-k:] *= np.linspace(1, 0, k)[:, None]
     fx *= (1 - 0.35 * np.clip(lv / 0.09, 0, 1))[:, None]
