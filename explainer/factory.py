@@ -35,7 +35,7 @@ CONFIG = {
     "voice": "Puck",
     "long_video": False,            # Shorts only: the long videos got no views (True = also a 5-minute video)
     "hours_between_scripts": 6,     # a new episode every 6 hours (YouTube allows ~6 uploads/day; extra approved videos upload the next day)
-    "realistic": False,             # True = realistic 3D look (needs the library on Kaggle); False = the older drawn look
+    "realistic": True,              # realistic 3D look (library dataset on Kaggle); False = the older drawn look
     "render_on": "kaggle",          # kaggle = free Kaggle notebook; github = render inside the build job
     "max_open": 6,                  # episodes in progress at once (script or video waiting for you)
     "youtube": {"enabled": True, "privacy": "public", "schedule_hour_utc": 12,
