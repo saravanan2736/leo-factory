@@ -1,0 +1,188 @@
+{
+  "title": "Why Your Bike Needs a Warm-Up",
+  "short_title": "Bike Engine Warm-Up",
+  "description": "Why revving a cold bike ruins the engine, the truth about idling, and why choke is needed.\n#biketips #engineoil #motorcycle #mechanic #tamiltips #automobile",
+  "tags": [
+    "bike warmup",
+    "engine oil delay",
+    "cold start bike",
+    "motorcycle maintenance",
+    "bike idling myth",
+    "choke lever",
+    "air fuel ratio",
+    "tamil bike tips"
+  ],
+  "shorts": [
+    {
+      "name": "Don't Rev Your Cold Bike!",
+      "description": "Why revving your bike right after starting damages the engine, and how engine oil takes 30 seconds to circulate.",
+      "segments": [
+        "s1_hook",
+        "s1_problem",
+        "s1_oil_flow",
+        "s1_twist",
+        "s1_payoff"
+      ]
+    },
+    {
+      "name": "5-Minute Bike Warm-Up: Myth or Fact?",
+      "description": "Do you really need to idle your bike for 5 minutes every morning? Here is what actually happens.",
+      "segments": [
+        "s2_hook",
+        "s2_myth_reveal",
+        "s2_cooling_issue",
+        "s2_smart_solution"
+      ]
+    },
+    {
+      "name": "Why Cold Engines Need Choke",
+      "description": "Why petrol condenses on cold cylinder walls and how the choke delivers the right rich mixture.",
+      "segments": [
+        "s3_hook",
+        "s3_fuel_stick",
+        "s3_intake_twist",
+        "s3_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1_hook",
+      "scene": "hook",
+      "caption": "COLD START MISTAKE",
+      "sub": "STOP REVVING COLD ENGINES",
+      "text": "காலையில bike start பண்ண உடனே throttle முறுக்குறீங்களா?"
+    },
+    {
+      "id": "s1_problem",
+      "scene": "throttle",
+      "caption": "REV COUNTER CLIMBS",
+      "text": "அப்படி செஞ்சா engine உள்ள மெட்டல் தேஞ்சு ஆயுசு குறைஞ்சிடும். ஏன்னா நைட் முழுக்க bike நின்னதால engine oil முழுக்க கீழ sump-ல இறங்கி இருக்கும்."
+    },
+    {
+      "id": "s1_oil_flow",
+      "scene": "part",
+      "part": "cylinder",
+      "title": "OIL CIRCULATION",
+      "caption": "DRY CYLINDER WALLS",
+      "facts": [
+        "Oil rests in bottom sump",
+        "Pump builds pressure",
+        "Top end runs dry briefly"
+      ],
+      "text": "Oil pump இயங்கி மேல இருக்கிற cylinder மற்றும் piston வரைக்கும் லூப்ரிகேஷன் எண்ணெய் போய் சேர நேரம் எடுக்கும்."
+    },
+    {
+      "id": "s1_twist",
+      "scene": "stat",
+      "caption": "OIL PUMP DELAY",
+      "stat": "30 SEC",
+      "stat_visual": "plain",
+      "sub": "CRITICAL SECONDS",
+      "facts": [
+        "Oil rests in sump",
+        "Pump needs 30 seconds",
+        "High RPM causes wear"
+      ],
+      "text": "ஆனா இங்கதான் twist. இந்த 30 seconds delay முடியுறதுக்குள்ள high RPM கொடுத்தா, எண்ணெய் இல்லாம மெட்டல் மேல மெட்டல் உரசும்."
+    },
+    {
+      "id": "s1_payoff",
+      "scene": "tip",
+      "caption": "WAIT 30 SECONDS",
+      "icon": "clock",
+      "facts": [
+        "Idle for 30 seconds",
+        "Oil reaches cylinder head",
+        "Ride gently at start"
+      ],
+      "text": "Start பண்ணிட்டு 30 seconds idle-ல விட்டா oil எல்லா பாகத்துக்கும் போய் சேரும். அப்புறம் என்ன, காலையில bike start பண்ண உடனே throttle முறுக்க மாட்டீங்களே?"
+    },
+    {
+      "id": "s2_hook",
+      "scene": "hook",
+      "caption": "LONG IDLE MYTH",
+      "sub": "DO YOU WAIT 5 MINUTES?",
+      "text": "Bike warm-up பண்ண அஞ்சு நிமிஷம் idle-ல விடுறீங்களா?"
+    },
+    {
+      "id": "s2_myth_reveal",
+      "scene": "myth",
+      "caption": "IDLING TOO LONG",
+      "myth": "Idle engine for 5 to 10 min",
+      "fact_caption": "30 SECONDS IS ENOUGH",
+      "myth_visual": "plain",
+      "facts": [
+        "Wastes precious fuel",
+        "Causes carbon buildup",
+        "Engine overheats stationary"
+      ],
+      "action": "Ride gently after 30 seconds",
+      "text": "இது ஒரு பெரிய தப்பு. ரொம்ப நேரம் நின்ன இடத்துலயே idle பண்ணா பெட்ரோல் வீணாகும், spark plug மேல carbon படியும்."
+    },
+    {
+      "id": "s2_cooling_issue",
+      "scene": "cooling",
+      "caption": "AIR COOLED FINS",
+      "text": "ஆனா இங்கதான் twist. நின்ன இடத்துல காத்து வீசாம cooling fins சூடாகி overheating ஆகும். வண்டி இயங்கி லேசான load கிடைக்கும்போதுதான் engine சீரா சூடாகும்."
+    },
+    {
+      "id": "s2_smart_solution",
+      "scene": "tip",
+      "caption": "RIDE GENTLY",
+      "icon": "wrench",
+      "facts": [
+        "Idle only 30 seconds",
+        "Gentle load warms engine",
+        "Airflow prevents overheat"
+      ],
+      "text": "30 seconds கழிச்சு மெதுவா ஓட்ட ஆரம்பிச்சா engine சீக்கிரமா warm-up ஆகிடும். அதனால bike warm-up பண்ண அஞ்சு நிமிஷம் நிறுத்தாதீங்க."
+    },
+    {
+      "id": "s3_hook",
+      "scene": "hook",
+      "caption": "WHY USE CHOKE",
+      "sub": "COLD MORNING START",
+      "text": "குளிர் காலத்துல bike start பண்ண choke எதுக்கு தேவை?"
+    },
+    {
+      "id": "s3_fuel_stick",
+      "scene": "stat",
+      "caption": "AIR FUEL RATIO",
+      "stat": "14.7 : 1",
+      "stat_visual": "air_fuel",
+      "sub": "NORMAL AIR FUEL MIX",
+      "facts": [
+        "Normal ratio 14.7 to 1",
+        "Cold walls condense petrol",
+        "Vapor needed for spark"
+      ],
+      "text": "வழக்கமா bike 14.7 : 1 air-fuel ratio-ல ஓடும். ஆனா குளிர்ல petrol ஆவியாகாம cylinder சுவத்துல ஒட்டி திரவமா நின்னுடும்."
+    },
+    {
+      "id": "s3_intake_twist",
+      "scene": "intake",
+      "caption": "RESTRICTING AIRFLOW",
+      "facts": [
+        "Choke valve closes intake",
+        "Restricts air flow",
+        "Draws rich fuel mixture"
+      ],
+      "text": "ஆனா இங்கதான் twist. Choke போடும்போது intake காத்தை அடைச்சு, air அளவை குறைக்கும். இதனால அதிக petrol உறிஞ்சப்பட்டு rich mixture உருவாகும்."
+    },
+    {
+      "id": "s3_payoff",
+      "scene": "tip",
+      "caption": "CLOSE CHOKE SOON",
+      "icon": "warn",
+      "facts": [
+        "Turn off choke once running",
+        "Avoid plug fouling",
+        "Restores normal mixture"
+      ],
+      "text": "இந்த அதிக petrol ஆவியாகி engine-ஐ start பண்ணிடும். வண்டி ஓடத் தொடங்கியதும் choke மூடிடணும். இதனாலதான் குளிர் காலத்துல bike start பண்ண choke தேவைப்படுது."
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true
+}
