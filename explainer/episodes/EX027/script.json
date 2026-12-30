@@ -1,0 +1,269 @@
+{
+  "title": "Electricity Journey to Your Home",
+  "short_title": "How Electricity Reaches Home",
+  "description": "How power travels from a power plant to your home switchboard! #electricity #grid #science #technology #engineering #tamil",
+  "tags": [
+    "electricity grid",
+    "power transmission",
+    "transformer",
+    "substation",
+    "ac current",
+    "tamil science",
+    "scarf and bolts",
+    "how electricity works"
+  ],
+  "shorts": [
+    {
+      "name": "How 400,000V Reaches Your 230V Plug!",
+      "description": "Why does power travel across hundreds of kilometres at massive voltages before powering your fan?",
+      "segments": [
+        "s1_hook",
+        "s1_flow",
+        "s1_gauge",
+        "s1_trans",
+        "s1_payoff"
+      ]
+    },
+    {
+      "name": "Why Don't Birds Get Shocked on Power Lines?",
+      "description": "Why high-voltage transmission lines don't shock birds resting on them.",
+      "segments": [
+        "s2_hook",
+        "s2_circuit",
+        "s2_compare",
+        "s2_tip",
+        "s2_payoff"
+      ]
+    },
+    {
+      "name": "Why AC Power Runs Your Home, Not DC!",
+      "description": "Why power plants generate AC current instead of DC batteries to power cities.",
+      "segments": [
+        "s3_hook",
+        "s3_wave",
+        "s3_flow",
+        "s3_stat",
+        "s3_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1_hook",
+      "scene": "hook",
+      "caption": "WHY 400,000 VOLTS?",
+      "sub": "FROM PLANT TO PLUG",
+      "nodes": [
+        "plug",
+        "pylon",
+        "transformer",
+        "fan",
+        "turbine"
+      ],
+      "text": "உங்க வீட்டு plug-ல வர்றது வெறும் 230 Volts தான். ஆனா power line-ல 400,000 Volts போகுதுன்னு தெரியுமா?"
+    },
+    {
+      "id": "s1_flow",
+      "scene": "flow",
+      "caption": "POWER GRID PATHWAY",
+      "sub": "ELECTRICITY JOURNEY",
+      "nodes": [
+        "turbine",
+        "transformer",
+        "pylon",
+        "house"
+      ],
+      "labels": [
+        "PLANT",
+        "STEP UP",
+        "GRID",
+        "HOME"
+      ],
+      "text": "Power plant-ல turbine சுத்தி கரண்ட் உண்டாகுது. நூத்துக்கணக்கான கிலோமீட்டர் தூரம் wire வழியா கரண்ட் போகும்போது heat ஆகி விரயமாகும்."
+    },
+    {
+      "id": "s1_gauge",
+      "scene": "gauge",
+      "caption": "SUPER HIGH VOLTAGE",
+      "sub": "STEPPING UP VOLTAGE",
+      "value": 400000,
+      "min": 0,
+      "max": 500000,
+      "unit": "V",
+      "label": "GRID VOLTAGE",
+      "text": "கரண்ட் விரயத்தை குறைக்க, step-up transformer வோல்டேஜை 400,000 Volts வரைக்கும் எகிற வைக்குது. ஆனா இங்கதான் பெரிய twist இருக்கு."
+    },
+    {
+      "id": "s1_trans",
+      "scene": "part",
+      "caption": "POLE TRANSFORMER",
+      "node": "transformer",
+      "title": "STEP DOWN",
+      "facts": [
+        "SUBSTATION: 11,000V",
+        "STREET: 230V",
+        "SAFE FOR HOMES"
+      ],
+      "text": "இந்த பயங்கரமான power நேரா வீட்டுக்கு வந்தா எல்லாமே வெடிச்சிடும். அதனால உங்க தெரு transformer அதை பாதுகாப்பான 230 Volts-ஆ குறைக்குது."
+    },
+    {
+      "id": "s1_payoff",
+      "scene": "circuit",
+      "caption": "POWER AT HOME",
+      "sub": "CLOSED HOME CIRCUIT",
+      "source": "plug",
+      "source_label": "230V SOCKET",
+      "load": "fan",
+      "load_label": "CEILING FAN",
+      "text": "அதனாலதான் பவர் பிளான்ட்ல இருந்து வர்ற கரண்ட் உங்க வீட்டு fan-ஐ கூலா சுத்துது, உங்க வீட்டு plug-ல வர்றது வெறும் 230 Volts தான்."
+    },
+    {
+      "id": "s2_hook",
+      "scene": "hook",
+      "caption": "WHY NO ELECTRIC SHOCK?",
+      "sub": "BIRDS ON POWER LINES",
+      "nodes": [
+        "pylon",
+        "plug",
+        "transformer",
+        "house"
+      ],
+      "text": "Power line-ல உக்காந்திருக்க குருவிக்கு ஏன் கரண்ட் அடிக்க மாட்டேங்குது?"
+    },
+    {
+      "id": "s2_circuit",
+      "scene": "circuit",
+      "caption": "CLOSED LOOP NEEDED",
+      "sub": "HOW CURRENT FLOWS",
+      "source": "plug",
+      "source_label": "POWER LINE",
+      "load": "bulb",
+      "load_label": "CIRCUIT LOAD",
+      "text": "கரண்ட் பாயணும்னா ஒரு closed circuit வேணும். அதாவது கரண்ட் உள்ள போய் வெளிய வர ஒரு பாதை இருக்கணும்."
+    },
+    {
+      "id": "s2_compare",
+      "scene": "compare",
+      "caption": "TOUCHING ONE WIRE VS TWO",
+      "left": {
+        "node": "pylon",
+        "title": "ONE WIRE ONLY",
+        "facts": [
+          "NO VOLTAGE GAP",
+          "CURRENT SKIPS BIRD",
+          "COMPLETELY SAFE"
+        ]
+      },
+      "right": {
+        "node": "ground",
+        "title": "WIRE TO GROUND",
+        "facts": [
+          "BIG VOLTAGE GAP",
+          "CURRENT PASSES",
+          "FATAL SHOCK"
+        ]
+      },
+      "verdict": "VOLTAGE DIFFERENCE KILLS",
+      "text": "குருவியோட ரெண்டு காலும் ஒரே wire மேல இருக்கு. ரெண்டு காலுக்கும் நடுவுல voltage difference சுத்தமா இல்ல. ஆனா இதுல ஒரு பயங்கர ஆபத்து இருக்கு."
+    },
+    {
+      "id": "s2_tip",
+      "scene": "tip",
+      "caption": "NEVER TOUCH GROUND",
+      "node": "pylon",
+      "icon": "warn",
+      "title": "DANGER ZONE",
+      "facts": [
+        "TOUCHING GROUND IS FATAL",
+        "TOUCHING TWO WIRES BURNS",
+        "KEEP SAFE DISTANCE"
+      ],
+      "text": "அந்த குருவி ஒரே நேரத்துல பக்கத்து wire இல்லன்னா கம்பத்தை தொட்டா, உடனே circuit முடிஞ்சு கரண்ட் உடம்புல பாயும்."
+    },
+    {
+      "id": "s2_payoff",
+      "scene": "part",
+      "caption": "SAFE ON A SINGLE WIRE",
+      "node": "pylon",
+      "title": "POTENTIAL DIFFERENCE",
+      "facts": [
+        "BOTH FEET ON SAME WIRE",
+        "ZERO CURRENT FLOW",
+        "BIRDS STAY ALIVE"
+      ],
+      "text": "ஒரே wire-ல மட்டும் நிக்குற வரைக்கும் குருவி மேல கரண்ட் பாயாது. இதனாலதான் power line-ல உக்காந்திருக்க குருவிக்கு ஷாக் அடிக்க மாட்டேங்குது."
+    },
+    {
+      "id": "s3_hook",
+      "scene": "hook",
+      "caption": "WHY AC NOT DC?",
+      "sub": "THE CURRENT WAR",
+      "nodes": [
+        "plug",
+        "battery",
+        "transformer",
+        "turbine",
+        "bulb"
+      ],
+      "text": "உங்க வீட்டு கரண்ட் ஏன் DC battery மாதிரி இல்லாம AC-ஆ வருது?"
+    },
+    {
+      "id": "s3_wave",
+      "scene": "wave",
+      "caption": "50 CYCLES PER SECOND",
+      "sub": "ALTERNATING CURRENT",
+      "waves": [
+        {
+          "label": "AC 50HZ",
+          "freq": 3,
+          "amp": 0.8
+        }
+      ],
+      "text": "DC கரண்ட் ஒரே திசையில ஓடும். ஆனா AC கரண்ட் ஒரு செகண்டுக்கு 50 தடவை முன்னாடியும் பின்னாடியும் திசை மாறும்."
+    },
+    {
+      "id": "s3_flow",
+      "scene": "flow",
+      "caption": "TRANSFORMER MAGIC",
+      "sub": "VOLTAGE STEPPING",
+      "nodes": [
+        "turbine",
+        "transformer",
+        "pylon"
+      ],
+      "labels": [
+        "GENERATOR",
+        "TRANSFORMER",
+        "LONG LINE"
+      ],
+      "text": "AC கரண்ட்டை மட்டும் தான் transformer மூலமா ஈஸியா high voltage ஆக்கவும் முடியும், குறைக்கவும் முடியும். ஆனா DC-ல அப்படி பண்றது ரொம்ப கஷ்டம்."
+    },
+    {
+      "id": "s3_stat",
+      "scene": "stat",
+      "caption": "MINIMAL POWER LOSS",
+      "stat": "< 8%",
+      "sub": "LONG DISTANCE TRANSMISSION",
+      "facts": [
+        "STEPPED UP VOLTAGE",
+        "LOW HEAT LOSS",
+        "CHEAP ELECTRICITY"
+      ],
+      "text": "High voltage AC கரண்ட் wire வழியா போகும்போது வெப்ப இழப்பு ரொம்ப கம்மி. இதனால பவர் பிளான்ட்ல இருந்து ஊர் முழுக்க கரண்ட் விரயம் இல்லாம போகுது."
+    },
+    {
+      "id": "s3_payoff",
+      "scene": "circuit",
+      "caption": "AC POWERS CITIES",
+      "sub": "THE WINNING CURRENT",
+      "source": "plug",
+      "source_label": "AC MAINS",
+      "load": "bulb",
+      "load_label": "HOME LIGHT",
+      "text": "நீண்ட தூரம் பாயுறதுக்கு AC கரண்ட்டை அடிச்சுக்க முடியாது. அதனாலதான் உங்க வீட்டு கரண்ட் DC battery மாதிரி இல்லாம AC-ஆ வருது."
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "world"
+}
