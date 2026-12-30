@@ -9,6 +9,7 @@ Auth: KAGGLE_USERNAME and KAGGLE_API_TOKEN (or KAGGLE_KEY) in the environment (G
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -123,8 +124,12 @@ def library_ref():
 
 
 def has_library():
-    """Is the dataset with the realistic 3D clips there?"""
-    return "prop_" in _kaggle("datasets", "files", library_ref(), check=False)
+    """Is the dataset with the realistic 3D clips there? Only a clear "not found" counts as no: the render itself looks
+    for the clips and falls back to the older look when they are missing."""
+    out = _kaggle("datasets", "files", library_ref(), "--page-size", "200", check=False)
+    n = len(re.findall(r"^prop_", out, re.M))
+    print(f"library on Kaggle: {n} objects listed" if n else f"library list says: {out[-200:]}")
+    return bool(n) or not re.search(r"404|not found", out, re.I)
 
 
 def upload_library(folder):
