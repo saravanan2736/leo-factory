@@ -310,6 +310,26 @@ def tip(c, x):
                       place="studio_amber" if warn else "studio_green")
 
 
+PHASES = [(r"new moon|no moon|அமாவாசை", 0.0), (r"crescent|பிறை", 0.22), (r"half|quarter|அரை", 0.5), (r"gibbous", 0.78), (r"full|பௌர்ணமி", 1.0)]
+
+
+def moon_phase(c, label, box, a=1.0):
+    """The shadow that makes a full moon the phase its label names (box = where the moon is on screen)."""
+    lit = next((v for p, v in PHASES if re.search(p, str(label).lower())), None)
+    if lit is None or lit >= 1 or a <= 0:
+        return
+    left = bool(re.search(r"wan|last|third|தேய்", str(label).lower()))      # waning: lit on the left
+    cx, cy, r = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, max(box[2] - box[0], box[3] - box[1]) / 2 * 1.004
+    c.save(); c.arc(cx, cy, r, 0, TAU); c.clip(); c.translate(cx, cy); c.scale(-1 if left else 1, 1)
+    for soft, al in ((0.045, 0.40), (0.02, 0.5), (0.0, 0.72)):            # a soft edge between day and night
+        x1 = r * (1 - 2 * lit) + r * soft * 2; pts = [math.pi / 2 - math.pi * k / 48 for k in range(49)]
+        c.move_to(0, -r * 1.02); c.line_to(-r * 1.1, -r * 1.02); c.line_to(-r * 1.1, r * 1.02); c.line_to(0, r * 1.02)
+        for b in pts:
+            c.line_to(x1 * math.cos(b), r * 1.02 * math.sin(b))
+        c.close_path(); c.set_source_rgba(0.012, 0.014, 0.022, al * a); c.fill()
+    c.restore()
+
+
 MEANT = [(r"compressor", "motor"), (r"condenser|outdoor", "ac_out"), (r"evaporator|expansion|valve|drain", "pipe"), (r"thermostat", "thermometer")]
 
 
@@ -357,7 +377,9 @@ def chain(c, x, items, numbered=False):
             quiet = 0.0 if i == act else 0.50 * (1 - show)
             if size > 0.05:
                 halo(c, x, px, py, 460, 0.25 * size)
-            put(c, x, kind, px, py + h / 2 - (18 if size < 0.5 else 0), w, h, come, dim=quiet, floor=False, bob=4 if size < 0.5 else 7, phase=i * 0.37)
+            box = put(c, x, kind, px, py + h / 2 - (18 if size < 0.5 else 0), w, h, come, dim=quiet, floor=False, bob=4 if size < 0.5 else 7, phase=i * 0.37)
+            if S.ALIAS.get(kind, kind) == "moon":
+                moon_phase(c, label, box, come)
             ly = lerp(py + h / 2 + 24, 1130, size); fs = lerp(30, 50, size)
             if label:
                 tag(c, label, px, ly, come, x.acc, fs, i == act and size > 0.5, maxw=lerp(430, 940, size))
@@ -400,7 +422,10 @@ def cycle(c, x):
             b = math.pi / 2 - (i - turn) * TAU / n; spots.append((math.sin(b), i, MID + rx * math.cos(b), cy + ry * math.sin(b)))
         for z, i, px, py in sorted(spots):
             f = (z + 1) / 2; a = out(ramp(x.lt, begin[0] + i * 0.06, begin[0] + i * 0.06 + 0.4)); size = lerp(170, 460, f ** 2.2)
-            put(c, x, st[i].get("node") or x.short["hero"], px, py + size * 0.46 + 6 * f, size, size * 0.86, a, dim=0.62 * (1 - f) ** 0.8, floor=False, bob=4, phase=i * 0.3)
+            node = st[i].get("node") or x.short["hero"]
+            box = put(c, x, node, px, py + size * 0.46 + 6 * f, size, size * 0.86, a, dim=0.62 * (1 - f) ** 0.8, floor=False, bob=4, phase=i * 0.3)
+            if S.ALIAS.get(node, node) == "moon":
+                moon_phase(c, st[i].get("label"), box, a)
         lab = str(st[int(round(turn)) % n].get("label") or "")
         tag(c, lab, MID, 1130, 1.0, x.acc, 50, True)
         for i in range(n):

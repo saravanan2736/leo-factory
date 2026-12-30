@@ -81,6 +81,14 @@ def topic(script):
     return None
 
 
+SIGNS = dict(zip("ாிீுூெேைொோௌ", "ஆஇஈஉஊஎஏஐஒஓஔ"))
+
+
+def readable(w):
+    """A Tamil vowel sign with no letter before it (Earth-ோட) shows as a broken dotted circle: write the full vowel."""
+    return re.sub(r"(^|[^\u0b80-\u0bff])([ாிீுூெேைொோௌ])", lambda m: m.group(1) + SIGNS[m.group(2)], w)
+
+
 def plan(script, voice_dir, ids):
     by = {s["id"]: s for s in script["segments"]}; segs = [dict(by[i]) for i in ids]
     fmt = script.get("format") if script.get("format") in ("pc", "world") else "engine"
@@ -89,7 +97,7 @@ def plan(script, voice_dir, ids):
     studio, acc, acc2 = S.MOODS[mood[seed % len(mood)]]
     voice = V.prepare(voice_dir, segs, SPEED * float(script.get("voice_speed") or 1)); t = 0.0
     for i, (s, v) in enumerate(zip(segs, voice)):
-        s.update(index=i, start=round(t, 4), talk=v["seconds"], words=v["words"], sentences=v["sentences"], audio=v["audio"])
+        s.update(index=i, start=round(t, 4), talk=v["seconds"], words=[(readable(w), *t2) for w, *t2 in v["words"]], sentences=v["sentences"], audio=v["audio"])
         s["dur"] = v["seconds"] + (TAIL if i == len(segs) - 1 else GAP); s["chunks"] = S.caption_chunks(s["words"]); t += s["dur"]
     closeups(segs)
     return {"segs": segs, "seconds": t, "format": fmt, "studio": studio, "accent": acc, "accent2": acc2, "seed": seed, "cues": {}, "hero": hero(segs, script, fmt), "topic": topic(script), "said": " ".join(str(q.get("text") or "") for q in segs).lower()}
