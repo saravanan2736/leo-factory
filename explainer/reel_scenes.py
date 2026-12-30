@@ -126,8 +126,8 @@ KEYS = [(r"spark ?plug", "eng_spark"), (r"plugs?\b|socket|பிளக்", "plu
         (r"\bevs?\b|electric car", "ev"), (r"\btrain|railway|ரயில்", "train"), (r"\bship|boat|கப்பல்", "ship"), (r"\bbus\b", "bus"), (r"lorry|truck", "truck"), (r"\bauto\b", "auto"),
         (r"\bcar\b|கார்(?![\u0b80-\u0bff])|கார்ல", "car"), (r"\bbike|motorcycle|பைக்", "bike"), (r"brake", "brake"), (r"gear", "gear"), (r"petrol|fuel|diesel|பெட்ரோல்", "fuel"),
         (r"upi|payment|paytm|gpay", "phone_pay"), (r"\batm\b", "atm"), (r"\bcard\b", "card"), (r"bank|வங்கி", "bank"), (r"qr code|\bqr\b", "qr"), (r"money|rupee|₹|பணம்|காசு", "cash"),
-        (r"graphics|\bgpu\b", "gpu"), (r"\bram\b", "ram"), (r"\bssd\b", "ssd"), (r"hard disk|\bhdd\b", "hdd"), (r"\bcpu\b|processor", "cpu"), (r"motherboard", "board"), (r"server|data cent", "server"),
-        (r"router|wi-?fi", "router"), (r"internet|network", "internet"), (r"laptop|computer|\bpc\b", "screen"), (r"tower|signal", "tower"), (r"phone|mobile|போன்(?!ற)", "phone"),
+        (r"graphics|\bgpu\b", "gpu"), (r"\bram\b", "ram"), (r"\bssd\b", "ssd"), (r"hard disk|\bhdd\b", "hdd"), (r"\bcpu\b|processor|ப்ராசஸர்", "cpu"), (r"motherboard", "board"), (r"server|data cent", "server"),
+        (r"router|wi-?fi", "router"), (r"internet|network", "internet"), (r"laptop|computer|\bpc\b|லேப்டாப்|கம்ப்யூட்டர்", "screen"), (r"tower|signal", "tower"), (r"phone|mobile|போன்(?!ற)", "phone"),
         (r"solar|சோலார்", "solar"), (r"batter|பேட்டரி", "battery"), (r"led bulb|\bled\b", "led"), (r"bulb|filament", "bulb"), (r"transformer", "transformer"), (r"volt|current|electric|மின்சார", "pylon"),
         (r"\bmagnets?\b|காந்த", "magnet"), (r"motor", "motor"), (r"lightning|thunder|மின்னல்", "lightning"), (r"rain|monsoon|மழை", "cloud_rain"), (r"cloud|மேக", "cloud"), (r"\bice\b|ஐஸ்", "ice"),
         (r"volcano|lava|magma|எரிமலை", "volcano"), (r"mountain|மலை", "mountain"), (r"ocean|\bsea\b|கடல்", "ocean"), (r"crust|mantle|core of the earth", "earth_cut"), (r"earth|பூமி", "earth"),
@@ -153,6 +153,11 @@ def _whole(pat):
 KEYS = [(_whole(pat), kind) for pat, kind in KEYS]
 
 
+def for_engine(kind):
+    """In a bike video a plug is a spark plug and an engine is the cut-open one."""
+    return {"plug": "eng_spark", "engine": "eng_run"}.get(kind, kind)
+
+
 def spoken(x, node):
     """A writer that had no drawing of the topic's own thing picked another one (a plug for a pressure cooker):
     when the voice names the topic and not that drawing, show the topic."""
@@ -176,7 +181,7 @@ def guess(x, *fields):
         s = str(seg.get(f) or "").lower()
         for pat, kind in KEYS:
             if s and re.search(pat, s) and S.clip(kind):
-                return kind
+                return for_engine(kind) if x.fmt == "engine" else kind
     return x.short["hero"]
 
 

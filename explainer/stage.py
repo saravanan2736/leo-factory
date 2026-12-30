@@ -439,7 +439,7 @@ def key_words(text):
 
 def title(c, text, lt, accent, left=9.0, y=262, size=104, max_lines=2):
     """Headline: words rise in one after another; leaves upwards just before the cut."""
-    text = str(text or "").strip()
+    text = re.sub(r"(?<![\d.,])\d{5,}(?![\d.,])", lambda m: f"{int(m.group()):,}", str(text or "").strip())      # 5000000000 → 5,000,000,000
     if not text:
         return
     size, lines = T.fit_lines(text, size, 930, max_lines)

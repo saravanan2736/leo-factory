@@ -245,6 +245,10 @@ def collect(e):
     if missing:
         raise RuntimeError(f"Kaggle render is missing {missing}: {done}")
     log(f"{e['code']}: Kaggle render took {done.get('minutes')} min: {done.get('results')}")
+    e.pop("look", None)
+    if CONFIG["realistic"] and done.get("older_look"):
+        e["look"] = "older look: " + ", ".join(done["older_look"])
+        log(f"{e['code']}: WARNING, made in the older look: {done['older_look']}")
     finish(e, out)
 
 
@@ -542,7 +546,12 @@ if __name__ == "__main__":
     if cmd == "tick":
         tick()
     elif cmd == "build":
-        for code in sys.argv[2].split(","):
+        started = os.environ.get("JOB_STARTED")  # epoch seconds; the job is killed at 330 min
+        left = lambda: max(0, 300 - ((time.time() - float(started)) / 60 if started else 0))   # noqa: E731
+        codes = [c.strip() for c in sys.argv[2].split(",") if c.strip()]
+        for n, code in enumerate(codes):
+            if n and n % 3 == 0:                 # three at a time: Kaggle runs only a few notebooks at once
+                wait_and_collect(codes[n - 3:n], minutes=left())
             try:
                 build(code)
             except Exception as ex:
@@ -554,9 +563,7 @@ if __name__ == "__main__":
                     log(f"{code}: Gemini voice quota used up; trying again after {e['retry_after']}")
                 save(st)
                 raise
-        started = os.environ.get("JOB_STARTED")  # epoch seconds; the job is killed at 330 min
-        used = (time.time() - float(started)) / 60 if started else 0
-        wait_and_collect(sys.argv[2].split(","), minutes=max(0, 300 - used))
+        wait_and_collect(codes, minutes=left())
     elif cmd == "library":     # realistic 3D clips: Drive 0_library → private Kaggle dataset used by every render
         import kaggle_render
         lib = WORK / "library"

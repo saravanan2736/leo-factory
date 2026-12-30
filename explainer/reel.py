@@ -65,7 +65,7 @@ def hero(segs, script, fmt):
     text = " ".join(str(script.get(k) or "") for k in ("short_title", "title")).lower()
     for pat, kind in R.KEYS:
         if re.search(pat, text) and S.clip(kind):
-            score[kind] = score.get(kind, 0) + 1.2; break
+            kind = R.for_engine(kind) if fmt == "engine" else kind; score[kind] = score.get(kind, 0) + 1.2; break
     if score:
         return max(score, key=score.get)
     return {"engine": "eng_run", "pc": "cpu"}.get(fmt, "bulb")
@@ -99,7 +99,7 @@ def plan(script, voice_dir, ids):
     for i, (s, v) in enumerate(zip(segs, voice)):
         s.update(index=i, start=round(t, 4), talk=v["seconds"], words=[(readable(w), *t2) for w, *t2 in v["words"]], sentences=v["sentences"], audio=v["audio"])
         s["dur"] = v["seconds"] + (TAIL if i == len(segs) - 1 else GAP); s["chunks"] = S.caption_chunks(s["words"]); t += s["dur"]
-    closeups(segs)
+    closeups(segs, fmt)
     return {"segs": segs, "seconds": t, "format": fmt, "studio": studio, "accent": acc, "accent2": acc2, "seed": seed, "cues": {}, "hero": hero(segs, script, fmt), "topic": topic(script), "said": " ".join(str(q.get("text") or "") for q in segs).lower()}
 
 
@@ -107,7 +107,7 @@ DOWN = 55                       # everything sits this much lower: YouTube hides
 CLOSE = 1.5                     # length of a close-up
 
 
-def closeups(segs):
+def closeups(segs, fmt="world"):
     """When the narrator names a thing that is not on screen, cut to it for a moment: [(start, end, object)] per segment.
     Only in scenes that would otherwise stay on one picture for long."""
     seen = set()
@@ -121,6 +121,7 @@ def closeups(segs):
                 continue
             text = (w + " " + (ws[k + 1][0] if k + 1 < len(ws) else "")).lower()
             kind = next((q for pat, q in R.KEYS if (m := re.search(pat, text)) and m.start() < len(w)), None)
+            kind = R.for_engine(kind) if fmt == "engine" else kind
             if kind and kind not in own and kind not in seen and S.exact(kind):
                 s["close"].append((round(a - 0.05, 3), round(a - 0.05 + CLOSE, 3), kind)); seen.add(kind); after = a + CLOSE + 2.0
 
