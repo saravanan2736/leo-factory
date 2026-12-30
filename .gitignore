@@ -24,3 +24,6 @@ explainer/**/fv/
 explainer/**/ps*/
 explainer/long_4stroke/voice_puck/
 work/
+
+# printed textures of the 3D objects: kept in Drive (0_library/source/tex), too big for the repo
+explainer/props3d/tex/
