@@ -440,6 +440,12 @@ def cycle(c, x):
         tag(c, x.get("center"), MID, 470, ramp(x.lt, 0.6, 0.9), x.acc2, 36)
 
 
+def titled(sd, x):
+    """The object a card's own title names, else the one the script chose."""
+    t = str(sd.get("title") or "").lower()
+    return next((k for p, k in KEYS if x.fmt != "engine" and re.search(p, t) and S.exact(k)), None) or sd.get("node") or x.short["hero"]
+
+
 def compare(c, x):
     """Split screen; the side being talked about lights up; at the end the verdict."""
     sides = [x.seg.get("left") or {}, x.seg.get("right") or {}]
@@ -458,7 +464,7 @@ def compare(c, x):
         c.set_source_surface(bg, -bg.get_width() / 2, -700); c.paint(); c.restore()
         c.set_source_rgba(0, 0.005, 0.02, 0.50 * (1 - on)); c.paint()
         halo(c, x, 280, (y0 + y1) / 2, 300, 0.30 * on, cols[s])
-        put(c, x, sd.get("node") or x.short["hero"], 280, y1 - 30, 410, y1 - y0 - 60, 1.0, dim=0.45 * (1 - on), phase=s * 0.5)
+        put(c, x, titled(sd, x), 280, y1 - 30, 410, y1 - y0 - 60, 1.0, dim=0.45 * (1 - on), phase=s * 0.5)
         T.draw(c, str(sd.get("title") or ""), 760, y0 + 62, 50, mix(SOFT, cols[s], on), 1, "title", maxw=520, outline=0.04, outline_rgb=INK, outline_a=0.7)
         fs = [str(f) for f in (sd.get("facts") or [])][:3]; t0 = 0.5 if s == 0 else tb + 0.1; t1 = (tb if s == 0 else min(te, x.talk)) - 0.3
         for i, f in enumerate(fs):
