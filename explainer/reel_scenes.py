@@ -123,7 +123,7 @@ def halo(c, x, cx=MID, cy=800, r=560, a=0.20, rgb=None):
 # ------------------------------------------------------------------ finding an object for scenes that do not name one
 KEYS = [(r"spark ?plug", "eng_spark"), (r"plugs?\b|socket|பிளக்", "plug"), (r"outdoor unit|condenser", "ac_out"), (r"indoor unit|\bac unit", "ac"), (r"pressure cooker|cooker|குக்கர்", "cooker"), (r"fridge|refrigerat|ஃப்ரிட்ஜ", "fridge"), (r"microwave", "microwave"), (r"ceiling fan|\bfan\b|மின்விசிறி", "fan"),
         (r"compressor", "motor"), (r"rocket|ராக்கெட்", "rocket"), (r"satellite|செயற்கைக்கோ", "satellite"), (r"\bgps\b", "gps"), (r"planes?\b|aircraft|flights?\b|wings?\b|விமான", "plane"),
-        (r"\bevs?\b|electric car", "ev"), (r"\btrain|railway|ரயில்", "train"), (r"\bship|boat|கப்பல்", "ship"), (r"\bbus\b", "bus"), (r"lorry|truck", "truck"), (r"\bauto\b", "auto"),
+        (r"\bevs?\b|electric car", "ev"), (r"\btrain|railway|ரயில்", "train"), (r"\bship|boat|கப்பல்", "ship"), (r"\bbus\b", "bus"), (r"lorry|truck", "truck"), (r"auto ?rickshaw|auto(?= driver| ride| stand)|ஆட்டோ(?!மே)", "auto"),
         (r"\bcar\b|கார்(?![\u0b80-\u0bff])|கார்ல", "car"), (r"\bbike|motorcycle|பைக்", "bike"), (r"brake", "brake"), (r"gear", "gear"), (r"petrol|fuel|diesel|பெட்ரோல்", "fuel"),
         (r"upi|payment|paytm|gpay", "phone_pay"), (r"\batm\b", "atm"), (r"\bcard\b", "card"), (r"bank|வங்கி", "bank"), (r"qr code|\bqr\b", "qr"), (r"money|rupee|₹|பணம்|காசு", "cash"),
         (r"graphics|\bgpu\b", "gpu"), (r"\bram\b", "ram"), (r"\bssd\b", "ssd"), (r"hard disk|\bhdd\b", "hdd"), (r"\bcpu\b|processor|ப்ராசஸர்", "cpu"), (r"motherboard", "board"), (r"server|data cent", "server"),
