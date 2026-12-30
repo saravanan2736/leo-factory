@@ -12,12 +12,21 @@ import pc_writer
 import tts_gemini as tg
 import writer
 
-ICONS = ("sun, moon, earth, planet, star, rocket, satellite, plane, car, ev, bike, bus, truck, train, ship, fuel, "
-         "engine, motor, brake, wheel, gear, road, water, tap, pipe, rain, cloud, cloud_rain, lightning, bolt, fire, "
-         "snow, wind, tree, mountain, ocean, volcano, magnet, bulb, plug, battery, battery_full, solar, turbine, "
-         "tower, gps, phone, screen, tv, radio, wifi, router, internet, server, cloud, app, camera, speaker, coin, "
-         "card, bank, qr, lock, atom, molecule, eye, ear, heart, brain, food, pill, virus, fridge, fan, ac, microwave, "
-         "thermometer, clock, house, factory, user, keyboard, cpu")
+# the realistic 3D objects in the library (props3d/); every name here has its own clip
+OBJECTS = """
+space and weather: sun, moon, earth, earth_cut (layers inside the earth), planet, star, rocket, satellite, cloud, cloud_rain, rain, lightning, snow, wind, ice
+nature: tree, plant, leaf, mountain, volcano, ocean, water (glass filled from a tap), drop, tap, fire, ground (soil layers), crystal, seed_salt (spoon of salt)
+vehicles and road: car, ev, bike, scooter, bicycle, auto, bus, truck, train, ship, plane, helicopter, fuel (petrol pump), engine (motorcycle engine), brake, wheel, tyre_cut, gear, gear_shift, road, helmet
+home: fridge, ac (indoor unit), ac_out (outdoor unit), fan, microwave, cooker (pressure cooker), gas_stove, mixer, purifier, food, tv, radio, speaker, remote, clock, lamp, lock, key, house, thermometer
+electricity: bulb, led, switch, plug, charger, battery, battery_full (car battery), battery_cut (inside a cell), motor, solar, turbine, pylon, transformer, factory, magnet, pipe
+phones, internet, computers: phone, app, screen (laptop), keyboard, monitor, camera, printer, router, wifi, internet, server, tower (mobile tower), gps, fiber, ethernet, cpu, ram, ssd, gpu, usb
+money: phone_pay (payment done on a phone), coin, cash, card, card_chip, atm, bank, qr, shop
+body and health: user (a person), heart, blood, brain, eye, eye_cut, ear, ear_cut, lungs, bone, sweat (inside the skin), cell, dna, virus, antibody, pill, syringe
+science and other: atom, molecule (water), balls (gas molecules), scale, stopwatch, gauge_meter (pressure gauge), magnifier, book, calendar, gift, trophy, warning_light, stairs, tool_wrench, pin
+"""
+ICONS = "\n" + OBJECTS.strip()
+_OLD = ("bolt, battery_full, wifi, road, food, factory")          # names older scripts used
+
 
 SCENES = f"""
 hook       Ring of floating drawings about the topic, big title over it. Fields: caption (the hook, max 40 chars),
@@ -61,7 +70,8 @@ recap      3-4 cards, each a drawing + one line. Fields: items (list of [node, "
 outro      End card: subscribe + comment prompt + 4 next-topic chips. Fields: caption, next (4 UPPERCASE topics,
            each at most 14 characters).
 
-Drawings ("node"/"nodes"/"center"/"source"/"load"), use only these: {ICONS}
+Drawings ("node"/"nodes"/"center"/"source"/"load") are realistic 3D objects. Use only these names, and ALWAYS the one the
+narration is talking about at that moment (a video about pressure cookers shows the cooker, never a random object):{ICONS}
 """
 
 RULES = pc_writer.RULES.replace(
@@ -74,7 +84,7 @@ RULES = pc_writer.RULES.replace(
 
 VALID = {"hook", "part", "flow", "cycle", "compare", "wave", "orbit", "gears", "forces", "layers", "circuit",
          "particles", "gauge", "timeline", "bars", "stat", "steps", "tip", "myth", "recap", "outro"}
-ICON_SET = {n.strip() for n in ICONS.split(",")}
+ICON_SET = {n for line in (OBJECTS.strip().splitlines()) for n in re.findall(r"[a-z_]+", re.sub(r"\([^)]*\)", "", line.split(":", 1)[1]))} | set(_OLD.split(", "))
 
 
 def repair(s):

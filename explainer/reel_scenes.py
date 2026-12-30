@@ -121,21 +121,52 @@ def halo(c, x, cx=MID, cy=800, r=560, a=0.20, rgb=None):
 
 
 # ------------------------------------------------------------------ finding an object for scenes that do not name one
-KEYS = [(r"outdoor unit|condenser", "ac_out"), (r"indoor unit|\bac unit", "ac"), (r"pressure cooker|cooker|குக்கர்", "cooker"), (r"fridge|refrigerat|ஃப்ரிட்ஜ", "fridge"), (r"microwave", "microwave"), (r"ceiling fan|\bfan\b|மின்விசிறி", "fan"),
-        (r"compressor", "motor"), (r"rocket|ராக்கெட்", "rocket"), (r"satellite|செயற்கைக்கோ", "satellite"), (r"\bgps\b", "gps"), (r"plane|aircraft|flight|wing|விமான", "plane"),
+KEYS = [(r"spark ?plug", "eng_spark"), (r"plugs?\b|socket|பிளக்", "plug"), (r"outdoor unit|condenser", "ac_out"), (r"indoor unit|\bac unit", "ac"), (r"pressure cooker|cooker|குக்கர்", "cooker"), (r"fridge|refrigerat|ஃப்ரிட்ஜ", "fridge"), (r"microwave", "microwave"), (r"ceiling fan|\bfan\b|மின்விசிறி", "fan"),
+        (r"compressor", "motor"), (r"rocket|ராக்கெட்", "rocket"), (r"satellite|செயற்கைக்கோ", "satellite"), (r"\bgps\b", "gps"), (r"planes?\b|aircraft|flights?\b|wings?\b|விமான", "plane"),
         (r"\bevs?\b|electric car", "ev"), (r"\btrain|railway|ரயில்", "train"), (r"\bship|boat|கப்பல்", "ship"), (r"\bbus\b", "bus"), (r"lorry|truck", "truck"), (r"\bauto\b", "auto"),
-        (r"\bcar\b|கார்", "car"), (r"\bbike|motorcycle|பைக்", "bike"), (r"brake", "brake"), (r"gear", "gear"), (r"petrol|fuel|diesel|பெட்ரோல்", "fuel"),
+        (r"\bcar\b|கார்(?![\u0b80-\u0bff])|கார்ல", "car"), (r"\bbike|motorcycle|பைக்", "bike"), (r"brake", "brake"), (r"gear", "gear"), (r"petrol|fuel|diesel|பெட்ரோல்", "fuel"),
         (r"upi|payment|paytm|gpay", "phone_pay"), (r"\batm\b", "atm"), (r"\bcard\b", "card"), (r"bank|வங்கி", "bank"), (r"qr code|\bqr\b", "qr"), (r"money|rupee|₹|பணம்|காசு", "cash"),
         (r"graphics|\bgpu\b", "gpu"), (r"\bram\b", "ram"), (r"\bssd\b", "ssd"), (r"hard disk|\bhdd\b", "hdd"), (r"\bcpu\b|processor", "cpu"), (r"motherboard", "board"), (r"server|data cent", "server"),
-        (r"router|wi-?fi", "router"), (r"internet|network", "internet"), (r"laptop|computer|\bpc\b", "screen"), (r"tower|signal", "tower"), (r"phone|mobile|போன்", "phone"),
+        (r"router|wi-?fi", "router"), (r"internet|network", "internet"), (r"laptop|computer|\bpc\b", "screen"), (r"tower|signal", "tower"), (r"phone|mobile|போன்(?!ற)", "phone"),
         (r"solar|சோலார்", "solar"), (r"batter|பேட்டரி", "battery"), (r"led bulb|\bled\b", "led"), (r"bulb|filament", "bulb"), (r"transformer", "transformer"), (r"volt|current|electric|மின்சார", "pylon"),
-        (r"\bmagnets?\b|காந்த", "magnet"), (r"motor", "motor"), (r"lightning|thunder|மின்னல்|இடி", "lightning"), (r"rain|monsoon|மழை", "cloud_rain"), (r"cloud|மேக", "cloud"), (r"\bice\b|ஐஸ்", "ice"),
+        (r"\bmagnets?\b|காந்த", "magnet"), (r"motor", "motor"), (r"lightning|thunder|மின்னல்", "lightning"), (r"rain|monsoon|மழை", "cloud_rain"), (r"cloud|மேக", "cloud"), (r"\bice\b|ஐஸ்", "ice"),
         (r"volcano|lava|magma|எரிமலை", "volcano"), (r"mountain|மலை", "mountain"), (r"ocean|\bsea\b|கடல்", "ocean"), (r"crust|mantle|core of the earth", "earth_cut"), (r"earth|பூமி", "earth"),
-        (r"moon|நிலா|சந்திர", "moon"), (r"\bsun|சூரிய", "sun"), (r"star|நட்சத்திர", "star"), (r"planet|கிரக", "planet"), (r"heart|இதய", "heart"), (r"brain|மூளை", "brain"), (r"blood|ரத்த", "blood"),
-        (r"\beyes?\b|retina|கண்ண|கண்ணு", "eye"), (r"\bears?\b|cochlea|காது", "ear"), (r"virus|germ|வைரஸ்", "virus"), (r"vaccine|injection|தடுப்பூசி", "syringe"), (r"antibod", "antibody"), (r"tablet|medicine|மாத்திரை", "pill"),
-        (r"plant|leaf|leaves|photosynth|செடி|இலை", "plant"), (r"tree|மரம்", "tree"), (r"water|தண்ணீ|நீர்", "water"), (r"speaker|sound|ஒலி|சத்த", "speaker"), (r"flame|fire|நெருப்பு|தீ\b", "fire"),
-        (r"temperature|°c|heat|சூடு|வெப்ப", "thermometer"), (r"molecule|மூலக்கூறு", "molecule"), (r"atom|electron|அணு", "atom"), (r"house|home|வீடு|வீட்ட", "house"), (r"time|second|minute|நேர", "clock"),
+        (r"moon|நிலா|சந்திர", "moon"), (r"\bsun|சூரிய", "sun"), (r"stars?\b|நட்சத்திர", "star"), (r"planet|கிரக", "planet"), (r"heart|இதய", "heart"), (r"brain|மூளை", "brain"), (r"blood|ரத்த", "blood"),
+        (r"\beyes?\b|retina|கண்ணு|கண்கள்", "eye"), (r"\bears?\b|cochlea|காது", "ear"), (r"virus|germ|வைரஸ்", "virus"), (r"vaccine|injection|தடுப்பூசி", "syringe"), (r"antibod", "antibody"), (r"tablet|medicine|மாத்திரை", "pill"),
+        (r"plant|leaf|leaves|photosynth|செடி|இலை", "plant"), (r"tree|மரம்", "tree"), (r"water|தண்ணீ|நீர்", "water"), (r"speaker|ஒலிபெருக்கி", "speaker"), (r"flame|fire|நெருப்பு|தீ(?=[\s,.!?]|யை|யில|$)", "fire"),
+        (r"temperature|°c|heat|சூடு|வெப்ப", "thermometer"), (r"molecule|மூலக்கூறு", "molecule"), (r"atom|electron|அணு", "atom"), (r"house|home|வீடு|வீட்ட", "house"), (r"clock|minutes?\b|நேரம்|நேரத்த", "clock"),
         (r"\bac\b|air condition|ஏசி", "ac"), (r"people|person|மனித", "user")]
+
+
+def _whole(pat):
+    """Every alternative must start at the start of a word ("showing" has no wing, "வேகாது" has no ear)."""
+    parts, depth, cur = [], 0, ""
+    for ch in pat:
+        depth += (ch == "(") - (ch == ")")
+        if ch == "|" and depth == 0:
+            parts.append(cur); cur = ""
+        else:
+            cur += ch
+    return "|".join(q if q.startswith("°") else r"(?<![\w\u0b80-\u0bff])(?:" + q + ")" for q in parts + [cur])
+
+
+KEYS = [(_whole(pat), kind) for pat, kind in KEYS]
+
+
+def spoken(x, node):
+    """A writer that had no drawing of the topic's own thing picked another one (a plug for a pressure cooker):
+    when the voice names the topic and not that drawing, show the topic."""
+    top = x.short.get("topic"); k = S.ALIAS.get(str(node), str(node))
+    if not top or x.fmt == "engine" or (k == top and k != "ac"):
+        return node
+    here = " ".join(str(x.seg.get(f) or "") for f in ("text", "caption", "title")).lower(); whole = x.short.get("said", "")
+    known = any(q == k for _, q in KEYS); said = lambda kind, t: any(q == kind and re.search(p, t) for p, q in KEYS) or kind.replace("_", " ") in t   # noqa: E731
+    if k == "ac" and re.search(r"outdoor unit|condenser", here) and "indoor" not in here and S.exact("ac_out"):
+        return "ac_out"
+    if said(k, here):
+        return node
+    return top if said(top, here) or (known and said(top, whole) and not said(k, whole)) else node
+
 
 
 def guess(x, *fields):
@@ -163,7 +194,7 @@ def hook(c, x):
     ns = [n for n in (x.seg.get("nodes") or []) if isinstance(n, str)] or [x.short["hero"]]
     if x.fmt == "pc" and not x.seg.get("nodes"):
         ns = [guess(x, "text", "caption", "sub"), "board"]
-    main, others = ns[0], [n for n in ns[1:] if S.clip(n) is not S.clip(ns[0])][:2]
+    ns[0] = spoken(x, ns[0]); main, others = ns[0], [n for n in ns[1:] if S.clip(n) is not S.clip(ns[0])][:2]
     cam = [(0, 1.42, MID, 880), (0.55, 1.03, MID, 800), (x.dur, 1.13, MID, 815)]
     with view(c, x, S.place_for(main) or x.studio, cam):
         halo(c, x, a=0.22)
@@ -264,13 +295,18 @@ def wrench(c, s=1.0):
     c.move_to(-30, 2); c.line_to(-8, 25); c.line_to(32, -22); c.set_source_rgb(1, 1, 1); c.set_line_width(15); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke(); c.restore()
 
 
+def part_of(x):
+    node = x.get("node", default=None) or guess(x); k = meant(x, node, f"{x.get('title')} {x.get('caption')}")
+    return k if k != node else spoken(x, node)
+
+
 def part(c, x):
-    object_with_facts(c, x, meant(x, x.get("node", default=None) or guess(x), f"{x.get('title')} {x.get('caption')}"), x.facts())
+    object_with_facts(c, x, part_of(x), x.facts())
 
 
 def tip(c, x):
     warn = str(x.get("icon")).lower() == "warn"
-    object_with_facts(c, x, x.get("node", default=None) or guess(x), x.facts(), mark="check", accent=YELLOW if warn else GREEN, badge="warn" if warn else "ok",
+    object_with_facts(c, x, spoken(x, x.get("node", default=None) or guess(x)), x.facts(), mark="check", accent=YELLOW if warn else GREEN, badge="warn" if warn else "ok",
                       place="studio_amber" if warn else "studio_green")
 
 
@@ -498,7 +534,7 @@ def gears(c, x):
 
 def forces(c, x):
     fs = [f for f in (x.seg.get("forces") or []) if isinstance(f, dict)][:4] or [{"dir": "up", "label": "FORCE"}]
-    kind = x.get("node", default=None) or guess(x); cy = 800; cols = {"up": GREEN, "down": RED, "left": YELLOW, "right": CYAN}; motion = str(x.get("motion")).lower()
+    kind = spoken(x, x.get("node", default=None) or guess(x)); cy = 800; cols = {"up": GREEN, "down": RED, "left": YELLOW, "right": CYAN}; motion = str(x.get("motion")).lower()
     k0 = S.clip(kind); size = fit(kind, 560, 420); bw, bh = (k0.box[2] - k0.box[0], k0.box[3] - k0.box[1]) if k0 else (1, 1); m = size / max(bw, bh); hw, hh = bw * m / 2, bh * m / 2
     with view(c, x, S.place_for(kind) or x.studio, [(0, 1.25, MID, 800), (0.6, 1.0, MID, 800), (x.dur, 1.05, MID, 800)], punch=0.015):
         if motion in ("left", "right", "up", "down"):
@@ -836,7 +872,7 @@ def stat(c, x):
 
 
 def myth(c, x, kind=None):
-    kind = kind or x.get("node", default=None) or guess(x); cut = x.seg["sentences"][1] if len(x.seg["sentences"]) > 1 and 0.15 < x.seg["sentences"][1] / x.talk < 0.6 else x.talk * 0.30
+    kind = kind or spoken(x, x.get("node", default=None) or guess(x)); cut = x.seg["sentences"][1] if len(x.seg["sentences"]) > 1 and 0.15 < x.seg["sentences"][1] / x.talk < 0.6 else x.talk * 0.30
     if x.lt < cut:
         with view(c, x, "studio_red", [(0, 1.2, MID, 800), (0.5, 1.0, MID, 800), (cut, 1.05, MID, 800)], punch=0):
             put(c, x, kind, MID, FLOOR - 40, 760, 560, 1, dim=0.50)

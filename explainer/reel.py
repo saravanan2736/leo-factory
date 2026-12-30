@@ -71,6 +71,16 @@ def hero(segs, script, fmt):
     return {"engine": "eng_run", "pc": "cpu"}.get(fmt, "bulb")
 
 
+def topic(script):
+    """The library object the whole episode is about, if there is one."""
+    for f in ("short_title", "title"):
+        t = str(script.get(f) or "").lower()
+        hits = [(m.start(), kind) for pat, kind in R.KEYS if (m := re.search(pat, t)) and S.exact(kind)]
+        if hits:
+            return min(hits, key=lambda h: h[0])[1]
+    return None
+
+
 def plan(script, voice_dir, ids):
     by = {s["id"]: s for s in script["segments"]}; segs = [dict(by[i]) for i in ids]
     fmt = script.get("format") if script.get("format") in ("pc", "world") else "engine"
@@ -82,7 +92,7 @@ def plan(script, voice_dir, ids):
         s.update(index=i, start=round(t, 4), talk=v["seconds"], words=v["words"], sentences=v["sentences"], audio=v["audio"])
         s["dur"] = v["seconds"] + (TAIL if i == len(segs) - 1 else GAP); s["chunks"] = S.caption_chunks(s["words"]); t += s["dur"]
     closeups(segs)
-    return {"segs": segs, "seconds": t, "format": fmt, "studio": studio, "accent": acc, "accent2": acc2, "seed": seed, "cues": {}, "hero": hero(segs, script, fmt)}
+    return {"segs": segs, "seconds": t, "format": fmt, "studio": studio, "accent": acc, "accent2": acc2, "seed": seed, "cues": {}, "hero": hero(segs, script, fmt), "topic": topic(script), "said": " ".join(str(q.get("text") or "") for q in segs).lower()}
 
 
 DOWN = 55                       # everything sits this much lower: YouTube hides the top edge, and the lower third is not empty
