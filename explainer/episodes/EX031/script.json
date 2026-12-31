@@ -1,0 +1,306 @@
+{
+  "title": "Mobile Tower Call Connection Explained",
+  "short_title": "Mobile Towers",
+  "description": "How mobile towers connect phone calls in seconds using radio waves and underground fiber optic networks. #technology #telecom #science #smartphones #tamil #howitworks",
+  "tags": [
+    "mobile tower",
+    "cell tower",
+    "how mobile calls work",
+    "telecom",
+    "fiber optic",
+    "radio waves",
+    "tamil science",
+    "scarf and bolts"
+  ],
+  "shorts": [
+    {
+      "name": "How Phone Calls Really Travel",
+      "description": "Why your wireless call actually travels through underground fiber cables.",
+      "segments": [
+        "call_journey_hook",
+        "call_journey_radio",
+        "call_journey_ground",
+        "call_journey_fiber",
+        "call_journey_payoff"
+      ]
+    },
+    {
+      "name": "Why Calls Never Drop on Moving Trains",
+      "description": "How cell towers pass your call seamlessly from one tower to another while travelling.",
+      "segments": [
+        "handover_hook",
+        "handover_cell",
+        "handover_signal",
+        "handover_switch",
+        "handover_payoff"
+      ]
+    },
+    {
+      "name": "Are Mobile Calls Connected by Satellite?",
+      "description": "The common myth about satellites connecting your everyday smartphone calls.",
+      "segments": [
+        "sat_myth_hook",
+        "sat_myth_compare",
+        "sat_myth_speed",
+        "sat_myth_core",
+        "sat_myth_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "call_journey_hook",
+      "scene": "hook",
+      "caption": "WIRELESS CALL ILLUSION",
+      "sub": "WHERE DOES YOUR VOICE GO?",
+      "nodes": [
+        "phone",
+        "tower",
+        "fiber",
+        "server"
+      ],
+      "text": "நீங்க phone-ல பேசுறது காத்துல மட்டும் போறதில்லனு தெரியுமா?"
+    },
+    {
+      "id": "call_journey_radio",
+      "scene": "wave",
+      "caption": "VOICE TO RADIO WAVES",
+      "sub": "VOICE CONVERTED TO WAVES",
+      "waves": [
+        {
+          "label": "VOICE SIGNAL",
+          "freq": 3,
+          "amp": 0.8
+        },
+        {
+          "label": "RADIO FREQUENCY",
+          "freq": 7,
+          "amp": 0.5
+        }
+      ],
+      "text": "உங்க phone உங்க குரலை digital data-வா மாத்தி radio waves வழியா பக்கத்து tower-க்கு அனுப்புது."
+    },
+    {
+      "id": "call_journey_ground",
+      "scene": "flow",
+      "caption": "AIR TO UNDERGROUND",
+      "sub": "AIR TO UNDERGROUND FIBER",
+      "nodes": [
+        "tower",
+        "fiber",
+        "server"
+      ],
+      "labels": [
+        "TOWER",
+        "FIBER CABLE",
+        "CORE SWITCH"
+      ],
+      "text": "ஆனா இங்கதான் twist. Tower அடுத்த ஊருக்கு காத்துல signal அனுப்புறதில்ல. Tower அடியில பூமிக்குள்ள glass fiber cable ஓடுது."
+    },
+    {
+      "id": "call_journey_fiber",
+      "scene": "part",
+      "caption": "SPEED OF LIGHT CABLES",
+      "node": "fiber",
+      "title": "OPTICAL FIBER",
+      "facts": [
+        "Light speed data",
+        "Underground cables",
+        "Zero air disturbance"
+      ],
+      "text": "அந்த fiber optic cable வழியா light pulse வேகத்துல உங்க voice signal நிலத்தடியில அடுத்த ஊருக்கு பாயுது."
+    },
+    {
+      "id": "call_journey_payoff",
+      "scene": "flow",
+      "caption": "FINAL CALL HOP",
+      "sub": "LAST MILE CONNECTION",
+      "nodes": [
+        "fiber",
+        "tower",
+        "phone"
+      ],
+      "labels": [
+        "FIBER CABLE",
+        "LAST TOWER",
+        "FRIEND PHONE"
+      ],
+      "text": "கடைசி tower உங்க friend phone-க்கு radio waves வழியா கொடுக்குது. ரெண்டே wireless hop, நடுவுல முழுசும் cable-தான்."
+    },
+    {
+      "id": "handover_hook",
+      "scene": "hook",
+      "caption": "MOVING TRAIN CALLS",
+      "sub": "ZERO DISCONNECTION",
+      "nodes": [
+        "train",
+        "phone",
+        "tower",
+        "server"
+      ],
+      "text": "வேகமா போற train-ல பேசும்போது phone call கட் ஆகாம எப்படி ஓடுது?"
+    },
+    {
+      "id": "handover_cell",
+      "scene": "part",
+      "caption": "CELLULAR HEXAGON GRID",
+      "node": "tower",
+      "title": "CELLULAR GRID",
+      "facts": [
+        "Hexagon cell zones",
+        "One tower per cell",
+        "Overlapping signals"
+      ],
+      "text": "ஊர் முழுக்க தேன்கூடு மாதிரி சின்ன வட்டங்களா பிரிச்சிருப்பாங்க. இதுதான் cell. ஒவ்வொரு cell-க்கும் ஒரு tower இருக்கும்."
+    },
+    {
+      "id": "handover_signal",
+      "scene": "gauge",
+      "caption": "SIGNAL STRENGTH DROP",
+      "value": 20,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "label": "SIGNAL LEVEL",
+      "sub": "MONITORING DROP",
+      "text": "நீங்க train-ல வேகமா தாண்டும்போது, பழைய tower signal குறையும். ஆனா இங்கதான் twist."
+    },
+    {
+      "id": "handover_switch",
+      "scene": "flow",
+      "caption": "TOWER HANDOVER PROCESS",
+      "sub": "MICROSECOND SWITCHING",
+      "nodes": [
+        "tower",
+        "server",
+        "tower"
+      ],
+      "labels": [
+        "OLD TOWER",
+        "CORE SWITCH",
+        "NEW TOWER"
+      ],
+      "text": "அடுத்த tower உங்க phone-ஐ முன்கூட்டியே கவனிச்சு, connection-ஐ fraction of a second-ல கைமாத்திக்கும். இதுதான் handover."
+    },
+    {
+      "id": "handover_payoff",
+      "scene": "cycle",
+      "caption": "SEAMLESS CALL LOOP",
+      "center": "HANDOVER",
+      "sub": "CONTINUOUS SHIFT",
+      "steps": [
+        {
+          "node": "phone",
+          "label": "MOVING"
+        },
+        {
+          "node": "tower",
+          "label": "DETECT"
+        },
+        {
+          "node": "server",
+          "label": "TRANSFER"
+        },
+        {
+          "node": "tower",
+          "label": "CONNECT"
+        }
+      ],
+      "text": "ஆடியோ துளிக்கூட உடையாம அடுத்த tower-க்கு மாறுறதாலதான், speed-ஆ போற train-ல பேசும்போது phone call தொடர்ந்து நிக்குது."
+    },
+    {
+      "id": "sat_myth_hook",
+      "scene": "hook",
+      "caption": "SATELLITE MYTH BUSTED",
+      "sub": "IS SPACE INVOLVED?",
+      "nodes": [
+        "phone",
+        "satellite",
+        "tower",
+        "earth"
+      ],
+      "text": "உங்க phone call விண்வெளியில இருக்குற satellite வழியா போகுதுன்னு நினைக்கிறீங்களா?"
+    },
+    {
+      "id": "sat_myth_compare",
+      "scene": "compare",
+      "caption": "SPACE VS GROUND NETWORK",
+      "left": {
+        "node": "satellite",
+        "title": "SATELLITE CALL",
+        "facts": [
+          "Huge delay lag",
+          "Heavy power draw",
+          "Special huge antenna"
+        ]
+      },
+      "right": {
+        "node": "tower",
+        "title": "CELL TOWER",
+        "facts": [
+          "Under 50ms latency",
+          "Tiny phone antenna",
+          "Low battery usage"
+        ]
+      },
+      "verdict": "TOWERS HANDLE 99% CALLS",
+      "text": "நூத்துக்கு தொண்ணூற்று ஒன்பது சதவீதம் phone call satellite பக்கமே போறதில்ல. Normal phone-ஆல 36,000 km-க்கு signal அனுப்ப முடியாது."
+    },
+    {
+      "id": "sat_myth_speed",
+      "scene": "bars",
+      "caption": "AUDIO DELAY COMPARISON",
+      "note": "Latency in milliseconds",
+      "items": [
+        {
+          "label": "Tower Call",
+          "value": 30,
+          "unit": "ms"
+        },
+        {
+          "label": "Satellite Call",
+          "value": 600,
+          "unit": "ms"
+        }
+      ],
+      "text": "Space-க்கு signal போயிட்டு வந்தா cricket live commentary மாதிரி உடனே பேச முடியாது, ஒரு second delay வந்துடும்."
+    },
+    {
+      "id": "sat_myth_core",
+      "scene": "flow",
+      "caption": "LOCAL GROUND ROUTING",
+      "sub": "SIGNALS STAY ON EARTH",
+      "nodes": [
+        "phone",
+        "tower",
+        "fiber",
+        "tower",
+        "phone"
+      ],
+      "labels": [
+        "CALLER",
+        "LOCAL TOWER",
+        "FIBER CABLE",
+        "DEST TOWER",
+        "RECEIVER"
+      ],
+      "text": "ஆனா இங்கதான் twist. விண்வெளிக்கு பதிலா பக்கத்து tower, நிலத்தடி fiber, அப்புறம் friend பக்கத்து tower வழியா call போகுது."
+    },
+    {
+      "id": "sat_myth_payoff",
+      "scene": "part",
+      "caption": "TRUE WIRELESS REALITY",
+      "node": "phone",
+      "title": "GROUND CALL SYSTEM",
+      "facts": [
+        "Pocket antenna",
+        "Local base station",
+        "Zero space route"
+      ],
+      "text": "Satellite call-க்கு தனி phone வேணும். உங்க சாதாரண phone பூமி மேல இருக்கிற tower-ஐ மட்டுமே நம்பி call பண்ணுது."
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "world"
+}

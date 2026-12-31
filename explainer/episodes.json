@@ -777,9 +777,11 @@
       "code": "EX031",
       "topic": "How do mobile towers connect your call?",
       "angle": "phone -> tower -> core network -> other tower -> friend's phone, radio waves; use flow, wave",
-      "status": "todo",
+      "status": "building",
       "notes": "",
-      "format": "world"
+      "format": "world",
+      "title": "Mobile Tower Call Connection Explained",
+      "script_at": "2026-12-31T20:43:51.456224+00:00"
     },
     {
       "code": "EX032",
