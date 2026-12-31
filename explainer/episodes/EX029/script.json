@@ -1,0 +1,267 @@
+{
+  "title": "Solar Panels How They Work",
+  "short_title": "Solar Panels",
+  "description": "How sunlight turns into real electricity inside silicon solar panels and powers our homes.\n#SolarEnergy #ScienceExplained #TechTamil #HowItWorks #CleanEnergy",
+  "tags": [
+    "solar panels",
+    "how solar works",
+    "photovoltaic cell",
+    "solar inverter",
+    "science tamil",
+    "tamil tech shorts",
+    "solar energy facts",
+    "renewable energy"
+  ],
+  "shorts": [
+    {
+      "name": "How Sunlight Becomes Electricity",
+      "description": "The atomic secret inside silicon solar panels that generates electric current.",
+      "segments": [
+        "sp1_hook",
+        "sp1_layer",
+        "sp1_photon",
+        "sp1_flow",
+        "sp1_payoff"
+      ]
+    },
+    {
+      "name": "Do Solar Panels Need Hot Sun?",
+      "description": "Why solar panels produce power even on cloudy days, and why heat actually slows them down.",
+      "segments": [
+        "sp2_hook",
+        "sp2_myth",
+        "sp2_heat",
+        "sp2_payoff"
+      ]
+    },
+    {
+      "name": "Why Solar Needs An Inverter",
+      "description": "Why raw solar power cannot run your TV or ceiling fan directly.",
+      "segments": [
+        "sp3_hook",
+        "sp3_compare",
+        "sp3_flow",
+        "sp3_circuit",
+        "sp3_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "sp1_hook",
+      "scene": "hook",
+      "caption": "SUNLIGHT TO POWER",
+      "sub": "HOW SOLAR PANELS WORK",
+      "nodes": [
+        "solar",
+        "sun",
+        "atom",
+        "bulb"
+      ],
+      "text": "Solar panel-ல moving parts இல்லாம current எப்படி வருது?"
+    },
+    {
+      "id": "sp1_layer",
+      "scene": "layers",
+      "caption": "INSIDE THE CELL",
+      "layers": [
+        {
+          "label": "TOP SILICON",
+          "note": "Extra electrons"
+        },
+        {
+          "label": "JUNCTION",
+          "note": "Electric field"
+        },
+        {
+          "label": "BOTTOM SILICON",
+          "note": "Missing electrons"
+        }
+      ],
+      "text": "Panel முழுக்க Silicon wafer layer இருக்கு. மேல extra electrons இருக்கிற layer, கீழ spaces இருக்கிற layer. நடுவுல ஒரு electric field நிக்குது."
+    },
+    {
+      "id": "sp1_photon",
+      "scene": "forces",
+      "caption": "PHOTON COLLISION",
+      "node": "atom",
+      "motion": "right",
+      "forces": [
+        {
+          "dir": "right",
+          "label": "PHOTON HIT",
+          "size": 0.9
+        },
+        {
+          "dir": "up",
+          "label": "FREE ELECTRON",
+          "size": 0.8
+        }
+      ],
+      "sub": "LIGHT KNOCKS ELECTRONS",
+      "text": "சூரிய வெளிச்சம் Silicon atom மேல மோதும் போது, அந்த light energy அங்க இருக்கிற electron-ஐ தட்டி வெளிய துரத்துது. ஆனா இங்கதான் twist."
+    },
+    {
+      "id": "sp1_flow",
+      "scene": "flow",
+      "caption": "ONE WAY PATH",
+      "sub": "ELECTRONS FLOW THROUGH WIRE",
+      "nodes": [
+        "solar",
+        "plug",
+        "bulb"
+      ],
+      "labels": [
+        "PANEL",
+        "WIRE",
+        "LIGHT"
+      ],
+      "text": "அந்த electron-ஆல நேரா கீழ போக முடியாது. வெளிய இருக்கிற wire வழியா சுத்தி போகும்போது, அந்த electron ஓட்டம் தான் electricity."
+    },
+    {
+      "id": "sp1_payoff",
+      "scene": "circuit",
+      "caption": "PURE ELECTRON FLOW",
+      "source": "solar",
+      "source_label": "PANEL",
+      "load": "bulb",
+      "load_label": "BULB",
+      "sub": "CONTINUOUS CURRENT",
+      "text": "ஒரே ஒரு photon ஒரு electron-ஐ தள்ளுது, கோடி கணக்கான electron சேர்ந்து வீட்டை வெளிச்சமாக்குது. அதான் உங்க வீட்டு Solar panel."
+    },
+    {
+      "id": "sp2_hook",
+      "scene": "hook",
+      "caption": "CLOUDY DAY POWER",
+      "sub": "SOLAR PANEL SECRET",
+      "nodes": [
+        "solar",
+        "cloud_rain",
+        "thermometer",
+        "sun"
+      ],
+      "text": "மழைக்காலத்துல உங்க வீட்டு Solar panel வேலை செய்யாதுன்னு நினைக்கிறீங்களா?"
+    },
+    {
+      "id": "sp2_myth",
+      "scene": "myth",
+      "caption": "HEAT VS LIGHT",
+      "myth": "NEEDS HOT SUN",
+      "fact_caption": "NEEDS ONLY LIGHT",
+      "node": "solar",
+      "facts": [
+        "Clouds pass daylight",
+        "Panel needs photons",
+        "Works on rainy days"
+      ],
+      "text": "Panel-க்கு தேவை வெயில் தர்ற சூடு இல்ல, வெளிச்சம் மட்டும்தான். மேகம் daylight-ஐ தடுத்து நிறுத்தாது. மங்கலான வெளிச்சத்துலயும் current உருவாகும்."
+    },
+    {
+      "id": "sp2_heat",
+      "scene": "gauge",
+      "caption": "PANEL EFFICIENCY",
+      "label": "POWER LOSS IN HEAT",
+      "value": 15,
+      "min": 0,
+      "max": 30,
+      "unit": "% LOSS",
+      "sub": "TOO MUCH HEAT REDUCES OUTPUT",
+      "text": "உண்மையில பயங்கர வெயில் அடிச்சா Silicon சூடாகி power குறையும். ஆனா இங்கதான் twist, panel-க்கு குளிர்ந்த வெளிச்சம்தான் ரொம்ப பிடிக்கும்."
+    },
+    {
+      "id": "sp2_payoff",
+      "scene": "part",
+      "caption": "LIGHT MAKES CURRENT",
+      "node": "solar",
+      "title": "SOLAR TRUTH",
+      "facts": [
+        "Heat drops power",
+        "Light makes electricity",
+        "Works in every season"
+      ],
+      "text": "சூரியனோட சூடு இல்ல, வெளிச்சம் இருந்தா போதும். அதனால மேகமூட்டமா இருந்தாலும் உங்க வீட்டு Solar panel வேலை செய்யும்."
+    },
+    {
+      "id": "sp3_hook",
+      "scene": "hook",
+      "caption": "DIRECT SOLAR POWER",
+      "sub": "CAN IT RUN APPLIANCES",
+      "nodes": [
+        "solar",
+        "fan",
+        "tv",
+        "plug"
+      ],
+      "text": "Solar panel wire-ஐ நேரா Fan-ல மாட்டி சுத்த வைக்க முடியுமா?"
+    },
+    {
+      "id": "sp3_compare",
+      "scene": "compare",
+      "caption": "DC VS AC",
+      "verdict": "APPLIANCES REQUIRE AC",
+      "left": {
+        "node": "solar",
+        "title": "SOLAR DC",
+        "facts": [
+          "One direction",
+          "Straight flow",
+          "Direct Current"
+        ]
+      },
+      "right": {
+        "node": "fan",
+        "title": "HOME AC",
+        "facts": [
+          "Alternating flow",
+          "50 cycles per sec",
+          "Grid standard"
+        ]
+      },
+      "text": "Panel உருவாக்குறது Direct Current, அதாவது ஒரே திசையில ஓடுற electrons. ஆனா நம்ம வீட்டு Fan, TV எல்லாமே Alternating Current-ல தான் ஓடும்."
+    },
+    {
+      "id": "sp3_flow",
+      "scene": "flow",
+      "caption": "INVERTER MAGIC",
+      "sub": "CONVERTING DC TO AC",
+      "nodes": [
+        "solar",
+        "transformer",
+        "fan"
+      ],
+      "labels": [
+        "PANEL",
+        "INVERTER",
+        "FAN"
+      ],
+      "text": "ஆனா இங்கதான் twist. நடுவுல ஒரு Inverter மாட்டி, அந்த DC power-ஐ வினாடிக்கு 50 தடவை முன்னும் பின்னும் மாத்தி AC-யா மாத்துறோம்."
+    },
+    {
+      "id": "sp3_circuit",
+      "scene": "circuit",
+      "caption": "SAFE POWER LOOP",
+      "source": "solar",
+      "source_label": "INVERTER AC",
+      "load": "fan",
+      "load_label": "FAN",
+      "sub": "HOMES RUN ON 230V AC",
+      "text": "இப்போ Inverter மாத்தின உடனே AC power சுற்றோட்டத்துல பாய்ஞ்சு, switch போட்டதும் உங்க வீட்டு Fan ஹாயா சுத்த ஆரம்பிக்கும்."
+    },
+    {
+      "id": "sp3_payoff",
+      "scene": "part",
+      "caption": "INVERTER BRIDGE",
+      "node": "fan",
+      "title": "SAFE POWER",
+      "facts": [
+        "DC converted to AC",
+        "Smooth 230 Volts",
+        "Runs home safely"
+      ],
+      "text": "DC power-ஐ AC-யா மாத்துனா மட்டும் தான் ஓடும். அதனால தான் நேரா Solar panel wire-ஐ Fan-ல மாட்டி சுத்த வைக்க முடியாது."
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "world"
+}
