@@ -756,11 +756,15 @@
       "code": "EX030",
       "topic": "Why computers get hot",
       "angle": "every switch makes heat, heatsink and fan, thermal throttling, dust and summer heat in Tamil Nadu",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "format": "pc",
       "title": "Why Computers Get Hot",
-      "script_at": "2026-12-31T15:01:43.932421+00:00"
+      "script_at": "2026-12-31T15:01:43.932421+00:00",
+      "kaggle": "singlesaro/sab-ex030-render",
+      "render_started": "2026-12-31T15:22:20.867998+00:00",
+      "tries": 0,
+      "built_at": "2026-12-31T15:36:37.307127+00:00"
     },
     {
       "code": "EX031",
