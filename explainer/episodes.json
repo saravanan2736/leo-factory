@@ -631,8 +631,8 @@
       "code": "EX024",
       "topic": "How does a pressure cooker cook faster?",
       "angle": "higher pressure raises water's boiling point to about 120 C; use particles pressure, gauge",
-      "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
+      "status": "published",
+      "notes": "",
       "format": "world",
       "title": "How Pressure Cookers Work",
       "script_at": "2026-12-26T09:49:11.135670+00:00",
@@ -641,15 +641,26 @@
       "tries": 0,
       "built_at": "2026-12-30T08:52:01.685325+00:00",
       "youtube": {
-        "short_1.mp4": "Bhy1XCF25y8"
+        "short_1.mp4": "Bhy1XCF25y8",
+        "short_2.mp4": "kpCRs1__avs",
+        "short_3.mp4": "h3IMX45hBfA"
+      },
+      "published_at": "2026-12-31T14:41:07.229164+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
       }
     },
     {
       "code": "EX025",
       "topic": "What does GHz really mean?",
       "angle": "the clock beat, billions of ticks per second, why more GHz is not always faster",
-      "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
+      "status": "published",
+      "notes": "",
       "format": "pc",
       "title": "What does GHz really mean?",
       "script_at": "2026-12-26T15:27:39.080540+00:00",
@@ -657,14 +668,27 @@
       "render_started": "2026-12-30T08:40:49.331726+00:00",
       "tries": 0,
       "built_at": "2026-12-30T08:52:36.351989+00:00",
-      "youtube": {}
+      "youtube": {
+        "short_1.mp4": "igczo9kgN9Q",
+        "short_2.mp4": "sRy3JFrFILA",
+        "short_3.mp4": "CTPogTgFxn4"
+      },
+      "published_at": "2026-12-31T14:41:22.066212+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX026",
       "topic": "Why does the moon change shape?",
       "angle": "moon phases: sunlight on half the moon, our angle changes over about 29.5 days; use orbit, cycle",
-      "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
+      "status": "published",
+      "notes": "",
       "format": "world",
       "title": "Moon Phases: How the Moon Changes Shape",
       "script_at": "2026-12-26T21:00:30.438982+00:00",
@@ -672,7 +696,20 @@
       "render_started": "2026-12-30T08:41:47.529435+00:00",
       "tries": 0,
       "built_at": "2026-12-30T08:54:47.654098+00:00",
-      "youtube": {}
+      "youtube": {
+        "short_1.mp4": "K3IgUhcmW6U",
+        "short_2.mp4": "IEYg8ziXkdc",
+        "short_3.mp4": "RZL0UV1lQk4"
+      },
+      "published_at": "2026-12-31T14:41:37.837296+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX027",
@@ -719,9 +756,11 @@
       "code": "EX030",
       "topic": "Why computers get hot",
       "angle": "every switch makes heat, heatsink and fan, thermal throttling, dust and summer heat in Tamil Nadu",
-      "status": "todo",
+      "status": "building",
       "notes": "",
-      "format": "pc"
+      "format": "pc",
+      "title": "Why Computers Get Hot",
+      "script_at": "2026-12-31T15:01:43.932421+00:00"
     },
     {
       "code": "EX031",
