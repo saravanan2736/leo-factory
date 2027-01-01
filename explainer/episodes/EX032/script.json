@@ -1,0 +1,286 @@
+{
+  "title": "How Does Your Heart Pump Blood?",
+  "short_title": "How the Human Heart Pumps Blood",
+  "description": "How does your heart pump blood nonstop without taking a break? Discover the 4 chambers, one-way valves, and dual circulation loops inside your chest.\n#HumanBody #HeartRate #ScienceFacts #TamilScience #ScarfAndBolts #Biology",
+  "tags": [
+    "human heart",
+    "how heart works",
+    "heart pumping blood",
+    "heart chambers",
+    "heart valves",
+    "lub dub sound",
+    "blood circulation",
+    "tamil science shorts",
+    "cardiovascular system"
+  ],
+  "shorts": [
+    {
+      "name": "Your Heart Is Actually Two Pumps!",
+      "description": "The secret dual circulation loop inside your heart that keeps clean and used blood separate.",
+      "segments": [
+        "s1_hook",
+        "s1_tracks",
+        "s1_twist_lungs",
+        "s1_payoff"
+      ]
+    },
+    {
+      "name": "The Secret Behind The Lub-Dub Sound",
+      "description": "Why stethoscope sounds are not heart muscle beats, but slamming non-return valves.",
+      "segments": [
+        "s2_hook",
+        "s2_stethoscope",
+        "s2_valves",
+        "s2_twist_shut",
+        "s2_payoff"
+      ]
+    },
+    {
+      "name": "Is Your Heart Stronger Than A Motor?",
+      "description": "How the heart beats 72 times a minute and pumps thousands of liters powered by a built-in electrical pacemaker.",
+      "segments": [
+        "s3_hook",
+        "s3_nonstop",
+        "s3_twist_spark",
+        "s3_pacemaker",
+        "s3_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1_hook",
+      "scene": "hook",
+      "caption": "TWO PUMPS IN ONE",
+      "text": "உங்க heart உண்மையிலேயே ஒரே pump இல்ல, ரெண்டு pump!",
+      "sub": "THE DUAL PUMP SECRET",
+      "nodes": [
+        "heart",
+        "lungs",
+        "blood",
+        "cell"
+      ]
+    },
+    {
+      "id": "s1_tracks",
+      "scene": "compare",
+      "caption": "TWO SEPARATE CIRCUITS",
+      "text": "நம்ம உடம்புல இருக்கிற blood ரெண்டு தனித்தனி track-ல ஓடுது. ஒரு பக்கம் body-க்கு, இன்னொரு பக்கம் lungs-க்கு மட்டும் போகுது.",
+      "left": {
+        "node": "lungs",
+        "title": "RIGHT SIDE",
+        "facts": [
+          "DEOXYGENATED BLOOD",
+          "SENT TO LUNGS"
+        ]
+      },
+      "right": {
+        "node": "user",
+        "title": "LEFT SIDE",
+        "facts": [
+          "OXYGEN RICH BLOOD",
+          "SENT TO BODY"
+        ]
+      },
+      "verdict": "SEPARATE CIRCUITS"
+    },
+    {
+      "id": "s1_twist_lungs",
+      "scene": "flow",
+      "caption": "BLOOD FLOW PATH",
+      "text": "ஆனா இங்கதான் twist, இந்த ரெண்டு பக்கமும் ஒரே நேரத்துல சுருங்கி விரியுது. Right side-ல oxygen இல்லாத blood lungs-க்கு போயி fresh air வாங்குது.",
+      "nodes": [
+        "blood",
+        "lungs",
+        "heart",
+        "user"
+      ],
+      "labels": [
+        "USED BLOOD",
+        "LUNGS",
+        "HEART",
+        "BODY"
+      ],
+      "sub": "CONTINUOUS DUAL LOOP"
+    },
+    {
+      "id": "s1_payoff",
+      "scene": "cycle",
+      "caption": "DOUBLE CIRCULATION",
+      "text": "அதே செகண்ட், oxygen நிறைந்த blood-ஐ Left side தலை முதல் கால் வரை ஒரே push-ல பாய்ச்சுது. அதனாலதான் உங்க heart உண்மையிலேயே ஒரு pump இல்ல!",
+      "steps": [
+        {
+          "node": "heart",
+          "label": "RIGHT PUMP"
+        },
+        {
+          "node": "lungs",
+          "label": "GET OXYGEN"
+        },
+        {
+          "node": "heart",
+          "label": "LEFT PUMP"
+        },
+        {
+          "node": "user",
+          "label": "PUMP TO BODY"
+        }
+      ],
+      "center": "DOUBLE LOOP",
+      "sub": "BLOOD CIRCULATION"
+    },
+    {
+      "id": "s2_hook",
+      "scene": "hook",
+      "caption": "WHAT IS LUB DUB?",
+      "text": "உங்க நெஞ்சுல கேட்கிற லப் டப் heart muscle அடிக்கிற சத்தமே இல்ல!",
+      "sub": "MYSTERY OF HEART SOUND",
+      "nodes": [
+        "heart",
+        "ear",
+        "drop",
+        "pipe"
+      ]
+    },
+    {
+      "id": "s2_stethoscope",
+      "scene": "part",
+      "caption": "NOT MUSCLE BEATS",
+      "text": "டாக்டர் stethoscope வெச்சு கேட்கும்போது தசை அடிக்கிற சத்தம் கேக்குதுன்னு நாம நினைக்கிறோம். ஆனா உண்மை அது இல்ல.",
+      "node": "heart",
+      "title": "HEART VALVES",
+      "facts": [
+        "4 ONE-WAY DOORS",
+        "PREVENT BACKFLOW",
+        "SNAP SHUT UNDER PRESSURE"
+      ]
+    },
+    {
+      "id": "s2_valves",
+      "scene": "steps",
+      "caption": "VALVE ACTION",
+      "text": "உங்க வீட்டு போர்வெல் pipe-ல தண்ணி கீழ இறங்காம இருக்க check valve இருக்கும்ல? அதே மாதிரி heart-ல 4 ஒருவழி valve இருக்கு.",
+      "items": [
+        [
+          "drop",
+          "BLOOD ENTERS"
+        ],
+        [
+          "heart",
+          "VALVE CLOSES"
+        ],
+        [
+          "pipe",
+          "NO REVERSE FLOW"
+        ]
+      ]
+    },
+    {
+      "id": "s2_twist_shut",
+      "scene": "wave",
+      "caption": "SOUND FREQUENCIES",
+      "text": "ஆனா இங்கதான் twist, blood முன்னாடி போனதும், அது பின்னாடி வராம இருக்க இந்த valves பட்டுன்னு மூடுது. கதவு டமால்னு சாத்துற மாதிரிதான்.",
+      "waves": [
+        {
+          "label": "LUB: TRICUSPID & MITRAL",
+          "freq": 2,
+          "amp": 0.8
+        },
+        {
+          "label": "DUB: AORTIC & PULMONARY",
+          "freq": 4,
+          "amp": 0.5
+        }
+      ],
+      "sub": "VALVE CLOSING SOUND"
+    },
+    {
+      "id": "s2_payoff",
+      "scene": "flow",
+      "caption": "VALVE SNAP PAYOFF",
+      "text": "முதல்ல ரெண்டு valve மூடும்போது LUB, அடுத்த ரெண்டு மூடும்போது DUB சத்தம் வருது. அதனாலதான் நெஞ்சுல கேட்கிற லப் டப் heart muscle அடிக்கிற சத்தமே இல்ல!",
+      "nodes": [
+        "heart",
+        "drop",
+        "ear"
+      ],
+      "labels": [
+        "VALVES SHUT",
+        "PRESSURE WAVE",
+        "HEAR LUB DUB"
+      ],
+      "sub": "ACOUSTIC VALVE SNAP"
+    },
+    {
+      "id": "s3_hook",
+      "scene": "hook",
+      "caption": "STRONGER THAN A MOTOR?",
+      "text": "உங்க வீட்டு water motor-ஐ விட heart அதிகமா உழைக்குமா?",
+      "sub": "THE ULTIMATE PUMP",
+      "nodes": [
+        "heart",
+        "gauge_meter",
+        "tap",
+        "battery"
+      ]
+    },
+    {
+      "id": "s3_nonstop",
+      "scene": "stat",
+      "caption": "DAILY WORKLOAD",
+      "text": "motor கூட அரை மணி நேரத்துல heat ஆகி off பண்ணிடுவோம். ஆனா heart நீங்க தூங்கும்போது கூட ஒரு நொடி கூட break எடுக்காது.",
+      "stat": "100,000",
+      "sub": "BEATS EVERY SINGLE DAY",
+      "facts": [
+        "NO REST EVER",
+        "OVER 7000 LITERS DAILY",
+        "LIFETIME WORKHORSE"
+      ]
+    },
+    {
+      "id": "s3_twist_spark",
+      "scene": "gauge",
+      "caption": "RESTING HEART RATE",
+      "text": "நார்மலா ஓய்வுல இருக்கும்போது உங்க heart நிமிஷத்துக்கு 72 BPM துடிக்குது. ஆனா இங்கதான் twist, இதுக்கு கரண்ட் spark எங்கிருந்து வருது?",
+      "value": 72,
+      "min": 40,
+      "max": 180,
+      "unit": "BPM",
+      "label": "RESTING PULSE",
+      "sub": "NORMAL HEART RATE"
+    },
+    {
+      "id": "s3_pacemaker",
+      "scene": "circuit",
+      "caption": "NATURAL PACEMAKER",
+      "text": "Brain சொல்லி இது இயங்கல, heart-க்குள்ளயே SA node-ன்னு ஒரு natural battery இருக்கு! அதுவே மின்சார spark உருவாக்கி துடிக்க வைக்குது.",
+      "source": "battery",
+      "source_label": "SA NODE PACEMAKER",
+      "load": "heart",
+      "load_label": "HEART MUSCLE",
+      "sub": "SELF POWERED IMPULSE"
+    },
+    {
+      "id": "s3_payoff",
+      "scene": "bars",
+      "caption": "DAILY CAPACITY",
+      "text": "இந்த சொந்த generator வச்சு நாள் முழுக்க 7,500 liters blood-ஐ பம்ப் பண்ணுது! யோசிச்சு பாருங்க, உங்க water motor-ஐ விட heart அதிகமா உழைக்குது!",
+      "items": [
+        {
+          "label": "HEART DAILY",
+          "value": 7500,
+          "unit": "L"
+        },
+        {
+          "label": "HOME TANK",
+          "value": 1000,
+          "unit": "L"
+        }
+      ],
+      "note": "PUMPING VOLUME PER DAY"
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "world"
+}
