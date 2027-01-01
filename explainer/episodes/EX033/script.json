@@ -1,0 +1,186 @@
+{
+  "title": "Why Engines Overheat",
+  "short_title": "Engine Overheating",
+  "description": "Why bike engines overheat in traffic, with low oil, or lean tuning. Learn the real mechanics behind heat control. #BikeMaintenance #EngineOverheat #TamilAuto #BikeTips #ScarfAndBolts #AutomobileEngineering",
+  "tags": [
+    "engine overheat",
+    "bike overheating reason",
+    "air cooled engine",
+    "engine oil cooling",
+    "lean mixture engine",
+    "bike maintenance tamil",
+    "bike engine heat",
+    "motorcycle tips tamil",
+    "cooling fins bike"
+  ],
+  "shorts": [
+    {
+      "name": "Traffic-ல Bike Engine ஏன் கொதிக்குது?",
+      "description": "Why air-cooled bike engines overheat during traffic stops and how cooling fins work.",
+      "segments": [
+        "s1_seg1",
+        "s1_seg2",
+        "s1_seg3",
+        "s1_seg4"
+      ]
+    },
+    {
+      "name": "Engine Oil-க்கு இன்னொரு ரகசிய வேலை இருக்கு!",
+      "description": "How engine oil acts as an internal liquid cooler for your bike piston.",
+      "segments": [
+        "s2_seg1",
+        "s2_seg2",
+        "s2_seg3",
+        "s2_seg4"
+      ]
+    },
+    {
+      "name": "Mileage ஏத்தினா Engine சூடாகுமா?",
+      "description": "How tuning for high mileage creates a lean mixture that burns slowly and overheats exhaust valves.",
+      "segments": [
+        "s3_seg1",
+        "s3_seg2",
+        "s3_seg3",
+        "s3_seg4"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1_seg1",
+      "scene": "hook",
+      "caption": "OVERHEATING IN TRAFFIC?",
+      "sub": "WHY BIKE HEATS UP AT IDLE",
+      "text": "டிராஃபிக்ல நிக்கும்போது உங்க bike engine ஏன் கொதிக்குது? சிக்னல்ல நிக்கும்போது மட்டும் சூடு எகிறி அடிக்குது."
+    },
+    {
+      "id": "s1_seg2",
+      "scene": "cooling",
+      "caption": "FINS NEED AIRFLOW",
+      "text": "commuter bike-ல radiator இருக்காது, வெறும் cooling fins மட்டும்தான் இருக்கும். bike வேகமா போகும்போதுதான் காற்று fins வழியா பாய்ஞ்சு heat-ஐ வெளியேத்தும்."
+    },
+    {
+      "id": "s1_seg3",
+      "scene": "stat",
+      "caption": "STANDSTILL TRAPS HEAT",
+      "stat": "0 KM/H",
+      "stat_visual": "plain",
+      "sub": "ZERO AIRFLOW IN TRAFFIC",
+      "facts": [
+        "No air passes over fins",
+        "Engine idle creates heat",
+        "Heat soaks whole block"
+      ],
+      "text": "ஆனா இங்கதான் twist. சிக்னல்ல நின்னதும் speed ஜீரோ ஆயிடும், காத்தும் நிக்கிது. உள்ளே spark plug பெட்ரோலை எரிக்க, அந்த அனல் போக வழியில்லாம engine-லயே தேங்கிடும்."
+    },
+    {
+      "id": "s1_seg4",
+      "scene": "tip",
+      "caption": "SWITCH OFF AT SIGNALS",
+      "icon": "warn",
+      "facts": [
+        "Stop engine above 30 sec",
+        "Prevents severe heat soak",
+        "Protects piston and rings"
+      ],
+      "text": "அதனால 30 செகண்டுக்கு மேல சிக்னல் இருந்தா engine-ஐ off பண்ணுங்க. இல்லன்னா டிராஃபிக்ல நிக்கும்போது உங்க bike engine மறுபடியும் கொதிக்கும்."
+    },
+    {
+      "id": "s2_seg1",
+      "scene": "hook",
+      "caption": "OIL DOES MORE THAN LUBE",
+      "sub": "THE HIDDEN COOLANT",
+      "text": "உங்க bike engine oil வெறும் உராய்வை மட்டும்தான் தடுக்குதா? உள்ள நடக்குற இந்த ரகசியம் பல பேருக்கு தெரியாது."
+    },
+    {
+      "id": "s2_seg2",
+      "scene": "stat",
+      "caption": "PISTON FACE FLAME",
+      "stat": "2000°C",
+      "stat_visual": "plain",
+      "sub": "PEAK COMBUSTION FLAME",
+      "facts": [
+        "Piston crown takes direct heat",
+        "Liquid coolant cannot enter",
+        "Needs internal heat relief"
+      ],
+      "text": "combustion நடக்கும்போது piston மேல 2000 டிகிரி வரைக்கும் அனல் அடிக்கும். இந்த உஷ்ணத்தை தணிக்க radiator கூலண்ட்டால நேரடியா உள்ள வர முடியாது."
+    },
+    {
+      "id": "s2_seg3",
+      "scene": "part",
+      "part": "piston",
+      "caption": "OIL SPRAYS PISTON",
+      "title": "UNDER-CROWN OIL COOLING",
+      "facts": [
+        "Oil jet cools piston crown",
+        "Absorbs combustion heat",
+        "Drops hot oil into sump"
+      ],
+      "text": "ஆனா இங்கதான் twist. கீழ இருந்து spray ஆகுற engine oil, piston அடிபாகத்துல பட்டு அந்த பயங்கரமான வெப்பத்தை உறிஞ்சி கீழ sump-க்கு கொண்டுபோகுது."
+    },
+    {
+      "id": "s2_seg4",
+      "scene": "myth",
+      "caption": "OIL IS ALSO COOLANT",
+      "myth": "Engine oil is only for smoothness",
+      "fact_caption": "OIL IS INTERNAL COOLANT",
+      "myth_visual": "plain",
+      "facts": [
+        "Carries heat away from piston",
+        "Low oil causes severe overheat",
+        "Check dipstick regularly"
+      ],
+      "action": "Keep engine oil at full mark",
+      "text": "oil level குறைஞ்சா உஷ்ணம் கடத்தப்படாம engine overheat ஆகிடும். அதனாலதான் கேக்குறேன், உங்க bike engine oil வெறும் உராய்வை மட்டும்தான் தடுக்குதா?"
+    },
+    {
+      "id": "s3_seg1",
+      "scene": "hook",
+      "caption": "TOO LEAN IS TOO HOT",
+      "sub": "MILEAGE TUNING RISKS",
+      "text": "மைலேஜ் கூட்டினா உங்க bike engine சீக்கிரம் சூடாகிடுமா? carburetor-ஐ தப்பா tune பண்ணா என்ன ஆகும் தெரியுமா?"
+    },
+    {
+      "id": "s3_seg2",
+      "scene": "stat",
+      "caption": "AIR FUEL BALANCE",
+      "stat": "14.7 : 1",
+      "stat_visual": "air_fuel",
+      "sub": "IDEAL STOICHIOMETRIC MIX",
+      "facts": [
+        "14.7 parts air to 1 petrol",
+        "Petrol absorbs heat energy",
+        "Lean mix starves petrol"
+      ],
+      "text": "engine சரியா ஓட ஒரு பங்கு பெட்ரோலுக்கு 14.7 பங்கு air வேணும். பெட்ரோல் வெறும் எரிபொருள் மட்டும் இல்ல, அது உள்ளே ஆவியாகும்போது சிலிண்டரை லேசா குளிரவைக்கும்."
+    },
+    {
+      "id": "s3_seg3",
+      "scene": "part",
+      "part": "valves",
+      "caption": "SLOW BURN COOKS VALVES",
+      "title": "EXHAUST VALVE DANGER",
+      "facts": [
+        "Lean mix burns much slower",
+        "Flame lasts into exhaust stroke",
+        "Exposes exhaust valve to heat"
+      ],
+      "text": "ஆனா இங்கதான் twist. பெட்ரோலை ரொம்ப குறைச்சா lean mixture மிக மெதுவா எரியும். exhaust valve திறக்கும்போதும் சுடர் நீடிச்சு valve-ஐ பயங்கரமா சூடாக்கி டேமேஜ் பண்ணிடும்."
+    },
+    {
+      "id": "s3_seg4",
+      "scene": "tip",
+      "caption": "FACTORY RATIO IS BEST",
+      "icon": "wrench",
+      "facts": [
+        "Never starve fuel for kmpl",
+        "Lean burn destroys piston",
+        "Stick to factory settings"
+      ],
+      "text": "கொஞ்சம் பெட்ரோல் மிச்சப்படுத்த போய் engine சீக்கிரம் breakdown ஆயிடும். யோசிச்சு பாருங்க, மைலேஜ் கூட்டினா உங்க bike engine சீக்கிரம் சூடாகிடுமா?"
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true
+}
