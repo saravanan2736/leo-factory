@@ -854,10 +854,14 @@
       "code": "EX033",
       "topic": "Why engines overheat",
       "angle": "cooling fins, coolant, oil, lean mixture, traffic; warning signs",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "title": "Why Engines Overheat",
-      "script_at": "2027-01-01T15:33:12.651544+00:00"
+      "script_at": "2027-01-01T15:33:12.651544+00:00",
+      "kaggle": "singlesaro/sab-ex033-render",
+      "render_started": "2027-01-01T16:07:14.495225+00:00",
+      "tries": 0,
+      "built_at": "2027-01-01T16:21:26.839772+00:00"
     },
     {
       "code": "EX034",
