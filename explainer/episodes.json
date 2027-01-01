@@ -734,7 +734,7 @@
       "topic": "Why your bike needs a warm-up",
       "angle": "cold oil, clearances, choke; myth vs fact about long idling",
       "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
+      "notes": "RuntimeError: YouTube upload init failed (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:848013861282'.\",\n    \"errors\": [\n      {\n        \"message\": \"Quota exce",
       "title": "Why Your Bike Needs a Warm-Up",
       "script_at": "2026-12-30T21:39:22.538595+00:00",
       "kaggle": "singlesaro/sab-ex028-render",
