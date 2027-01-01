@@ -867,9 +867,11 @@
       "code": "EX034",
       "topic": "How do electric cars work?",
       "angle": "battery, inverter, motor, no gears, regenerative braking; use compare petrol vs EV, circuit, flow",
-      "status": "todo",
+      "status": "building",
       "notes": "",
-      "format": "world"
+      "format": "world",
+      "title": "Electric Car எப்படி வேலை செய்யுது?",
+      "script_at": "2027-01-01T21:36:24.811634+00:00"
     },
     {
       "code": "EX035",

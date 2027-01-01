@@ -1,0 +1,313 @@
+{
+  "title": "Electric Car எப்படி வேலை செய்யுது?",
+  "short_title": "How Electric Cars Work",
+  "description": "How electric cars work inside: instant torque, regenerative braking, and why electric motors beat petrol engines in efficiency. #ElectricVehicles #EVTech #ScienceTamil #Automobile #ScarfAndBolts",
+  "tags": [
+    "electric car tamil",
+    "how ev works",
+    "electric vehicle working tamil",
+    "regenerative braking",
+    "ev vs petrol",
+    "electric motor working",
+    "scarf and bolts",
+    "tamil science shorts"
+  ],
+  "shorts": [
+    {
+      "name": "Electric Car-ல Gear Box ஏன் இல்ல?",
+      "description": "Why electric cars do not need multi-speed gearboxes like petrol cars.",
+      "segments": [
+        "s1_hook",
+        "s1_compare",
+        "s1_flow",
+        "s1_circuit",
+        "s1_payoff"
+      ]
+    },
+    {
+      "name": "Brake பிடிச்சா Battery Charge ஆகுமா?",
+      "description": "How regenerative braking turns slowing down into free battery charge.",
+      "segments": [
+        "s2_hook",
+        "s2_forces",
+        "s2_flow",
+        "s2_cycle",
+        "s2_payoff"
+      ]
+    },
+    {
+      "name": "Petrol Vs EV: 70% Energy வீணா போகுதா?",
+      "description": "Why petrol engines waste energy as heat while EV motors convert almost all power to motion.",
+      "segments": [
+        "s3_hook",
+        "s3_compare",
+        "s3_bars",
+        "s3_flow",
+        "s3_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1_hook",
+      "scene": "hook",
+      "caption": "NO GEARS IN EV?",
+      "sub": "Single Speed Drivetrain",
+      "nodes": [
+        "ev",
+        "gear_shift",
+        "motor",
+        "battery"
+      ],
+      "text": "Electric car-ல ஏன் gear shift பண்ண தேவையில்ல? Petrol கார் மாதிரி clutch-ஓ gear-ஓ இதுல இருக்காது!"
+    },
+    {
+      "id": "s1_compare",
+      "scene": "compare",
+      "caption": "TORQUE DIFFERENCE",
+      "left": {
+        "node": "engine",
+        "title": "PETROL ENGINE",
+        "facts": [
+          "Needs RPM build-up",
+          "Needs multiple gears",
+          "Low starting torque"
+        ]
+      },
+      "right": {
+        "node": "motor",
+        "title": "ELECTRIC MOTOR",
+        "facts": [
+          "Instant full torque",
+          "0 to 10,000+ RPM",
+          "No clutch needed"
+        ]
+      },
+      "verdict": "ELECTRIC MOTORS PULL INSTANTLY",
+      "text": "Normal petrol engine குறைஞ்ச வேகத்துல power தராது. அதனாலதான் gears மாத்தி speed ஏத்தணும். ஆனா electric motor ஆரம்பத்திலேயே full torque கொடுக்கும்."
+    },
+    {
+      "id": "s1_flow",
+      "scene": "flow",
+      "caption": "POWER FLOW",
+      "nodes": [
+        "battery_full",
+        "transformer",
+        "motor",
+        "wheel"
+      ],
+      "labels": [
+        "DC BATTERY",
+        "INVERTER",
+        "AC MOTOR",
+        "WHEELS"
+      ],
+      "sub": "Direct Battery Drive",
+      "text": "Floor-ல இருக்கிற battery pack DC power தரும். Inverter அதை AC-ஆ மாத்தி motor-க்கு அனுப்பும். உடனே wheels சுழல ஆரம்பிக்கும்."
+    },
+    {
+      "id": "s1_circuit",
+      "scene": "circuit",
+      "caption": "SIMPLE DRIVETRAIN",
+      "source": "battery",
+      "source_label": "LITHIUM PACK",
+      "load": "motor",
+      "load_label": "INDUCTION MOTOR",
+      "sub": "Instant Reverse Rotation",
+      "text": "ஆனா இங்கதான் twist. Motor ரிவர்ஸ்ல சுத்துனா கார் உடனே பின்னாடி போகும். Reverse gear-கூட தனி mechanism இல்லாம வெறும் switch-ல நடக்கும்."
+    },
+    {
+      "id": "s1_payoff",
+      "scene": "part",
+      "caption": "INSTANT ACCELERATION",
+      "node": "ev",
+      "title": "DIRECT DRIVE",
+      "facts": [
+        "Single reduction gear",
+        "Zero gear shift lag",
+        "Continuous acceleration"
+      ],
+      "text": "ஒரே ஒரு single speed gear போதும். Accelerator மிதிச்சா instant power கிடைக்கிறதுனாலதான் Electric car-ல gear shift பண்ண தேவையில்லை."
+    },
+    {
+      "id": "s2_hook",
+      "scene": "hook",
+      "caption": "BRAKING MAKES POWER?",
+      "sub": "Regenerative Braking",
+      "nodes": [
+        "brake",
+        "ev",
+        "battery_full",
+        "wheel"
+      ],
+      "text": "நீங்க EV-ல brake பிடிச்சா battery ஏறுமா? சாதாரண காருக்கு இது தலைகீழா வேலை செய்யும்!"
+    },
+    {
+      "id": "s2_forces",
+      "scene": "forces",
+      "caption": "PETROL BRAKE LOSS",
+      "node": "car",
+      "forces": [
+        {
+          "dir": "right",
+          "label": "FORWARD MOTION",
+          "size": 0.8
+        },
+        {
+          "dir": "left",
+          "label": "FRICTION HEAT",
+          "size": 0.7
+        }
+      ],
+      "motion": "right",
+      "sub": "Energy Wasted as Heat",
+      "text": "சாதாரண petrol கார்ல brake பிடிக்கும்போது, காரோட kinetic energy வெறும் heat-ஆ மாதிரி காத்துல வீணாகுது."
+    },
+    {
+      "id": "s2_flow",
+      "scene": "flow",
+      "caption": "ENERGY REVERSAL",
+      "nodes": [
+        "wheel",
+        "motor",
+        "battery_full"
+      ],
+      "labels": [
+        "WHEELS SPIN",
+        "GENERATOR",
+        "STORED POWER"
+      ],
+      "sub": "Kinetic to Electric",
+      "text": "ஆனா EV-ல நீங்க accelerator விட்ட உடனே motor generator-ஆ மாறிடும். சுத்துற wheels அந்த motor-ஐ திருப்பி சுத்தி electricity உருவாக்குது."
+    },
+    {
+      "id": "s2_cycle",
+      "scene": "cycle",
+      "caption": "REGEN BRAKING",
+      "steps": [
+        {
+          "node": "battery_full",
+          "label": "DRIVE POWER"
+        },
+        {
+          "node": "motor",
+          "label": "SPINS WHEELS"
+        },
+        {
+          "node": "wheel",
+          "label": "DRIVES MOTOR"
+        },
+        {
+          "node": "battery",
+          "label": "RECHARGE"
+        }
+      ],
+      "center": "REGEN LOOP",
+      "sub": "Continuous Energy Loop",
+      "text": "ஆனா இங்கதான் twist. அந்த electricity நேரா battery-க்கே போய் charge ஆகுது. கார் brake pads தேயாமலேயே வேகம் குறையும்."
+    },
+    {
+      "id": "s2_payoff",
+      "scene": "stat",
+      "caption": "FREE ELECTRICITY",
+      "stat": "70% RECOVERED",
+      "sub": "Braking Energy Saved",
+      "facts": [
+        "Kinetic energy recaptured",
+        "Less brake disc wear",
+        "Extended city range"
+      ],
+      "text": "City traffic-ல வீணாகுற முக்கால்வாசி energy-ஐ இந்த trick சேமிக்குது. அதனாலதான் நீங்க EV-ல brake பிடிச்சா battery ஏறுமான்னு எல்லாரும் கேட்குறாங்க."
+    },
+    {
+      "id": "s3_hook",
+      "scene": "hook",
+      "caption": "PETROL FUEL WASTED?",
+      "sub": "Internal Combustion Waste",
+      "nodes": [
+        "fuel",
+        "engine",
+        "ev",
+        "motor"
+      ],
+      "text": "நீங்க போடுற petrol-ல 70% காத்துல போகுதா? நம்ம கார் engine அவ்வளவு மோசமான efficiency-ஆ?"
+    },
+    {
+      "id": "s3_compare",
+      "scene": "compare",
+      "caption": "EFFICIENCY BATTLE",
+      "left": {
+        "node": "engine",
+        "title": "PETROL ENGINE",
+        "facts": [
+          "2,000+ moving parts",
+          "Burns fuel to make heat",
+          "25-30% thermal efficiency"
+        ]
+      },
+      "right": {
+        "node": "motor",
+        "title": "ELECTRIC MOTOR",
+        "facts": [
+          "About 20 moving parts",
+          "Direct magnetic push",
+          "85-90% efficiency"
+        ]
+      },
+      "verdict": "ELECTRIC MOTOR WINS CLEARLY",
+      "text": "Petrol engine-க்குள்ள thousands of explosions நடக்குது. அதுல கிடைக்கிற power-ல முக்கால்வாசி வெறும் heat மற்றும் sound-ஆ வேஸ்ட்டா போயிடும்."
+    },
+    {
+      "id": "s3_bars",
+      "scene": "bars",
+      "caption": "ENERGY CONVERSION",
+      "items": [
+        {
+          "label": "PETROL TO MOTION",
+          "value": 25,
+          "unit": "%"
+        },
+        {
+          "label": "EV POWER TO MOTION",
+          "value": 90,
+          "unit": "%"
+        }
+      ],
+      "note": "Typical wheel power efficiency",
+      "text": "ஆனா EV motor-ல fire கிடையாது. Battery-ல இருந்து வர்ற magnetic force, motor shaft-ஐ 90% efficiency-யோட சுழல வைக்குது."
+    },
+    {
+      "id": "s3_flow",
+      "scene": "flow",
+      "caption": "MINIMAL LOSS",
+      "nodes": [
+        "battery_full",
+        "motor",
+        "wheel"
+      ],
+      "labels": [
+        "STORED POWER",
+        "MAGNETIC ROTOR",
+        "INSTANT MOTION"
+      ],
+      "sub": "Direct Transfer",
+      "text": "ஆனா இங்கதான் twist. Petrol car-ல 2,000 moving parts உராய்ஞ்சு power இழக்கும். EV motor-ல ஒரே ஒரு rotating shaft மட்டும்தான் பிரதான பாகம்."
+    },
+    {
+      "id": "s3_payoff",
+      "scene": "stat",
+      "caption": "THE GREEN WINNER",
+      "stat": "3X EFFICIENT",
+      "sub": "More Motion Per Energy Unit",
+      "facts": [
+        "No engine heat exhaust",
+        "Almost zero friction loss",
+        "Pure direct drive"
+      ],
+      "text": "Petrol engines 70% energy-ஐ வெறும் வெப்பமா வேஸ்ட் பண்ணுது, ஆனா EV-கள் 90% வரை நேரா wheels-க்கு தருது. அதனாலதான் நீங்க போடுற petrol-ல 70% காத்துல போகுது."
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "world"
+}
