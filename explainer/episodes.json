@@ -791,11 +791,15 @@
       "code": "EX032",
       "topic": "How does your heart pump blood?",
       "angle": "4 chambers, valves, lungs loop and body loop, beats per minute; use cycle, gauge, stat",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "format": "world",
       "title": "How Does Your Heart Pump Blood?",
-      "script_at": "2027-01-01T02:28:29.525814+00:00"
+      "script_at": "2027-01-01T02:28:29.525814+00:00",
+      "kaggle": "singlesaro/sab-ex032-render",
+      "render_started": "2027-01-01T02:42:27.373599+00:00",
+      "tries": 0,
+      "built_at": "2027-01-01T02:52:40.497519+00:00"
     },
     {
       "code": "EX033",
