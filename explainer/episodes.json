@@ -715,8 +715,8 @@
       "code": "EX027",
       "topic": "How does electricity reach your house?",
       "angle": "power plant, step-up transformer, high-voltage lines, substation, pole transformer, home; use flow, wave AC",
-      "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
+      "status": "published",
+      "notes": "",
       "format": "world",
       "title": "Electricity Journey to Your Home",
       "script_at": "2026-12-30T15:34:37.954233+00:00",
@@ -726,29 +726,52 @@
       "built_at": "2026-12-30T16:38:24.820308+00:00",
       "youtube": {
         "short_1.mp4": "grUoq1vQsuU",
-        "short_2.mp4": "ErmTojH1ZX0"
+        "short_2.mp4": "ErmTojH1ZX0",
+        "short_3.mp4": "jCAjB6EDyKA"
+      },
+      "published_at": "2027-01-01T14:51:45.924823+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
       }
     },
     {
       "code": "EX028",
       "topic": "Why your bike needs a warm-up",
       "angle": "cold oil, clearances, choke; myth vs fact about long idling",
-      "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
+      "status": "published",
+      "notes": "",
       "title": "Why Your Bike Needs a Warm-Up",
       "script_at": "2026-12-30T21:39:22.538595+00:00",
       "kaggle": "singlesaro/sab-ex028-render",
       "render_started": "2026-12-30T21:48:21.907792+00:00",
       "tries": 0,
       "built_at": "2026-12-30T22:02:35.471263+00:00",
-      "youtube": {}
+      "youtube": {
+        "short_1.mp4": "EEYTTkP7DUU",
+        "short_2.mp4": "RlaaaNcfYoQ",
+        "short_3.mp4": "3QTtVLrnBgg"
+      },
+      "published_at": "2027-01-01T14:52:01.167315+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX029",
       "topic": "How do solar panels make electricity?",
       "angle": "light knocks electrons in silicon, DC to inverter to AC; use circuit, flow, compare",
-      "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
+      "status": "published",
+      "notes": "",
       "format": "world",
       "title": "Solar Panels How They Work",
       "script_at": "2026-12-31T03:48:42.321225+00:00",
@@ -756,14 +779,27 @@
       "render_started": "2026-12-31T03:58:39.832632+00:00",
       "tries": 0,
       "built_at": "2026-12-31T04:12:55.619068+00:00",
-      "youtube": {}
+      "youtube": {
+        "short_1.mp4": "Vx0nOFd1ug0",
+        "short_2.mp4": "Qc59ov1mq7I",
+        "short_3.mp4": "FipdqcnnDiM"
+      },
+      "published_at": "2027-01-01T14:52:16.022596+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX030",
       "topic": "Why computers get hot",
       "angle": "every switch makes heat, heatsink and fan, thermal throttling, dust and summer heat in Tamil Nadu",
-      "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
+      "status": "published",
+      "notes": "",
       "format": "pc",
       "title": "Why Computers Get Hot",
       "script_at": "2026-12-31T15:01:43.932421+00:00",
@@ -771,7 +807,20 @@
       "render_started": "2026-12-31T15:22:20.867998+00:00",
       "tries": 0,
       "built_at": "2026-12-31T15:36:37.307127+00:00",
-      "youtube": {}
+      "youtube": {
+        "short_1.mp4": "sajtF22AiD8",
+        "short_2.mp4": "-bX4d8T--0o",
+        "short_3.mp4": "DhjVpjJ7n-4"
+      },
+      "published_at": "2027-01-01T14:52:30.473233+00:00",
+      "instagram": {
+        "todo": [
+          "short_1.mp4",
+          "short_2.mp4",
+          "short_3.mp4"
+        ],
+        "done": {}
+      }
     },
     {
       "code": "EX031",
@@ -806,7 +855,7 @@
       "topic": "Why engines overheat",
       "angle": "cooling fins, coolant, oil, lean mixture, traffic; warning signs",
       "status": "todo",
-      "notes": ""
+      "notes": "script: gemini-3.8-flash HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later"
     },
     {
       "code": "EX034",
