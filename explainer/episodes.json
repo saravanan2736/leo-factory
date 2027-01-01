@@ -763,7 +763,7 @@
       "topic": "Why computers get hot",
       "angle": "every switch makes heat, heatsink and fan, thermal throttling, dust and summer heat in Tamil Nadu",
       "status": "video_review",
-      "notes": "RuntimeError: YouTube upload init failed (400): {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"The user has exceeded the number of videos they may upload.\",\n    \"errors\": [\n      {\n        \"message\": \"The user has exceeded the number of videos they may upload.\",\n        \"domain\": \"youtube.video\",\n        \"reason",
+      "notes": "RuntimeError: YouTube upload init failed (429): {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:848013861282'.\",\n    \"errors\": [\n      {\n        \"message\": \"Quota exce",
       "format": "pc",
       "title": "Why Computers Get Hot",
       "script_at": "2026-12-31T15:01:43.932421+00:00",
