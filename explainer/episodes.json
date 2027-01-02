@@ -881,9 +881,11 @@
       "code": "EX035",
       "topic": "How a computer power supply works",
       "angle": "230 V AC from the wall to steady 12 V, 5 V, 3.3 V DC; why cheap PSUs are dangerous; power cuts",
-      "status": "todo",
+      "status": "building",
       "notes": "",
-      "format": "pc"
+      "format": "pc",
+      "title": "Computer PSU எப்படி வேலை செய்யுது?",
+      "script_at": "2027-01-02T03:13:43.851014+00:00"
     },
     {
       "code": "EX036",

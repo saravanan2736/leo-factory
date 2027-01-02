@@ -1,0 +1,222 @@
+{
+  "title": "Computer PSU எப்படி வேலை செய்யுது?",
+  "short_title": "How PC Power Supply Works",
+  "description": "Learn how your PC power supply transforms dangerous wall power into smooth DC voltages and protects your components.\n#PCBuild #PowerSupply #TechTamil #Hardware #PCMasterRace #ScarfAndBolts",
+  "tags": [
+    "PC PSU Tamil",
+    "Power Supply Unit",
+    "SMPS working",
+    "PC build Tamil",
+    "Computer hardware",
+    "12V rail",
+    "PSU capacitors",
+    "Cheap PSU danger"
+  ],
+  "shorts": [
+    {
+      "name": "Wall Power to CPU: How PSU Works",
+      "description": "How your PSU steps down lethal 230V AC into millivolt-precise DC power.",
+      "segments": [
+        "s1_hook",
+        "s1_ac_dc",
+        "s1_rails",
+        "s1_vrm",
+        "s1_payoff"
+      ]
+    },
+    {
+      "name": "Don't Buy Cheap PSU: Hidden Danger",
+      "description": "Why a 500-rupee local power supply can destroy your costly GPU.",
+      "segments": [
+        "s2_hook",
+        "s2_myth",
+        "s2_damage",
+        "s2_tip",
+        "s2_payoff"
+      ]
+    },
+    {
+      "name": "Power Cut Twist: The Secret 17ms",
+      "description": "What happens inside your PSU during an instant power failure.",
+      "segments": [
+        "s3_hook",
+        "s3_caps",
+        "s3_flow",
+        "s3_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1_hook",
+      "scene": "hook",
+      "caption": "WALL POWER KILLS PC?",
+      "sub": "230V AC TO LOW VOLT DC",
+      "text": "உங்க வீட்டு wall socket தரும் power, CPU-வை நொடியில் கரியாக்கிடும்."
+    },
+    {
+      "id": "s1_ac_dc",
+      "scene": "power",
+      "caption": "WALL AC TO DC",
+      "text": "சுவற்றில் வருவது 230 V alternating current. வினாடிக்கு 50 முறை திசை மாறும் காட்டு வெள்ளம் போல."
+    },
+    {
+      "id": "s1_rails",
+      "scene": "flow",
+      "caption": "SPLITTING VOLTAGES",
+      "nodes": [
+        "charger",
+        "psu",
+        "board"
+      ],
+      "labels": [
+        "230V AC",
+        "SMPS",
+        "DC RAILS"
+      ],
+      "sub": "TRIPLE VOLTAGE SPLIT",
+      "text": "ஆனா இங்கதான் twist. PSU இந்த கரண்ட்டை சுவிட்ச் பண்ணி 12 V, 5 V மற்றும் 3.3 V direct current-ஆ மாத்துது."
+    },
+    {
+      "id": "s1_vrm",
+      "scene": "part",
+      "part": "vrm",
+      "caption": "VRM REGULATION",
+      "title": "MOTHERBOARD VRM",
+      "facts": [
+        "Steps 12V down to ~1.2V",
+        "Microsecond control",
+        "Feeds CPU safely"
+      ],
+      "text": "GPU மற்றும் fan-களுக்கு 12 V போகும். Motherboard VRM அதை இன்னும் குறைச்சு வெறும் 1.2 V-ல் CPU-க்கு கொடுக்கும்."
+    },
+    {
+      "id": "s1_payoff",
+      "scene": "stat",
+      "caption": "CLEAN VOLTAGE",
+      "stat": "1.2 V",
+      "sub": "PRECISE SILICON VOLTAGE",
+      "facts": [
+        "Tolerates tiny ripple",
+        "Zero margin of error"
+      ],
+      "text": "சின்ன வோல்டேஜ் தப்பு நடந்தாலும் chip காலி. அதனால் தான் உங்க வீட்டு wall socket தரும் power, CPU-வை நொடியில் கரியாக்கிடும்."
+    },
+    {
+      "id": "s2_hook",
+      "scene": "hook",
+      "caption": "CHEAP PSU DISASTER",
+      "sub": "DON'T CHEAP OUT ON POWER",
+      "text": "நீங்க 500 ரூபாய்க்கு வாங்குற PSU ஒரு வெடிகுண்டு தெரியுமா?"
+    },
+    {
+      "id": "s2_myth",
+      "scene": "myth",
+      "caption": "WATTS ARE NOT EQUAL",
+      "myth": "All 500W PSUs are same",
+      "fact_caption": "CHEAP ONES BLOW UP",
+      "node": "psu",
+      "facts": [
+        "Fake watt ratings",
+        "Missing safety circuits"
+      ],
+      "text": "எல்லா PSU-வும் ஒன்னுதான், வாட்ஸ் மட்டும் பார்த்தா போதும்னு பல பேர் நினைக்கிறாங்க. அது மிகப்பெரிய தப்பு."
+    },
+    {
+      "id": "s2_damage",
+      "scene": "bars",
+      "caption": "DANGEROUS RIPPLE",
+      "items": [
+        {
+          "label": "QUALITY PSU",
+          "value": 25,
+          "unit": "mV"
+        },
+        {
+          "label": "CHEAP PSU",
+          "value": 150,
+          "unit": "mV"
+        }
+      ],
+      "note": "HIGH RIPPLE DAMAGES SILICON",
+      "text": "ஆனா இங்கதான் twist. மலிவான PSU-ல filter coils இருக்காது. கரண்ட்ல வர noise நேரா GPU சிலிகான் சிப்பை சுட்டுடும்."
+    },
+    {
+      "id": "s2_tip",
+      "scene": "tip",
+      "caption": "SAFETY CIRCUIT",
+      "node": "psu",
+      "icon": "warn",
+      "title": "LOOK FOR PROTECTIONS",
+      "facts": [
+        "OVP and SCP safety",
+        "Prevents fire and fried parts"
+      ],
+      "text": "Surge வரும்போது நல்ல PSU தானாக ஆஃப் ஆகி motherboard-ஐ காப்பாத்தும். லோக்கல் PSU வெடிச்சு மொத்த PC-யும் அழிச்சிடும்."
+    },
+    {
+      "id": "s2_payoff",
+      "scene": "part",
+      "part": "power",
+      "caption": "PROTECT YOUR RIG",
+      "title": "CLEAN POWER MATTERS",
+      "facts": [
+        "Saves expensive GPU",
+        "Steady voltage lines"
+      ],
+      "text": "50 ஆயிரம் ரூபாய் PC-க்கு நல்ல பவர் சப்ளை தான் இன்சூரன்ஸ். அத புரிஞ்சிக்காம நீங்க 500 ரூபாய்க்கு வாங்குற PSU ஒரு வெடிகுண்டு தெரியுமா?"
+    },
+    {
+      "id": "s3_hook",
+      "scene": "hook",
+      "caption": "POWER CUT SECRET",
+      "sub": "WHY NO INSTANT CRASH?",
+      "text": "உங்க வீட்ல கரண்ட் கட் ஆனாலும் PC ஏன் உடனே அணையல?"
+    },
+    {
+      "id": "s3_caps",
+      "scene": "part",
+      "part": "power",
+      "caption": "BULK CAPACITORS",
+      "title": "INTERNAL ENERGY TANK",
+      "facts": [
+        "Holds high voltage DC",
+        "Filters wall ripple",
+        "Instant power reserve"
+      ],
+      "text": "சுவிட்ச் ஆஃப் பண்ண உடனே அணையாம ஒரு நொடி fan சுத்தி நிக்குதே, அதுக்கு காரணம் PSU உள்ளே மறைஞ்சிருக்கிற பெரிய capacitors."
+    },
+    {
+      "id": "s3_flow",
+      "scene": "flow",
+      "caption": "17MS RESCUE TIME",
+      "nodes": [
+        "psu",
+        "board",
+        "ssd"
+      ],
+      "labels": [
+        "HOLD-UP",
+        "17 MS",
+        "SAVE DATA"
+      ],
+      "sub": "CRITICAL RESCUE WINDOW",
+      "text": "ஆனா இங்கதான் twist. இந்த சிலிண்டர் போன்ற பாகங்கள் எனர்ஜியை சேமிச்சு வச்சு, பவர் கட் ஆன பிறகும் 17 millisecond வரை மின்சாரம் தரும்."
+    },
+    {
+      "id": "s3_payoff",
+      "scene": "stat",
+      "caption": "HOLD-UP WINDOW",
+      "stat": "17 ms",
+      "sub": "ATX HOLD-UP TIME",
+      "facts": [
+        "Time for UPS battery",
+        "Protects SSD storage"
+      ],
+      "text": "இந்த 17 millisecond கேப்புக்குள்ள UPS பேட்டரி ஆன் ஆகி PC-யை காப்பாத்திடும். அதனாலதான் உங்க வீட்ல கரண்ட் கட் ஆனாலும் PC ஏன் உடனே அணையல?"
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "pc"
+}
