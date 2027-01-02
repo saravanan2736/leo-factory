@@ -1,0 +1,286 @@
+{
+  "title": "How Lightning Really Works",
+  "short_title": "How Lightning Works",
+  "description": "How does a cloud generate millions of volts of electricity? From friction in ice crystals to shockwaves of thunder, discover how lightning really strikes.\n\n#lightning #science #weather #physics #tamil #scarfandbolts #thunder",
+  "tags": [
+    "lightning",
+    "how lightning works",
+    "thunder",
+    "static electricity",
+    "science tamil",
+    "weather science",
+    "scarf and bolts",
+    "physics tamil",
+    "storm cloud",
+    "thunderstorm"
+  ],
+  "shorts": [
+    {
+      "name": "How Clouds Make Millions of Volts",
+      "description": "The hidden ice factory inside storm clouds that unleashes massive lightning bolts.",
+      "segments": [
+        "s1_hook",
+        "s1_ice_clash",
+        "s1_charge_split",
+        "s1_streamer_connect",
+        "s1_strike_payoff"
+      ]
+    },
+    {
+      "name": "Why Thunder Is Louder Than Bombs",
+      "description": "Lightning is hotter than the surface of the sun, and that heat creates thunder.",
+      "segments": [
+        "s2_hook",
+        "s2_sun_heat",
+        "s2_shockwave",
+        "s2_light_vs_sound",
+        "s2_payoff"
+      ]
+    },
+    {
+      "name": "Does Lightning Strike Twice?",
+      "description": "Busting the biggest lightning myth and how lightning chooses its path.",
+      "segments": [
+        "s3_hook",
+        "s3_myth_busted",
+        "s3_path_resistance",
+        "s3_safety_tip",
+        "s3_payoff"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1_hook",
+      "scene": "hook",
+      "caption": "GIANT SPARK FROM SKY",
+      "sub": "WHERE DOES THE POWER COME FROM",
+      "nodes": [
+        "lightning",
+        "cloud",
+        "ice",
+        "rain"
+      ],
+      "text": "மேகத்துல battery இல்லாம இவ்வளவு பெரிய current எப்படி வருது?"
+    },
+    {
+      "id": "s1_ice_clash",
+      "scene": "part",
+      "caption": "ICE CRYSTAL FRICTION",
+      "node": "ice",
+      "title": "ICE COLLISIONS",
+      "facts": [
+        "Storm wind churns ice crystals",
+        "Billions of violent collisions",
+        "Electrons get stripped away"
+      ],
+      "text": "மழை மேகத்துக்குள்ள பயங்கர wind இருக்கும். அங்க மில்லியன் கணக்கான சின்ன ice crystals-ம் hail-ம் ஒன்னோட ஒன்னு வேகமா மோதுது."
+    },
+    {
+      "id": "s1_charge_split",
+      "scene": "layers",
+      "caption": "CHARGE SEPARATION",
+      "layers": [
+        {
+          "label": "CLOUD TOP",
+          "note": "Positive charge crystals"
+        },
+        {
+          "label": "CLOUD BASE",
+          "note": "Negative charge hail"
+        },
+        {
+          "label": "GROUND",
+          "note": "Attracted positive charge"
+        }
+      ],
+      "text": "அப்படி உரசுறப்போ static electricity உருவாகுது. Positive charge மேகத்தோட உச்சிக்கும், heavy negative charge மேகத்தோட அடிபாகத்துக்கும் பிரிஞ்சிடுது."
+    },
+    {
+      "id": "s1_streamer_connect",
+      "scene": "flow",
+      "caption": "INVISIBLE PATH",
+      "sub": "CONNECTING THE CIRCUIT",
+      "nodes": [
+        "cloud",
+        "lightning",
+        "ground"
+      ],
+      "labels": [
+        "NEGATIVE BASE",
+        "STEPPED LEADER",
+        "POSITIVE STREAMER"
+      ],
+      "text": "ஆனா இங்கதான் twist. கீழ இருக்கிற negative charge, தரைல இருக்கிற positive charge-ஐ மேல்நோக்கி இழுத்து ஒரு invisible connection உருவாக்குது."
+    },
+    {
+      "id": "s1_strike_payoff",
+      "scene": "stat",
+      "caption": "RETURN STROKE",
+      "stat": "300M VOLTS",
+      "sub": "MASSIVE ENERGY RELEASE",
+      "facts": [
+        "Blinding flash of light",
+        "Up to 30,000 Amperes",
+        "Speed of 100,000 km/s"
+      ],
+      "text": "ரெண்டும் தொட்ட அடுத்த microsecond, முந்நூறு மில்லியன் volts பவர்ல பிரம்மாண்ட spark வெடிக்குது! அதுதான் மேகத்துல battery இல்லாம வர்ற மின்னல்."
+    },
+    {
+      "id": "s2_hook",
+      "scene": "hook",
+      "caption": "WHAT CAUSES THUNDER?",
+      "sub": "NOT CLOUDS COLLIDING",
+      "nodes": [
+        "cloud_rain",
+        "lightning",
+        "speaker",
+        "fire"
+      ],
+      "text": "இடி சத்தம் மேகங்கள் மோதுறதால வர்றதில்லை தெரியுமா?"
+    },
+    {
+      "id": "s2_sun_heat",
+      "scene": "stat",
+      "caption": "HOTTER THAN SUN",
+      "stat": "30,000 C",
+      "sub": "CORE LIGHTNING TEMPERATURE",
+      "facts": [
+        "Sun surface is 5,500 C",
+        "5 times hotter than Sun",
+        "Heats air in microseconds"
+      ],
+      "text": "மின்னல் பாயும்போது அதோட channel temperature 30,000 degree celsius வரைக்கும் போகும். இது சூரியனோட surface-ஐ விட 5 மடங்கு அதிகம்!"
+    },
+    {
+      "id": "s2_shockwave",
+      "scene": "wave",
+      "caption": "SUPERSONIC BOOM",
+      "sub": "AIR EXPANSION SHOCKWAVE",
+      "waves": [
+        {
+          "label": "SHOCKWAVE",
+          "freq": 6,
+          "amp": 0.9
+        },
+        {
+          "label": "RUMBLE",
+          "freq": 2,
+          "amp": 0.4
+        }
+      ],
+      "text": "இவ்வளவு சூட்டுல சுத்தி இருக்கிற காற்று instant-ஆ வெடிச்சு விரியுது. அந்த supersonic shockwave தான் நம்ம காதுல இடி சத்தமா கேக்குது."
+    },
+    {
+      "id": "s2_light_vs_sound",
+      "scene": "compare",
+      "caption": "FLASH VS BANG",
+      "verdict": "LIGHT IS A MILLION TIMES FASTER",
+      "left": {
+        "node": "lamp",
+        "title": "LIGHT SPEED",
+        "facts": [
+          "300,000 km/s",
+          "Seen instantly"
+        ]
+      },
+      "right": {
+        "node": "speaker",
+        "title": "SOUND SPEED",
+        "facts": [
+          "340 m/s",
+          "Takes 3 seconds per km"
+        ]
+      },
+      "text": "ஆனா இங்கதான் twist. Light ரொம்ப வேகமா வரதால மின்னல் உடனே தெரியுது, sound மெதுவா வரதால இடி சத்தம் கொஞ்ச நேரம் கழிச்சு கேக்குது."
+    },
+    {
+      "id": "s2_payoff",
+      "scene": "tip",
+      "caption": "DISTANCE TRICK",
+      "node": "stopwatch",
+      "icon": "wrench",
+      "title": "COUNT SECONDS",
+      "facts": [
+        "Count flash to bang",
+        "3 seconds = 1 kilometer",
+        "Know your storm safety"
+      ],
+      "text": "மின்னல் பார்த்ததுல இருந்து இடி கேட்க 3 seconds ஆனா, புயல் 1 km தூரத்துல இருக்கு! இப்போ புரியுதா இடி சத்தம் மேகங்கள் மோதுறதால வரலன்னு?"
+    },
+    {
+      "id": "s3_hook",
+      "scene": "hook",
+      "caption": "STRIKE TWICE?",
+      "sub": "THE DANGEROUS MYTH",
+      "nodes": [
+        "lightning",
+        "tree",
+        "pylon",
+        "house"
+      ],
+      "text": "மின்னல் ஒரே இடத்துல ரெண்டு வாட்டி அடிக்காதா?"
+    },
+    {
+      "id": "s3_myth_busted",
+      "scene": "myth",
+      "caption": "BUSTING THE MYTH",
+      "myth": "Lightning never strikes twice",
+      "fact_caption": "STRIKES SAME SPOT OFTEN",
+      "node": "tower",
+      "facts": [
+        "Empire State hit 25 times a year",
+        "Tall towers hit repeatedly",
+        "Path of least resistance"
+      ],
+      "text": "இது ஒரு பெரிய பொய்! New York-ல இருக்கிற உயரமான building-ல ஒரு வருஷத்துக்கே 25 தடவைக்கு மேல மின்னல் அடிக்குது."
+    },
+    {
+      "id": "s3_path_resistance",
+      "scene": "flow",
+      "caption": "LEAST RESISTANCE",
+      "sub": "SHORTEST PATH TO GROUND",
+      "nodes": [
+        "cloud",
+        "tree",
+        "ground"
+      ],
+      "labels": [
+        "AIR GAP",
+        "TALL TARGET",
+        "EARTHING"
+      ],
+      "text": "மின்னலுக்கு air வழியா வர்றதை விட, உயரமான மரம் இல்ல tower வழியா தரைக்கு பாயுறது ரொம்ப easy. அதனால ஒரே உயரமான இடத்தையே திருப்பி அடிக்கும்."
+    },
+    {
+      "id": "s3_safety_tip",
+      "scene": "tip",
+      "caption": "STORM SAFETY",
+      "node": "tree",
+      "icon": "warn",
+      "title": "AVOID TALL TREES",
+      "facts": [
+        "Never stand under isolated trees",
+        "Inside car or building is safe",
+        "Metal cage redirects current"
+      ],
+      "text": "மழை நேரத்துல தனியா நிக்கிற மரத்தடியில ஒதுங்குறது தப்பு! Car அல்லது concrete building உள்ள போறதுதான் safe."
+    },
+    {
+      "id": "s3_payoff",
+      "scene": "part",
+      "caption": "SAFE SHELTER",
+      "node": "car",
+      "title": "FARADAY CAGE",
+      "facts": [
+        "Metal shell carries charge",
+        "Current bypasses passengers",
+        "Grounds safely to earth"
+      ],
+      "text": "Car-ோட metal body மின்னலை தரைக்கு திருப்பி உங்களை காப்பாத்திடும். அதனால மின்னல் ஒரே இடத்துல அடிக்காதுன்னு என்னைக்குமே நம்பாதீங்க!"
+    }
+  ],
+  "voice_speed": 1.0,
+  "shorts_only": true,
+  "format": "world"
+}
