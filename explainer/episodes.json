@@ -895,11 +895,15 @@
       "code": "EX036",
       "topic": "How does lightning happen?",
       "angle": "ice particles rub in storm clouds, charge separates, giant spark, thunder; use flow, stat, myth",
-      "status": "building",
+      "status": "video_review",
       "notes": "",
       "format": "world",
       "title": "How Lightning Really Works",
-      "script_at": "2027-01-02T08:59:26.216310+00:00"
+      "script_at": "2027-01-02T08:59:26.216310+00:00",
+      "kaggle": "singlesaro/sab-ex036-render",
+      "render_started": "2027-01-02T09:45:13.724492+00:00",
+      "tries": 0,
+      "built_at": "2027-01-02T10:01:29.251780+00:00"
     },
     {
       "code": "EX037",
